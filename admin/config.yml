@@ -1,0 +1,71 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: it
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "contenuti"
+    label: "Gestione Sito"
+    files:
+      - name: "home"
+        label: "Home Page (Slideshow)"
+        file: "data/home.json"
+        fields:
+          - label: "Schermate della Home (6-8 coppie consigliate)"
+            name: "slides"
+            widget: "list"
+            summary: "Coppia: {{fields.alt}}"
+            fields:
+              - { label: "Foto Sinistra (su mobile viene mostrata questa)", name: "leftImage", widget: "image" }
+              - { label: "Foto Destra (visibile su desktop)", name: "rightImage", widget: "image", required: false }
+              - { label: "Descrizione breve (per orientarti)", name: "alt", widget: "string", default: "Scatto Home" }
+
+      - name: "projects"
+        label: "Progetti (Portfolio)"
+        file: "data/projects.json"
+        fields:
+          - label: "Elenco Progetti"
+            name: "projects"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Titolo del Progetto", name: "title", widget: "string" }
+              - { label: "Immagine di Anteprima (formato orizzontale)", name: "coverImage", widget: "image" }
+              - label: "Foto del Progetto (in colonna)"
+                name: "photos"
+                widget: "list"
+                fields:
+                  - { label: "Immagine", name: "image", widget: "image" }
+                  - { label: "Descrizione breve", name: "alt", widget: "string", required: false }
+
+      - name: "about"
+        label: "About & Curriculum Artistico"
+        file: "data/about.json"
+        fields:
+          - { label: "Nome", name: "name", widget: "string" }
+          - { label: "Descrizione / Biografia", name: "bio", widget: "text" }
+          - label: "Sezioni del Curriculum Artistico"
+            name: "cvSections"
+            widget: "list"
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: "Titolo Sezione (es. Mostre Personali)", name: "heading", widget: "string" }
+              - label: "Voci della Sezione"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.year}} - {{fields.text}}"
+                fields:
+                  - { label: "Anno", name: "year", widget: "string" }
+                  - { label: "Descrizione", name: "text", widget: "string" }
+
+      - name: "settings"
+        label: "Contatti & Impostazioni"
+        file: "data/settings.json"
+        fields:
+          - { label: "Titolo del Sito (scheda browser)", name: "siteTitle", widget: "string" }
+          - { label: "Email (in basso a destra)", name: "email", widget: "string" }
+          - { label: "Link Profilo Instagram", name: "instagramUrl", widget: "string" }
+          - { label: "Secondi tra uno scatto e l'altro in Home", name: "homeIntervalSeconds", widget: "number", default: 4, value_type: "int", min: 2, max: 15 }

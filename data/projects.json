@@ -1,0 +1,264 @@
+{
+  "projects": [
+    {
+      "title": "Luce d'Inverno",
+      "coverImage": "https://picsum.photos/seed/proj1cover/900/600",
+      "photos": [
+        {
+          "image": "https://picsum.photos/seed/proj1img1/1200/800",
+          "alt": "Luce d'Inverno - 1"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj1img2/1200/800",
+          "alt": "Luce d'Inverno - 2"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj1img3/1200/800",
+          "alt": "Luce d'Inverno - 3"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj1img4/1200/800",
+          "alt": "Luce d'Inverno - 4"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj1img5/1200/800",
+          "alt": "Luce d'Inverno - 5"
+        }
+      ]
+    },
+    {
+      "title": "Architetture Silenziose",
+      "coverImage": "https://picsum.photos/seed/proj2cover/900/600",
+      "photos": [
+        {
+          "image": "https://picsum.photos/seed/proj2img1/1200/800",
+          "alt": "Architetture Silenziose - 1"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj2img2/1200/800",
+          "alt": "Architetture Silenziose - 2"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj2img3/1200/800",
+          "alt": "Architetture Silenziose - 3"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj2img4/1200/800",
+          "alt": "Architetture Silenziose - 4"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj2img5/1200/800",
+          "alt": "Architetture Silenziose - 5"
+        }
+      ]
+    },
+    {
+      "title": "Ritratti in Interno",
+      "coverImage": "https://picsum.photos/seed/proj3cover/900/600",
+      "photos": [
+        {
+          "image": "https://picsum.photos/seed/proj3img1/1200/800",
+          "alt": "Ritratti in Interno - 1"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj3img2/1200/800",
+          "alt": "Ritratti in Interno - 2"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj3img3/1200/800",
+          "alt": "Ritratti in Interno - 3"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj3img4/1200/800",
+          "alt": "Ritratti in Interno - 4"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj3img5/1200/800",
+          "alt": "Ritratti in Interno - 5"
+        }
+      ]
+    },
+    {
+      "title": "Margini del Mare",
+      "coverImage": "https://picsum.photos/seed/proj4cover/900/600",
+      "photos": [
+        {
+          "image": "https://picsum.photos/seed/proj4img1/1200/800",
+          "alt": "Margini del Mare - 1"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj4img2/1200/800",
+          "alt": "Margini del Mare - 2"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj4img3/1200/800",
+          "alt": "Margini del Mare - 3"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj4img4/1200/800",
+          "alt": "Margini del Mare - 4"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj4img5/1200/800",
+          "alt": "Margini del Mare - 5"
+        }
+      ]
+    },
+    {
+      "title": "Stanze Vuote",
+      "coverImage": "https://picsum.photos/seed/proj5cover/900/600",
+      "photos": [
+        {
+          "image": "https://picsum.photos/seed/proj5img1/1200/800",
+          "alt": "Stanze Vuote - 1"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj5img2/1200/800",
+          "alt": "Stanze Vuote - 2"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj5img3/1200/800",
+          "alt": "Stanze Vuote - 3"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj5img4/1200/800",
+          "alt": "Stanze Vuote - 4"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj5img5/1200/800",
+          "alt": "Stanze Vuote - 5"
+        }
+      ]
+    },
+    {
+      "title": "Corpi e Ombre",
+      "coverImage": "https://picsum.photos/seed/proj6cover/900/600",
+      "photos": [
+        {
+          "image": "https://picsum.photos/seed/proj6img1/1200/800",
+          "alt": "Corpi e Ombre - 1"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj6img2/1200/800",
+          "alt": "Corpi e Ombre - 2"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj6img3/1200/800",
+          "alt": "Corpi e Ombre - 3"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj6img4/1200/800",
+          "alt": "Corpi e Ombre - 4"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj6img5/1200/800",
+          "alt": "Corpi e Ombre - 5"
+        }
+      ]
+    },
+    {
+      "title": "Geometrie Urbane",
+      "coverImage": "https://picsum.photos/seed/proj7cover/900/600",
+      "photos": [
+        {
+          "image": "https://picsum.photos/seed/proj7img1/1200/800",
+          "alt": "Geometrie Urbane - 1"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj7img2/1200/800",
+          "alt": "Geometrie Urbane - 2"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj7img3/1200/800",
+          "alt": "Geometrie Urbane - 3"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj7img4/1200/800",
+          "alt": "Geometrie Urbane - 4"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj7img5/1200/800",
+          "alt": "Geometrie Urbane - 5"
+        }
+      ]
+    },
+    {
+      "title": "Appunti di Viaggio",
+      "coverImage": "https://picsum.photos/seed/proj8cover/900/600",
+      "photos": [
+        {
+          "image": "https://picsum.photos/seed/proj8img1/1200/800",
+          "alt": "Appunti di Viaggio - 1"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj8img2/1200/800",
+          "alt": "Appunti di Viaggio - 2"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj8img3/1200/800",
+          "alt": "Appunti di Viaggio - 3"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj8img4/1200/800",
+          "alt": "Appunti di Viaggio - 4"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj8img5/1200/800",
+          "alt": "Appunti di Viaggio - 5"
+        }
+      ]
+    },
+    {
+      "title": "Natura Morta",
+      "coverImage": "https://picsum.photos/seed/proj9cover/900/600",
+      "photos": [
+        {
+          "image": "https://picsum.photos/seed/proj9img1/1200/800",
+          "alt": "Natura Morta - 1"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj9img2/1200/800",
+          "alt": "Natura Morta - 2"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj9img3/1200/800",
+          "alt": "Natura Morta - 3"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj9img4/1200/800",
+          "alt": "Natura Morta - 4"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj9img5/1200/800",
+          "alt": "Natura Morta - 5"
+        }
+      ]
+    },
+    {
+      "title": "Ore Sospese",
+      "coverImage": "https://picsum.photos/seed/proj10cover/900/600",
+      "photos": [
+        {
+          "image": "https://picsum.photos/seed/proj10img1/1200/800",
+          "alt": "Ore Sospese - 1"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj10img2/1200/800",
+          "alt": "Ore Sospese - 2"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj10img3/1200/800",
+          "alt": "Ore Sospese - 3"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj10img4/1200/800",
+          "alt": "Ore Sospese - 4"
+        },
+        {
+          "image": "https://picsum.photos/seed/proj10img5/1200/800",
+          "alt": "Ore Sospese - 5"
+        }
+      ]
+    }
+  ]
+}

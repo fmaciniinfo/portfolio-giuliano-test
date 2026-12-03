@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Fotografia</title>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #ffffff;
+      color: #111111;
+      font-family: "Times New Roman", Times, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #111111;
+      text-decoration: none;
+    }
+
+    /* =========================
+       NAVIGAZIONE FISSA AGLI ANGOLI
+       (Visibile solo nelle pagine interne)
+       ========================= */
+    .corner-nav {
+      display: none;
+    }
+
+    body.show-nav .corner-nav {
+      display: block;
+    }
+
+    .nav-item {
+      position: fixed;
+      z-index: 1000;
+      font-size: 16px;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-top-left {
+      top: 24px;
+      left: 28px;
+    }
+
+    .nav-top-right {
+      top: 24px;
+      right: 28px;
+    }
+
+    .nav-bottom-left {
+      bottom: 24px;
+      left: 28px;
+    }
+
+    .nav-bottom-right {
+      bottom: 24px;
+      right: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .nav-link {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-link:hover {
+      opacity: 0.55;
+    }
+
+    .nav-link.active {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .home-symbol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .home-symbol:hover {
+      opacity: 0.55;
+    }
+
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease;
+    }
+
+    .ig-link:hover {
+      opacity: 0.55;
+    }
+
+    /* =========================
+       VISTE
+       ========================= */
+    .view {
+      display: none;
+      width: 100%;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* =========================
+       HOME FULLSCREEN SLIDESHOW
+       ========================= */
+    #view-home {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: #ffffff;
+    }
+
+    .home-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      opacity: 0;
+      transition: opacity 0.9s ease-in-out;
+      pointer-events: none;
+    }
+
+    .home-slide.current {
+      opacity: 1;
+    }
+
+    .home-slide img {
+      width: 50%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .home-slide.single img {
+      width: 100%;
+    }
+
+    /* =========================
+       PROJECTS GRID
+       ========================= */
+    #view-projects {
+      padding: 100px 80px 110px 80px;
+    }
+
+    .projects-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 36px;
+      row-gap: 44px;
+    }
+
+    .project-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .project-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background-color: #f4f4f4;
+    }
+
+    .project-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    .project-card:hover .project-thumb-wrap img {
+      opacity: 0.85;
+    }
+
+    .project-card-title {
+      margin-top: 10px;
+      font-size: 15px;
+      text-align: center;
+      font-weight: normal;
+    }
+
+    /* =========================
+       SINGLE PROJECT VIEW
+       ========================= */
+    #view-project {
+      padding: 96px 24px 120px 24px;
+    }
+
+    .single-project-container {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .single-project-title {
+      font-size: 20px;
+      font-weight: normal;
+      text-align: center;
+      margin-bottom: 32px;
+      letter-spacing: 0.02em;
+    }
+
+    .single-project-photos {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .single-project-photos img {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* =========================
+       ABOUT & CURRICULUM
+       ========================= */
+    #view-about {
+      padding: 110px 24px 120px 24px;
+    }
+
+    .about-container {
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-name {
+      font-size: 24px;
+      font-weight: normal;
+      margin-bottom: 20px;
+      letter-spacing: 0.03em;
+    }
+
+    .about-bio {
+      font-size: 16px;
+      line-height: 1.65;
+      margin-bottom: 52px;
+      white-space: pre-line;
+    }
+
+    .cv-wrapper {
+      text-align: center;
+      border-top: 1px solid #e5e5e5;
+      padding-top: 40px;
+    }
+
+    .cv-main-title {
+      font-size: 18px;
+      font-weight: normal;
+      font-style: italic;
+      margin-bottom: 32px;
+    }
+
+    .cv-section {
+      margin-bottom: 30px;
+    }
+
+    .cv-section-heading {
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .cv-list {
+      list-style: none;
+    }
+
+    .cv-list li {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .cv-year {
+      font-style: italic;
+      margin-right: 6px;
+    }
+
+    /* =========================
+       RESPONSIVE MOBILE
+       ========================= */
+    @media (max-width: 900px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 24px;
+        row-gap: 36px;
+      }
+
+      #view-projects {
+        padding: 90px 36px 110px 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .home-slide img:nth-child(2) {
+        display: none;
+      }
+
+      .home-slide img:nth-child(1) {
+        width: 100%;
+      }
+
+      .nav-item {
+        font-size: 15px;
+      }
+
+      .nav-top-left { top: 18px; left: 18px; }
+      .nav-top-right { top: 18px; right: 18px; }
+      .nav-bottom-left { bottom: 18px; left: 18px; }
+      .nav-bottom-right { bottom: 18px; right: 18px; }
+    }
+
+    @media (max-width: 540px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+      }
+
+      #view-projects {
+        padding: 84px 20px 110px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigazione fissa ai 4 angoli (visibile solo fuori dalla Home) -->
+  <nav class="corner-nav" aria-label="Navigazione principale">
+    <div class="nav-item nav-top-left">
+      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="8" cy="8" r="6.5" stroke="#111111" stroke-width="1.2"/>
+          <circle cx="8" cy="8" r="1.5" fill="#111111"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="nav-item nav-top-right">
+      <a href="#projects" class="nav-link" id="nav-projects">projects</a>
+    </div>
+
+    <div class="nav-item nav-bottom-left">
+      <a href="#about" class="nav-link" id="nav-about">about</a>
+    </div>
+
+    <div class="nav-item nav-bottom-right">
+      <a href="mailto:info@esempio.it" class="nav-link" id="nav-email">info@esempio.it</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="ig-link" id="nav-instagram" aria-label="Instagram" title="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- VISTA HOME -->
+  <section id="view-home" class="view active" aria-label="Home slideshow"></section>
+
+  <!-- VISTA PROJECTS -->
+  <main id="view-projects" class="view">
+    <div class="projects-grid" id="projects-grid"></div>
+  </main>
+
+  <!-- VISTA SINGOLO PROGETTO -->
+  <main id="view-project" class="view">
+    <div class="single-project-container">
+      <h1 class="single-project-title" id="single-project-title"></h1>
+      <div class="single-project-photos" id="single-project-photos"></div>
+    </div>
+  </main>
+
+  <!-- VISTA ABOUT -->
+  <main id="view-about" class="view">
+    <div class="about-container">
+      <h1 class="about-name" id="about-name"></h1>
+      <p class="about-bio" id="about-bio"></p>
+      <div class="cv-wrapper">
+        <h2 class="cv-main-title">Curriculum Artistico</h2>
+        <div id="about-cv"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let siteData = {
+      settings: {},
+      home: { slides: [] },
+      projects: { projects: [] },
+      about: {}
+    };
+
+    let currentSlideIndex = 0;
+    let slideTimer = null;
+
+    async function loadData() {
+      try {
+        const [settingsRes, homeRes, projectsRes, aboutRes] = await Promise.all([
+          fetch('data/settings.json'),
+          fetch('data/home.json'),
+          fetch('data/projects.json'),
+          fetch('data/about.json')
+        ]);
+
+        siteData.settings = await settingsRes.json();
+        siteData.home = await homeRes.json();
+        siteData.projects = await projectsRes.json();
+        siteData.about = await aboutRes.json();
+
+        applySettings();
+        renderHome();
+        renderProjects();
+        renderAbout();
+        handleRoute();
+      } catch (err) {
+        console.error('Errore nel caricamento dei file dati:', err);
+        document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:Times New Roman,serif;">Per visualizzare il sito in locale, avvialo tramite un server locale (es. Live Server o Python http.server).</div>';
+      }
+    }
+
+    function applySettings() {
+      const s = siteData.settings;
+      if (s.siteTitle) document.title = s.siteTitle;
+      const emailEl = document.getElementById('nav-email');
+      if (s.email) {
+        emailEl.textContent = s.email;
+        emailEl.href = 'mailto:' + s.email;
+      }
+      const igEl = document.getElementById('nav-instagram');
+      if (s.instagramUrl) {
+        igEl.href = s.instagramUrl;
+      }
+    }
+
+    function renderHome() {
+      const homeEl = document.getElementById('view-home');
+      homeEl.innerHTML = '';
+
+      const slides = siteData.home.slides || [];
+      slides.forEach((slide, idx) => {
+        const slideDiv = document.createElement('div');
+        slideDiv.className = 'home-slide' + (idx === 0 ? ' current' : '') + (!slide.rightImage ? ' single' : '');
+
+        if (slide.leftImage) {
+          const imgLeft = document.createElement('img');
+          imgLeft.src = slide.leftImage;
+          imgLeft.alt = slide.alt || '';
+          slideDiv.appendChild(imgLeft);
+        }
+
+        if (slide.rightImage) {
+          const imgRight = document.createElement('img');
+          imgRight.src = slide.rightImage;
+          imgRight.alt = slide.alt || '';
+          slideDiv.appendChild(imgRight);
+        }
+
+        homeEl.appendChild(slideDiv);
+      });
+
+      homeEl.onclick = () => {
+        window.location.hash = '#projects';
+      };
+
+      startSlideshow();
+    }
+
+    function startSlideshow() {
+      if (slideTimer) clearInterval(slideTimer);
+      const slides = document.querySelectorAll('.home-slide');
+      if (slides.length <= 1) return;
+
+      const intervalMs = (siteData.settings.homeIntervalSeconds || 4) * 1000;
+      slideTimer = setInterval(() => {
+        slides[currentSlideIndex].classList.remove('current');
+        currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+        slides[currentSlideIndex].classList.add('current');
+      }, intervalMs);
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = '';
+
+      const projects = siteData.projects.projects || [];
+      projects.forEach((proj, index) => {
+        const card = document.createElement('article');
+        card.className = 'project-card';
+        card.onclick = () => {
+          window.location.hash = '#project/' + index;
+        };
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'project-thumb-wrap';
+
+        const img = document.createElement('img');
+        img.src = proj.coverImage;
+        img.alt = proj.title || '';
+        img.loading = 'lazy';
+        thumbWrap.appendChild(img);
+
+        const title = document.createElement('h2');
+        title.className = 'project-card-title';
+        title.textContent = proj.title;
+
+        card.appendChild(thumbWrap);
+        card.appendChild(title);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderSingleProject(index) {
+      const projects = siteData.projects.projects || [];
+      const proj = projects[index];
+      if (!proj) {
+        window.location.hash = '#projects';
+        return;
+      }
+
+      document.getElementById('single-project-title').textContent = proj.title || '';
+      const photosContainer = document.getElementById('single-project-photos');
+      photosContainer.innerHTML = '';
+
+      (proj.photos || []).forEach(photo => {
+        const img = document.createElement('img');
+        img.src = photo.image;
+        img.alt = photo.alt || proj.title || '';
+        img.loading = 'lazy';
+        photosContainer.appendChild(img);
+      });
+    }
+
+    function renderAbout() {
+      const about = siteData.about || {};
+      document.getElementById('about-name').textContent = about.name || '';
+      document.getElementById('about-bio').textContent = about.bio || '';
+
+      const cvContainer = document.getElementById('about-cv');
+      cvContainer.innerHTML = '';
+
+      (about.cvSections || []).forEach(section => {
+        const secDiv = document.createElement('div');
+        secDiv.className = 'cv-section';
+
+        const heading = document.createElement('h3');
+        heading.className = 'cv-section-heading';
+        heading.textContent = section.heading || '';
+        secDiv.appendChild(heading);
+
+        const ul = document.createElement('ul');
+        ul.className = 'cv-list';
+
+        (section.items || []).forEach(item => {
+          const li = document.createElement('li');
+          if (item.year) {
+            const yearSpan = document.createElement('span');
+            yearSpan.className = 'cv-year';
+            yearSpan.textContent = item.year;
+            li.appendChild(yearSpan);
+          }
+          li.appendChild(document.createTextNode(item.text || ''));
+          ul.appendChild(li);
+        });
+
+        secDiv.appendChild(ul);
+        cvContainer.appendChild(secDiv);
+      });
+    }
+
+    function showView(viewId, showNav) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add('active');
+
+      if (showNav) {
+        document.body.classList.add('show-nav');
+      } else {
+        document.body.classList.remove('show-nav');
+      }
+
+      document.getElementById('nav-projects').classList.toggle('active', viewId === 'view-projects' || viewId === 'view-project');
+      document.getElementById('nav-about').classList.toggle('active', viewId === 'view-about');
+
+      window.scrollTo(0, 0);
+    }
+
+    function handleRoute() {
+      const hash = window.location.hash || '#home';
+
+      if (hash === '#projects') {
+        showView('view-projects', true);
+      } else if (hash === '#about') {
+        showView('view-about', true);
+      } else if (hash.startsWith('#project/')) {
+        const idx = parseInt(hash.replace('#project/', ''), 10);
+        if (!isNaN(idx)) {
+          renderSingleProject(idx);
+          showView('view-project', true);
+        } else {
+          showView('view-projects', true);
+        }
+      } else {
+        showView('view-home', false);
+      }
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+
+    // Reindirizzamento automatico verso /admin dopo il login da invito Netlify
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

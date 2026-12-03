@@ -1,0 +1,39 @@
+{
+  "slides": [
+    {
+      "leftImage": "https://picsum.photos/seed/home1a/1000/1400",
+      "rightImage": "https://picsum.photos/seed/home1b/1000/1400",
+      "alt": "Scatto Home 1"
+    },
+    {
+      "leftImage": "https://picsum.photos/seed/home2a/1000/1400",
+      "rightImage": "https://picsum.photos/seed/home2b/1000/1400",
+      "alt": "Scatto Home 2"
+    },
+    {
+      "leftImage": "https://picsum.photos/seed/home3a/1000/1400",
+      "rightImage": "https://picsum.photos/seed/home3b/1000/1400",
+      "alt": "Scatto Home 3"
+    },
+    {
+      "leftImage": "https://picsum.photos/seed/home4a/1000/1400",
+      "rightImage": "https://picsum.photos/seed/home4b/1000/1400",
+      "alt": "Scatto Home 4"
+    },
+    {
+      "leftImage": "https://picsum.photos/seed/home5a/1000/1400",
+      "rightImage": "https://picsum.photos/seed/home5b/1000/1400",
+      "alt": "Scatto Home 5"
+    },
+    {
+      "leftImage": "https://picsum.photos/seed/home6a/1000/1400",
+      "rightImage": "https://picsum.photos/seed/home6b/1000/1400",
+      "alt": "Scatto Home 6"
+    },
+    {
+      "leftImage": "https://picsum.photos/seed/home7a/1000/1400",
+      "rightImage": "https://picsum.photos/seed/home7b/1000/1400",
+      "alt": "Scatto Home 7"
+    }
+  ]
+}
