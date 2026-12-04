@@ -1,44 +1,44 @@
 {
   "slides": [
     {
-      "image": "images/img20260306_22473313.jpg",
+      "image": "images/homepage/img20260306_22473313.jpg",
       "position": "center",
-      "alt": "Home 1"
+      "alt": "img20260306_22473313"
     },
     {
-      "image": "images/img20260828_14345710-1.jpg",
+      "image": "images/homepage/img20260307_00014031.jpg",
       "position": "center",
-      "alt": "Home 2"
+      "alt": "img20260307_00014031"
     },
     {
-      "image": "images/img20260828_14201980.jpg",
+      "image": "images/homepage/img20260828_14201980.jpg",
       "position": "center",
-      "alt": "Home 3"
+      "alt": "img20260828_14201980"
     },
     {
-      "image": "images/img20260828_14345710.jpg",
+      "image": "images/homepage/img20260828_14345710.jpg",
       "position": "center",
-      "alt": "Home 4"
+      "alt": "img20260828_14345710"
     },
     {
-      "image": "images/img20260910_16005419.jpg",
+      "image": "images/homepage/img20260910_16005419.jpg",
       "position": "center",
-      "alt": "Home 5"
+      "alt": "img20260910_16005419"
     },
     {
-      "image": "images/img20260910_16015210.jpg",
+      "image": "images/homepage/img20260910_16015210.jpg",
       "position": "center",
-      "alt": "Home 6"
+      "alt": "img20260910_16015210"
     },
     {
-      "image": "images/img20261106_15151705.jpg",
+      "image": "images/homepage/img20261106_15151705.jpg",
       "position": "center",
-      "alt": "Home 7"
+      "alt": "img20261106_15151705"
     },
     {
-      "image": "images/img20261106_15195978.jpg",
+      "image": "images/homepage/img20261106_15195978.jpg",
       "position": "center",
-      "alt": "Home 8"
+      "alt": "img20261106_15195978"
     }
   ]
 }
