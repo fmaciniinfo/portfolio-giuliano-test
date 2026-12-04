@@ -245,20 +245,6 @@
       ]
     },
     {
-      "title": "fabio figo",
-      "coverImage": "images/logo_progetti/fabio figo/_DSC1935.JPG",
-      "photos": [
-        {
-          "image": "images/logo_progetti/fabio figo/_DSC1936.JPG",
-          "alt": "fabio figo"
-        },
-        {
-          "image": "images/logo_progetti/fabio figo/_DSC1935.JPG",
-          "alt": "fabio figo"
-        }
-      ]
-    },
-    {
       "title": "Flowers-Series",
       "coverImage": "images/logo_progetti/Flowers-Series/Image_20260422_0001.jpg",
       "photos": [
@@ -333,6 +319,20 @@
         {
           "image": "images/logo_progetti/Flowers-Series/img20261019_17010617.jpg",
           "alt": "Flowers-Series"
+        }
+      ]
+    },
+    {
+      "title": "fabio figo",
+      "coverImage": "images/_DSC1934.JPG",
+      "photos": [
+        {
+          "image": "images/logo_progetti/fabio figo/_DSC1935.JPG",
+          "alt": "fabio figo"
+        },
+        {
+          "image": "images/logo_progetti/fabio figo/_DSC1936.JPG",
+          "alt": "fabio figo"
         }
       ]
     },
