@@ -1,20 +1,6 @@
 {
   "projects": [
     {
-      "title": "fabio figo",
-      "coverImage": "images/logo_progetti/fabio figo/_DSC1935.JPG",
-      "photos": [
-        {
-          "image": "images/logo_progetti/fabio figo/_DSC1935.JPG",
-          "alt": "fabio figo"
-        },
-        {
-          "image": "images/logo_progetti/fabio figo/_DSC1936.JPG",
-          "alt": "fabio figo"
-        }
-      ]
-    },
-    {
       "title": "Alexander (48)",
       "coverImage": "images/logo_progetti/Alexander (48)/1.jpg",
       "photos": [
@@ -255,6 +241,20 @@
         {
           "image": "images/logo_progetti/Archetypes Scans/8-2.jpg",
           "alt": "Archetypes Scans"
+        }
+      ]
+    },
+    {
+      "title": "fabio figo",
+      "coverImage": "images/_DSC1933.JPG",
+      "photos": [
+        {
+          "image": "images/logo_progetti/fabio figo/_DSC1936.JPG",
+          "alt": "fabio figo"
+        },
+        {
+          "image": "images/logo_progetti/fabio figo/_DSC1935.JPG",
+          "alt": "fabio figo"
         }
       ]
     },
