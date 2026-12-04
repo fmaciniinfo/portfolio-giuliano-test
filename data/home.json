@@ -1,42 +1,42 @@
 {
   "slides": [
     {
-      "image": "https://picsum.photos/seed/home1/1200/1600",
+      "image": "images/img20260306_22473313.jpg",
       "position": "center",
       "alt": "Home 1"
     },
     {
-      "image": "https://picsum.photos/seed/home2/1200/1600",
+      "image": "images/img20260828_14345710-1.jpg",
       "position": "center",
       "alt": "Home 2"
     },
     {
-      "image": "https://picsum.photos/seed/home3/1200/1600",
+      "image": "images/img20260828_14201980.jpg",
       "position": "center",
       "alt": "Home 3"
     },
     {
-      "image": "https://picsum.photos/seed/home4/1200/1600",
+      "image": "images/img20260828_14345710.jpg",
       "position": "center",
       "alt": "Home 4"
     },
     {
-      "image": "https://picsum.photos/seed/home5/1200/1600",
+      "image": "images/img20260910_16005419.jpg",
       "position": "center",
       "alt": "Home 5"
     },
     {
-      "image": "https://picsum.photos/seed/home6/1200/1600",
+      "image": "images/img20260910_16015210.jpg",
       "position": "center",
       "alt": "Home 6"
     },
     {
-      "image": "https://picsum.photos/seed/home7/1200/1600",
+      "image": "images/img20261106_15151705.jpg",
       "position": "center",
       "alt": "Home 7"
     },
     {
-      "image": "https://picsum.photos/seed/home8/1200/1600",
+      "image": "images/img20261106_15195978.jpg",
       "position": "center",
       "alt": "Home 8"
     }
