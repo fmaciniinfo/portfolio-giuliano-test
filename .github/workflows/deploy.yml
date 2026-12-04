@@ -1,0 +1,135 @@
+name: Build e Pubblica Portfolio
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Genera dati automatici dalle cartelle images
+        run: |
+          python3 - << 'EOF'
+          import os, json, re
+          from urllib.parse import quote
+
+          EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"}
+
+          def natural_key(s):
+              return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)]
+
+          def web_path(*parts):
+              return "/".join(quote(p) for p in parts)
+
+          def list_images(directory):
+              if not os.path.isdir(directory):
+                  return []
+              return sorted(
+                  (f for f in os.listdir(directory)
+                   if not f.startswith(".")
+                   and os.path.isfile(os.path.join(directory, f))
+                   and os.path.splitext(f)[1].lower() in EXTS),
+                  key=natural_key
+              )
+
+          os.makedirs("data", exist_ok=True)
+
+          # 1. HOMEPAGE (images/Homepage)
+          home_imgs = list_images(os.path.join("images", "Homepage"))
+          home_data = {
+              "slides": [
+                  {
+                      "image": web_path("images", "Homepage", f),
+                      "position": "center",
+                      "alt": os.path.splitext(f)[0]
+                  }
+                  for f in home_imgs
+              ]
+          }
+          with open(os.path.join("data", "home.json"), "w", encoding="utf-8") as out:
+              json.dump(home_data, out, ensure_ascii=False, indent=2)
+
+          # 2. PROGETTI (images/Progetti/<Nome Progetto>)
+          projects_root = os.path.join("images", "Progetti")
+          projects = []
+          if os.path.isdir(projects_root):
+              folders = sorted(
+                  (d for d in os.listdir(projects_root)
+                   if not d.startswith(".") and os.path.isdir(os.path.join(projects_root, d))),
+                  key=natural_key
+              )
+              for folder in folders:
+                  files = list_images(os.path.join(projects_root, folder))
+                  if not files:
+                      continue
+                  cover = next(
+                      (f for f in files if re.search(r"(anteprima|preview|cover|copertina)", os.path.splitext(f)[0], re.I)),
+                      None
+                  )
+                  if cover:
+                      gallery = [f for f in files if f != cover] or [cover]
+                  else:
+                      cover = files[0]
+                      gallery = files
+
+                  clean_title = folder.strip()
+                  projects.append({
+                      "title": clean_title,
+                      "coverImage": web_path("images", "Progetti", folder, cover),
+                      "photos": [
+                          {
+                              "image": web_path("images", "Progetti", folder, f),
+                              "alt": f"{clean_title} - {i}"
+                          }
+                          for i, f in enumerate(gallery, 1)
+                      ]
+                  })
+
+          with open(os.path.join("data", "projects.json"), "w", encoding="utf-8") as out:
+              json.dump({"projects": projects}, out, ensure_ascii=False, indent=2)
+
+          # 3. LOGO (images/Logo) -> aggiorna solo logoImage dentro data/settings.json
+          settings_path = os.path.join("data", "settings.json")
+          settings = {}
+          if os.path.isfile(settings_path):
+              with open(settings_path, "r", encoding="utf-8") as f:
+                  settings = json.load(f)
+
+          logo_imgs = list_images(os.path.join("images", "Logo"))
+          if logo_imgs:
+              settings["logoImage"] = web_path("images", "Logo", logo_imgs[0])
+
+          with open(settings_path, "w", encoding="utf-8") as out:
+              json.dump(settings, out, ensure_ascii=False, indent=2)
+
+          print(f"Generati: {len(home_imgs)} foto Home, {len(projects)} progetti, {len(logo_imgs)} logo.")
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
