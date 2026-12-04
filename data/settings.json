@@ -1,7 +1,9 @@
 {
-  "siteTitle": "Nome Fotografa — Fotografia",
-  "email": "info@esempio.it",
-  "instagramHandle": "@nomeprofilo",
-  "instagramUrl": "https://www.instagram.com/nomeprofilo/",
-  "homeIntervalSeconds": 6
+  "siteTitle": "Giulia Fegez — Portfolio",
+  "logoImage": "",
+  "email": "info@giuliafegez.it",
+  "instagramHandle": "@giuliafegez",
+  "instagramUrl": "https://www.instagram.com/",
+  "extraLinks": [],
+  "homeIntervalSeconds": 7
 }

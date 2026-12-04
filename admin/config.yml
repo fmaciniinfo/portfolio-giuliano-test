@@ -14,13 +14,17 @@ collections:
         label: "Home Page (Slideshow)"
         file: "data/home.json"
         fields:
-          - label: "Foto della Home (1 foto per schermata)"
+          - label: "Foto della Home (trascina per cambiare ordine)"
             name: "slides"
             widget: "list"
             summary: "{{fields.alt}}"
             fields:
-              - { label: "Immagine", name: "image", widget: "image" }
-              - label: "Punto focale su smartphone / schermi stretti"
+              - label: "Immagine"
+                name: "image"
+                widget: "image"
+                media_folder: "/images/Homepage"
+                public_folder: "/images/Homepage"
+              - label: "Inquadratura su schermi stretti / smartphone"
                 name: "position"
                 widget: "select"
                 default: "center"
@@ -30,41 +34,83 @@ collections:
                   - { label: "Basso", value: "bottom" }
                   - { label: "Sinistra", value: "left" }
                   - { label: "Destra", value: "right" }
-              - { label: "Descrizione breve", name: "alt", widget: "string", default: "Scatto Home" }
+              - { label: "Nome breve (solo per orientarti)", name: "alt", widget: "string", default: "Foto Home" }
 
       - name: "projects"
         label: "Progetti (Portfolio)"
         file: "data/projects.json"
         fields:
-          - label: "Elenco Progetti"
+          - label: "Elenco Progetti (trascina per cambiare ordine)"
             name: "projects"
             widget: "list"
             summary: "{{fields.title}}"
             fields:
               - { label: "Titolo del Progetto", name: "title", widget: "string" }
-              - { label: "Immagine di Anteprima (formato orizzontale)", name: "coverImage", widget: "image" }
-              - label: "Foto del Progetto (in colonna)"
+              - label: "Immagine di Anteprima (orizzontale)"
+                name: "coverImage"
+                widget: "image"
+                media_folder: "/images/Progetti"
+                public_folder: "/images/Progetti"
+              - label: "Foto del Progetto (trascina per cambiare ordine)"
                 name: "photos"
                 widget: "list"
                 fields:
-                  - { label: "Immagine", name: "image", widget: "image" }
-                  - { label: "Descrizione breve", name: "alt", widget: "string", required: false }
+                  - label: "Immagine"
+                    name: "image"
+                    widget: "image"
+                    media_folder: "/images/Progetti"
+                    public_folder: "/images/Progetti"
+                  - { label: "Descrizione breve (opzionale)", name: "alt", widget: "string", required: false }
 
       - name: "about"
-        label: "About & Curriculum PDF"
+        label: "About & Artistic CV"
         file: "data/about.json"
         fields:
           - { label: "Nome", name: "name", widget: "string" }
-          - { label: "Descrizione / Biografia", name: "bio", widget: "text" }
-          - { label: "Testo del link Curriculum", name: "cvLabel", widget: "string", default: "Curriculum Artistico (PDF)" }
-          - { label: "File Curriculum (PDF)", name: "cvPdf", widget: "file", required: false }
+          - { label: "Biografia", name: "bio", widget: "text" }
+          - { label: "Titolo del Curriculum", name: "cvTitle", widget: "string", default: "Artistic CV" }
+          - label: "Sezioni del Curriculum (2 colonne)"
+            name: "cvSections"
+            widget: "list"
+            summary: "{{fields.heading}} ({{fields.column}})"
+            fields:
+              - { label: "Titolo Sezione (es. EXHIBITIONS, AWARDS)", name: "heading", widget: "string" }
+              - label: "Colonna su Desktop"
+                name: "column"
+                widget: "select"
+                default: "left"
+                options:
+                  - { label: "Colonna Sinistra", value: "left" }
+                  - { label: "Colonna Destra", value: "right" }
+              - label: "Voci della Sezione"
+                name: "entries"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Titolo opera / progetto (opzionale)", name: "title", widget: "string", required: false }
+                  - { label: "Sottotitolo / Tipo (es. Dummy, Video installation - opzionale)", name: "subtitle", widget: "string", required: false }
+                  - { label: "Dettagli, luoghi e date (vai a capo per ogni riga)", name: "details", widget: "text", required: false }
 
       - name: "settings"
-        label: "Contatti & Impostazioni"
+        label: "Simbolo Home, Contatti & Impostazioni"
         file: "data/settings.json"
         fields:
           - { label: "Titolo del Sito (scheda browser)", name: "siteTitle", widget: "string" }
+          - label: "Simbolo Home & Icona Browser (PNG/SVG trasparente consigliato)"
+            name: "logoImage"
+            widget: "image"
+            required: false
+            media_folder: "/images"
+            public_folder: "/images"
           - { label: "Email (in basso a destra)", name: "email", widget: "string" }
-          - { label: "Nome profilo Instagram (es. @nomeprofilo)", name: "instagramHandle", widget: "string" }
+          - { label: "Nome profilo Instagram (es. @giuliafegez)", name: "instagramHandle", widget: "string" }
           - { label: "Link Profilo Instagram", name: "instagramUrl", widget: "string" }
-          - { label: "Secondi tra uno scatto e l'altro in Home", name: "homeIntervalSeconds", widget: "number", default: 6, value_type: "int", min: 3, max: 15 }
+          - label: "Altri Link / Contatti aggiuntivi (opzionale)"
+            name: "extraLinks"
+            widget: "list"
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Testo visibile (es. Vimeo, Telefono)", name: "label", widget: "string" }
+              - { label: "Link (es. https://... oppure tel:+39...)", name: "url", widget: "string" }
+          - { label: "Secondi tra un cambio foto e l'altro in Home", name: "homeIntervalSeconds", widget: "number", default: 7, value_type: "int", min: 4, max: 20 }

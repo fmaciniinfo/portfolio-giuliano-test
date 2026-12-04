@@ -1,34 +1,44 @@
 {
   "slides": [
     {
-      "image": "https://picsum.photos/seed/home1a/1800/1200",
+      "image": "https://picsum.photos/seed/home1/1200/1600",
       "position": "center",
-      "alt": "Scatto Home 1"
+      "alt": "Home 1"
     },
     {
-      "image": "https://picsum.photos/seed/home2a/1800/1200",
+      "image": "https://picsum.photos/seed/home2/1200/1600",
       "position": "center",
-      "alt": "Scatto Home 2"
+      "alt": "Home 2"
     },
     {
-      "image": "https://picsum.photos/seed/home3a/1800/1200",
+      "image": "https://picsum.photos/seed/home3/1200/1600",
       "position": "center",
-      "alt": "Scatto Home 3"
+      "alt": "Home 3"
     },
     {
-      "image": "https://picsum.photos/seed/home4a/1800/1200",
+      "image": "https://picsum.photos/seed/home4/1200/1600",
       "position": "center",
-      "alt": "Scatto Home 4"
+      "alt": "Home 4"
     },
     {
-      "image": "https://picsum.photos/seed/home5a/1800/1200",
+      "image": "https://picsum.photos/seed/home5/1200/1600",
       "position": "center",
-      "alt": "Scatto Home 5"
+      "alt": "Home 5"
     },
     {
-      "image": "https://picsum.photos/seed/home6a/1800/1200",
+      "image": "https://picsum.photos/seed/home6/1200/1600",
       "position": "center",
-      "alt": "Scatto Home 6"
+      "alt": "Home 6"
+    },
+    {
+      "image": "https://picsum.photos/seed/home7/1200/1600",
+      "position": "center",
+      "alt": "Home 7"
+    },
+    {
+      "image": "https://picsum.photos/seed/home8/1200/1600",
+      "position": "center",
+      "alt": "Home 8"
     }
   ]
 }

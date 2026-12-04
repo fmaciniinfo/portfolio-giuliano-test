@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio Fotografia</title>
+  <title>Giulia Fegez — Portfolio</title>
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' fill='none' stroke='%23111111' stroke-width='1.4'/%3E%3Ccircle cx='8' cy='8' r='1.8' fill='%23111111'/%3E%3C/svg%3E" />
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <style>
     * {
@@ -42,7 +43,7 @@
       position: fixed;
       z-index: 1000;
       font-size: 16px;
-      line-height: 1.2;
+      line-height: 1.25;
       letter-spacing: 0.02em;
     }
 
@@ -88,14 +89,21 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       cursor: pointer;
       transition: opacity 0.2s ease;
     }
 
     .home-symbol:hover {
       opacity: 0.55;
+    }
+
+    .home-symbol img {
+      max-width: 24px;
+      max-height: 24px;
+      object-fit: contain;
+      display: block;
     }
 
     .ig-link {
@@ -122,7 +130,8 @@
     }
 
     /* =========================
-       HOME FULLSCREEN SLIDESHOW (1 foto alla volta)
+       HOME FULLSCREEN SLIDESHOW
+       2 foto affiancate che cambiano 1 alla volta con dissolvenza lenta
        ========================= */
     #view-home {
       position: fixed;
@@ -134,28 +143,36 @@
       background-color: #ffffff;
     }
 
-    .home-slide {
+    .home-grid {
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+
+    .home-slot {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .home-slot img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: 0;
-      transition: opacity 1.8s ease-in-out;
-      pointer-events: none;
-    }
-
-    .home-slide.current {
-      opacity: 1;
-    }
-
-    .home-slide img {
-      width: 100%;
-      height: 100%;
       object-fit: cover;
       object-position: center;
+      opacity: 0;
+      transition: opacity 3.6s ease-in-out;
       display: block;
       user-select: none;
       -webkit-user-drag: none;
+    }
+
+    .home-slot img.visible {
+      opacity: 1;
     }
 
     /* =========================
@@ -247,48 +264,91 @@
     }
 
     /* =========================
-       ABOUT & CURRICULUM PDF
+       ABOUT & ARTISTIC CV (2 COLONNE)
        ========================= */
     #view-about {
-      padding: 110px 24px 120px 24px;
+      padding: 100px 48px 130px 48px;
     }
 
-    .about-container {
-      max-width: 620px;
-      margin: 0 auto;
+    .about-header {
+      max-width: 640px;
+      margin: 0 auto 56px auto;
       text-align: center;
     }
 
     .about-name {
       font-size: 24px;
       font-weight: normal;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       letter-spacing: 0.03em;
     }
 
     .about-bio {
       font-size: 16px;
       line-height: 1.65;
-      margin-bottom: 40px;
       white-space: pre-line;
     }
 
-    .cv-pdf-wrapper {
-      padding-top: 28px;
+    .cv-container {
+      max-width: 1020px;
+      margin: 0 auto;
       border-top: 1px solid #e5e5e5;
+      padding-top: 40px;
     }
 
-    .cv-pdf-link {
-      display: inline-block;
-      font-size: 16px;
+    .cv-main-title {
+      font-size: 18px;
+      font-weight: normal;
       font-style: italic;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      transition: opacity 0.2s ease;
+      text-align: center;
+      margin-bottom: 36px;
     }
 
-    .cv-pdf-link:hover {
-      opacity: 0.55;
+    .cv-two-columns {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      column-gap: 64px;
+      align-items: start;
+    }
+
+    .cv-section {
+      margin-bottom: 34px;
+    }
+
+    .cv-section-heading {
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .cv-entry {
+      margin-bottom: 18px;
+    }
+
+    .cv-entry-title {
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    .cv-entry-subtitle {
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.4;
+      margin-bottom: 4px;
+      color: #333333;
+    }
+
+    .cv-entry-details {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #222222;
+    }
+
+    .cv-entry-details p {
+      margin-bottom: 4px;
     }
 
     /* =========================
@@ -304,9 +364,22 @@
       #view-projects {
         padding: 90px 36px 110px 36px;
       }
+
+      .cv-two-columns {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+      }
     }
 
     @media (max-width: 768px) {
+      .home-slot.slot-right {
+        display: none;
+      }
+
+      .home-slot.slot-left {
+        width: 100%;
+      }
+
       .nav-item {
         font-size: 15px;
       }
@@ -315,6 +388,10 @@
       .nav-top-right { top: 18px; right: 18px; }
       .nav-bottom-left { bottom: 18px; left: 18px; }
       .nav-bottom-right { bottom: 18px; right: 18px; }
+
+      #view-about {
+        padding: 90px 24px 120px 24px;
+      }
     }
 
     @media (max-width: 540px) {
@@ -350,7 +427,7 @@
       <a href="#about" class="nav-link" id="nav-about">about</a>
     </div>
 
-    <div class="nav-item nav-bottom-right">
+    <div class="nav-item nav-bottom-right" id="nav-contacts-box">
       <a href="mailto:info@esempio.it" class="nav-link" id="nav-email">info@esempio.it</a>
       <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="ig-link" id="nav-instagram" aria-label="Instagram" title="Instagram">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -363,8 +440,19 @@
     </div>
   </nav>
 
-  <!-- VISTA HOME -->
-  <section id="view-home" class="view active" aria-label="Home slideshow"></section>
+  <!-- VISTA HOME (2 slot affiancati che si alternano 1 alla volta) -->
+  <section id="view-home" class="view active" aria-label="Home slideshow">
+    <div class="home-grid">
+      <div class="home-slot slot-left" id="home-slot-left">
+        <img class="visible" alt="" />
+        <img alt="" />
+      </div>
+      <div class="home-slot slot-right" id="home-slot-right">
+        <img class="visible" alt="" />
+        <img alt="" />
+      </div>
+    </div>
+  </section>
 
   <!-- VISTA PROJECTS -->
   <main id="view-projects" class="view">
@@ -379,13 +467,17 @@
     </div>
   </main>
 
-  <!-- VISTA ABOUT -->
+  <!-- VISTA ABOUT & CV -->
   <main id="view-about" class="view">
-    <div class="about-container">
+    <div class="about-header">
       <h1 class="about-name" id="about-name"></h1>
       <p class="about-bio" id="about-bio"></p>
-      <div class="cv-pdf-wrapper" id="cv-pdf-wrapper" style="display: none;">
-        <a href="#" target="_blank" rel="noopener noreferrer" class="cv-pdf-link" id="cv-pdf-link">Curriculum Artistico (PDF)</a>
+    </div>
+    <div class="cv-container">
+      <h2 class="cv-main-title" id="cv-main-title">Artistic CV</h2>
+      <div class="cv-two-columns">
+        <div class="cv-col-left" id="cv-col-left"></div>
+        <div class="cv-col-right" id="cv-col-right"></div>
       </div>
     </div>
   </main>
@@ -398,8 +490,13 @@
       about: {}
     };
 
-    let currentSlideIndex = 0;
     let slideTimer = null;
+    let nextPhotoIndex = 0;
+    let nextSlotToUpdate = 'left';
+    const slotState = {
+      left: { activeLayer: 0 },
+      right: { activeLayer: 0 }
+    };
 
     async function loadData() {
       try {
@@ -416,7 +513,7 @@
         siteData.about = await aboutRes.json();
 
         applySettings();
-        renderHome();
+        initHomeSlideshow();
         renderProjects();
         renderAbout();
         handleRoute();
@@ -429,6 +526,22 @@
     function applySettings() {
       const s = siteData.settings;
       if (s.siteTitle) document.title = s.siteTitle;
+
+      // Simbolo Home + Favicon nel browser
+      if (s.logoImage && s.logoImage.trim() !== '') {
+        const navHome = document.getElementById('nav-home');
+        navHome.innerHTML = '';
+        const logoImg = document.createElement('img');
+        logoImg.src = s.logoImage;
+        logoImg.alt = 'Home';
+        navHome.appendChild(logoImg);
+
+        const favicon = document.getElementById('site-favicon');
+        if (favicon) {
+          favicon.removeAttribute('type');
+          favicon.href = s.logoImage;
+        }
+      }
 
       const emailEl = document.getElementById('nav-email');
       if (s.email) {
@@ -445,46 +558,94 @@
       if (s.instagramHandle) {
         igHandleEl.textContent = s.instagramHandle;
       }
+
+      // Eventuali contatti/link aggiuntivi
+      const contactsBox = document.getElementById('nav-contacts-box');
+      contactsBox.querySelectorAll('.extra-contact-link').forEach(el => el.remove());
+      (s.extraLinks || []).forEach(item => {
+        if (!item.label || !item.url) return;
+        const a = document.createElement('a');
+        a.className = 'nav-link extra-contact-link';
+        a.textContent = item.label;
+        a.href = item.url;
+        if (item.url.startsWith('http')) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        contactsBox.appendChild(a);
+      });
     }
 
-    function renderHome() {
+    function setSlotImageImmediate(slotName, slide) {
+      const slotEl = document.getElementById('home-slot-' + slotName);
+      const imgs = slotEl.querySelectorAll('img');
+      const activeIdx = slotState[slotName].activeLayer;
+      imgs[activeIdx].src = slide.image;
+      imgs[activeIdx].alt = slide.alt || '';
+      imgs[activeIdx].style.objectPosition = slide.position || 'center';
+      imgs[activeIdx].classList.add('visible');
+      imgs[1 - activeIdx].classList.remove('visible');
+    }
+
+    function crossfadeSlot(slotName, slide) {
+      const slotEl = document.getElementById('home-slot-' + slotName);
+      const imgs = slotEl.querySelectorAll('img');
+      const currentIdx = slotState[slotName].activeLayer;
+      const nextIdx = 1 - currentIdx;
+      const nextImg = imgs[nextIdx];
+      const currentImg = imgs[currentIdx];
+
+      const triggerFade = () => {
+        nextImg.classList.add('visible');
+        currentImg.classList.remove('visible');
+        slotState[slotName].activeLayer = nextIdx;
+      };
+
+      nextImg.onload = triggerFade;
+      nextImg.alt = slide.alt || '';
+      nextImg.style.objectPosition = slide.position || 'center';
+      nextImg.src = slide.image;
+
+      if (nextImg.complete && nextImg.naturalWidth > 0) {
+        nextImg.onload = null;
+        requestAnimationFrame(triggerFade);
+      }
+    }
+
+    function initHomeSlideshow() {
       const homeEl = document.getElementById('view-home');
-      homeEl.innerHTML = '';
-
-      const slides = siteData.home.slides || [];
-      slides.forEach((slide, idx) => {
-        const imgSrc = slide.image || slide.leftImage;
-        if (!imgSrc) return;
-
-        const slideDiv = document.createElement('div');
-        slideDiv.className = 'home-slide' + (idx === 0 ? ' current' : '');
-
-        const img = document.createElement('img');
-        img.src = imgSrc;
-        img.alt = slide.alt || '';
-        img.style.objectPosition = slide.position || 'center';
-        slideDiv.appendChild(img);
-
-        homeEl.appendChild(slideDiv);
-      });
-
       homeEl.onclick = () => {
         window.location.hash = '#projects';
       };
 
-      startSlideshow();
-    }
+      const slides = siteData.home.slides || [];
+      if (slides.length === 0) return;
 
-    function startSlideshow() {
+      // Imposta le prime 2 foto affiancate
+      setSlotImageImmediate('left', slides[0]);
+      if (slides.length > 1) {
+        setSlotImageImmediate('right', slides[1]);
+        nextPhotoIndex = 2 % slides.length;
+      } else {
+        setSlotImageImmediate('right', slides[0]);
+        return;
+      }
+
       if (slideTimer) clearInterval(slideTimer);
-      const slides = document.querySelectorAll('.home-slide');
-      if (slides.length <= 1) return;
+      const intervalMs = (siteData.settings.homeIntervalSeconds || 7) * 1000;
 
-      const intervalMs = (siteData.settings.homeIntervalSeconds || 6) * 1000;
       slideTimer = setInterval(() => {
-        slides[currentSlideIndex].classList.remove('current');
-        currentSlideIndex = (currentSlideIndex + 1) % slides.length;
-        slides[currentSlideIndex].classList.add('current');
+        const isMobile = window.innerWidth <= 768;
+        const slideToShow = slides[nextPhotoIndex];
+
+        if (isMobile) {
+          crossfadeSlot('left', slideToShow);
+        } else {
+          crossfadeSlot(nextSlotToUpdate, slideToShow);
+          nextSlotToUpdate = (nextSlotToUpdate === 'left') ? 'right' : 'left';
+        }
+
+        nextPhotoIndex = (nextPhotoIndex + 1) % slides.length;
       }, intervalMs);
     }
 
@@ -544,17 +705,64 @@
       const about = siteData.about || {};
       document.getElementById('about-name').textContent = about.name || '';
       document.getElementById('about-bio').textContent = about.bio || '';
+      document.getElementById('cv-main-title').textContent = about.cvTitle || 'Artistic CV';
 
-      const cvWrapper = document.getElementById('cv-pdf-wrapper');
-      const cvLink = document.getElementById('cv-pdf-link');
+      const colLeft = document.getElementById('cv-col-left');
+      const colRight = document.getElementById('cv-col-right');
+      colLeft.innerHTML = '';
+      colRight.innerHTML = '';
 
-      if (about.cvPdf) {
-        cvLink.href = about.cvPdf;
-        cvLink.textContent = about.cvLabel || 'Curriculum Artistico (PDF)';
-        cvWrapper.style.display = 'block';
-      } else {
-        cvWrapper.style.display = 'none';
-      }
+      (about.cvSections || []).forEach(section => {
+        const secDiv = document.createElement('div');
+        secDiv.className = 'cv-section';
+
+        if (section.heading) {
+          const heading = document.createElement('h3');
+          heading.className = 'cv-section-heading';
+          heading.textContent = section.heading;
+          secDiv.appendChild(heading);
+        }
+
+        (section.entries || []).forEach(entry => {
+          const entryDiv = document.createElement('div');
+          entryDiv.className = 'cv-entry';
+
+          if (entry.title) {
+            const titleEl = document.createElement('div');
+            titleEl.className = 'cv-entry-title';
+            titleEl.textContent = entry.title;
+            entryDiv.appendChild(titleEl);
+          }
+
+          if (entry.subtitle) {
+            const subEl = document.createElement('div');
+            subEl.className = 'cv-entry-subtitle';
+            subEl.textContent = entry.subtitle;
+            entryDiv.appendChild(subEl);
+          }
+
+          if (entry.details) {
+            const detDiv = document.createElement('div');
+            detDiv.className = 'cv-entry-details';
+            entry.details.split('\n').forEach(line => {
+              const trimmed = line.trim();
+              if (!trimmed) return;
+              const p = document.createElement('p');
+              p.textContent = trimmed;
+              detDiv.appendChild(p);
+            });
+            entryDiv.appendChild(detDiv);
+          }
+
+          secDiv.appendChild(entryDiv);
+        });
+
+        if (section.column === 'right') {
+          colRight.appendChild(secDiv);
+        } else {
+          colLeft.appendChild(secDiv);
+        }
+      });
     }
 
     function showView(viewId, showNav) {
