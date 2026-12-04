@@ -36,7 +36,7 @@ jobs:
               return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)]
 
           def norm(p):
-              return unquote(p or "").lstrip("/")
+              return unquote(p or "").strip().lstrip("/")
 
           def list_images(directory):
               if not os.path.isdir(directory):
@@ -60,32 +60,49 @@ jobs:
 
           os.makedirs("data", exist_ok=True)
 
-          # 1. HOMEPAGE (images/homepage) - mantiene l'ordine scelto su Pages CMS
+          # 1. HOMEPAGE - rispetta sempre l'ordine salvato su Pages CMS
           home_path = os.path.join("data", "home.json")
           old_home = load_json(home_path, {"slides": []})
           actual_home = list_images(os.path.join("images", "homepage"))
           actual_home_set = set(actual_home)
 
           new_slides = []
-          seen_home = set()
+          seen_paths = set()
+          seen_home_files = set()
+
           for slide in old_home.get("slides", []):
               p = norm(slide.get("image", ""))
-              fname = os.path.basename(p) if p.startswith("images/homepage/") else ""
-              if fname in actual_home_set and fname not in seen_home:
+              if not p:
+                  continue
+
+              resolved = None
+              if os.path.isfile(p):
+                  resolved = p
+              else:
+                  base = os.path.basename(p)
+                  if base in actual_home_set:
+                      resolved = f"images/homepage/{base}"
+
+              if resolved and resolved not in seen_paths:
                   new_slides.append({
-                      "image": f"images/homepage/{fname}",
+                      "image": resolved,
                       "position": slide.get("position") or "center",
-                      "alt": slide.get("alt") or os.path.splitext(fname)[0]
+                      "alt": slide.get("alt") or os.path.splitext(os.path.basename(resolved))[0]
                   })
-                  seen_home.add(fname)
+                  seen_paths.add(resolved)
+                  if resolved.startswith("images/homepage/"):
+                      seen_home_files.add(os.path.basename(resolved))
 
           for fname in actual_home:
-              if fname not in seen_home:
+              if fname not in seen_home_files:
+                  full = f"images/homepage/{fname}"
                   new_slides.append({
-                      "image": f"images/homepage/{fname}",
+                      "image": full,
                       "position": "center",
                       "alt": os.path.splitext(fname)[0]
                   })
+                  seen_paths.add(full)
+                  seen_home_files.add(fname)
 
           with open(home_path, "w", encoding="utf-8") as out:
               json.dump({"slides": new_slides}, out, ensure_ascii=False, indent=2)
@@ -100,7 +117,7 @@ jobs:
           with open(settings_path, "w", encoding="utf-8") as out:
               json.dump(settings, out, ensure_ascii=False, indent=2)
 
-          # 3. PROGETTI (sottocartelle dentro images/logo_progetti) - mantiene ordine progetti e foto
+          # 3. PROGETTI - rispetta preview scelta e ordine di progetti e foto
           projects_path = os.path.join("data", "projects.json")
           old_projects = load_json(projects_path, {"projects": []}).get("projects", [])
 
@@ -131,55 +148,70 @@ jobs:
               files_set = set(files)
               clean_title = (existing.get("title") if existing and existing.get("title") else folder).strip()
 
-              # Copertina: mantiene quella scelta se esiste ancora, altrimenti cerca "anteprima" o la prima foto
-              cover_file = None
+              # Copertina: mantiene qualsiasi file scelto su Pages CMS purché esista nel repository
+              cover_path = None
               if existing:
                   cp = norm(existing.get("coverImage", ""))
-                  cf = os.path.basename(cp) if cp.startswith(f"images/logo_progetti/{folder}/") else ""
-                  if cf in files_set:
-                      cover_file = cf
+                  if cp and os.path.isfile(cp):
+                      cover_path = cp
 
               auto_cover = next(
                   (f for f in files if re.search(r"(anteprima|preview|cover|copertina)", os.path.splitext(f)[0], re.I)),
                   None
               )
-              if not cover_file:
-                  cover_file = auto_cover or files[0]
+              if not cover_path:
+                  chosen = auto_cover or files[0]
+                  cover_path = f"images/logo_progetti/{folder}/{chosen}"
 
-              # Foto del progetto: mantiene l'ordine esistente e aggiunge eventuali nuove foto in fondo
+              # Foto del progetto: mantiene ordine e file scelti su Pages CMS + aggiunge eventuali nuovi file dalla cartella
               new_photos = []
-              seen_files = set()
+              seen_photo_paths = set()
+              seen_folder_files = set()
+
               if existing:
                   for ph in existing.get("photos", []):
                       pp = norm(ph.get("image", ""))
-                      pf = os.path.basename(pp) if pp.startswith(f"images/logo_progetti/{folder}/") else ""
-                      if pf in files_set and pf not in seen_files:
+                      if not pp:
+                          continue
+                      resolved = None
+                      if os.path.isfile(pp):
+                          resolved = pp
+                      else:
+                          base = os.path.basename(pp)
+                          if base in files_set:
+                              resolved = f"images/logo_progetti/{folder}/{base}"
+
+                      if resolved and resolved not in seen_photo_paths:
                           new_photos.append({
-                              "image": f"images/logo_progetti/{folder}/{pf}",
-                              "alt": ph.get("alt") or f"{clean_title}"
+                              "image": resolved,
+                              "alt": ph.get("alt") or clean_title
                           })
-                          seen_files.add(pf)
+                          seen_photo_paths.add(resolved)
+                          if resolved.startswith(f"images/logo_progetti/{folder}/"):
+                              seen_folder_files.add(os.path.basename(resolved))
 
               for f in files:
-                  if f in seen_files:
+                  if f in seen_folder_files:
                       continue
                   if auto_cover and f == auto_cover and len(files) > 1:
                       continue
+                  full = f"images/logo_progetti/{folder}/{f}"
                   new_photos.append({
-                      "image": f"images/logo_progetti/{folder}/{f}",
-                      "alt": f"{clean_title}"
+                      "image": full,
+                      "alt": clean_title
                   })
-                  seen_files.add(f)
+                  seen_photo_paths.add(full)
+                  seen_folder_files.add(f)
 
               if not new_photos:
                   new_photos.append({
-                      "image": f"images/logo_progetti/{folder}/{cover_file}",
-                      "alt": f"{clean_title}"
+                      "image": cover_path,
+                      "alt": clean_title
                   })
 
               return {
                   "title": clean_title,
-                  "coverImage": f"images/logo_progetti/{folder}/{cover_file}",
+                  "coverImage": cover_path,
                   "photos": new_photos
               }
 
