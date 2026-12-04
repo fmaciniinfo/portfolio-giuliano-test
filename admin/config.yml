@@ -14,14 +14,23 @@ collections:
         label: "Home Page (Slideshow)"
         file: "data/home.json"
         fields:
-          - label: "Schermate della Home (6-8 coppie consigliate)"
+          - label: "Foto della Home (1 foto per schermata)"
             name: "slides"
             widget: "list"
-            summary: "Coppia: {{fields.alt}}"
+            summary: "{{fields.alt}}"
             fields:
-              - { label: "Foto Sinistra (su mobile viene mostrata questa)", name: "leftImage", widget: "image" }
-              - { label: "Foto Destra (visibile su desktop)", name: "rightImage", widget: "image", required: false }
-              - { label: "Descrizione breve (per orientarti)", name: "alt", widget: "string", default: "Scatto Home" }
+              - { label: "Immagine", name: "image", widget: "image" }
+              - label: "Punto focale su smartphone / schermi stretti"
+                name: "position"
+                widget: "select"
+                default: "center"
+                options:
+                  - { label: "Centro", value: "center" }
+                  - { label: "Alto", value: "top" }
+                  - { label: "Basso", value: "bottom" }
+                  - { label: "Sinistra", value: "left" }
+                  - { label: "Destra", value: "right" }
+              - { label: "Descrizione breve", name: "alt", widget: "string", default: "Scatto Home" }
 
       - name: "projects"
         label: "Progetti (Portfolio)"
@@ -42,24 +51,13 @@ collections:
                   - { label: "Descrizione breve", name: "alt", widget: "string", required: false }
 
       - name: "about"
-        label: "About & Curriculum Artistico"
+        label: "About & Curriculum PDF"
         file: "data/about.json"
         fields:
           - { label: "Nome", name: "name", widget: "string" }
           - { label: "Descrizione / Biografia", name: "bio", widget: "text" }
-          - label: "Sezioni del Curriculum Artistico"
-            name: "cvSections"
-            widget: "list"
-            summary: "{{fields.heading}}"
-            fields:
-              - { label: "Titolo Sezione (es. Mostre Personali)", name: "heading", widget: "string" }
-              - label: "Voci della Sezione"
-                name: "items"
-                widget: "list"
-                summary: "{{fields.year}} - {{fields.text}}"
-                fields:
-                  - { label: "Anno", name: "year", widget: "string" }
-                  - { label: "Descrizione", name: "text", widget: "string" }
+          - { label: "Testo del link Curriculum", name: "cvLabel", widget: "string", default: "Curriculum Artistico (PDF)" }
+          - { label: "File Curriculum (PDF)", name: "cvPdf", widget: "file", required: false }
 
       - name: "settings"
         label: "Contatti & Impostazioni"
@@ -67,5 +65,6 @@ collections:
         fields:
           - { label: "Titolo del Sito (scheda browser)", name: "siteTitle", widget: "string" }
           - { label: "Email (in basso a destra)", name: "email", widget: "string" }
+          - { label: "Nome profilo Instagram (es. @nomeprofilo)", name: "instagramHandle", widget: "string" }
           - { label: "Link Profilo Instagram", name: "instagramUrl", widget: "string" }
-          - { label: "Secondi tra uno scatto e l'altro in Home", name: "homeIntervalSeconds", widget: "number", default: 4, value_type: "int", min: 2, max: 15 }
+          - { label: "Secondi tra uno scatto e l'altro in Home", name: "homeIntervalSeconds", widget: "number", default: 6, value_type: "int", min: 3, max: 15 }
