@@ -1,14 +1,14 @@
 {
   "slides": [
     {
-      "image": "images/homepage/img20260306_22473313.jpg",
-      "position": "center",
-      "alt": "img20260306_22473313"
-    },
-    {
       "image": "images/homepage/img20260307_00014031.jpg",
       "position": "center",
       "alt": "img20260307_00014031"
+    },
+    {
+      "image": "images/homepage/img20260306_22473313.jpg",
+      "position": "center",
+      "alt": "img20260306_22473313"
     },
     {
       "image": "images/homepage/img20260828_14201980.jpg",
