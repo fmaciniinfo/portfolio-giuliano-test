@@ -3,67 +3,6 @@ media:
   output: images
 
 content:
-  - name: home
-    label: Home Page (Slideshow)
-    type: file
-    path: data/home.json
-    fields:
-      - name: slides
-        label: Foto della Home (trascina per cambiare ordine)
-        type: object
-        list: true
-        fields:
-          - name: image
-            label: Immagine
-            type: image
-          - name: position
-            label: Inquadratura su smartphone
-            type: select
-            default: center
-            options:
-              values:
-                - value: center
-                  label: Centro
-                - value: top
-                  label: Alto
-                - value: bottom
-                  label: Basso
-                - value: left
-                  label: Sinistra
-                - value: right
-                  label: Destra
-          - name: alt
-            label: Nome breve (solo per orientarti)
-            type: string
-
-  - name: projects
-    label: Progetti (Portfolio)
-    type: file
-    path: data/projects.json
-    fields:
-      - name: projects
-        label: Elenco Progetti (trascina per cambiare ordine)
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: Titolo del Progetto
-            type: string
-          - name: coverImage
-            label: Immagine di Anteprima (orizzontale)
-            type: image
-          - name: photos
-            label: Foto del Progetto (trascina per cambiare ordine)
-            type: object
-            list: true
-            fields:
-              - name: image
-                label: Immagine
-                type: image
-              - name: alt
-                label: Descrizione breve (opzionale)
-                type: string
-
   - name: about
     label: About & Artistic CV
     type: file
@@ -112,16 +51,13 @@ content:
                 type: text
 
   - name: settings
-    label: Simbolo Home, Contatti & Impostazioni
+    label: Contatti & Impostazioni
     type: file
     path: data/settings.json
     fields:
       - name: siteTitle
         label: Titolo del Sito (scheda browser)
         type: string
-      - name: logoImage
-        label: Simbolo Home e Icona Browser (PNG/SVG trasparente)
-        type: image
       - name: email
         label: Email (in basso a destra)
         type: string
