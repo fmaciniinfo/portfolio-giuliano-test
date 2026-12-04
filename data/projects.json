@@ -1,158 +1,740 @@
 {
   "projects": [
     {
-      "title": "I am a patient boy",
-      "coverImage": "https://picsum.photos/seed/proj1cover/900/600",
-      "photos": [
-        {
-          "image": "https://picsum.photos/seed/proj1img1/1200/800",
-          "alt": "I am a patient boy - 1"
-        },
-        {
-          "image": "https://picsum.photos/seed/proj1img2/1200/800",
-          "alt": "I am a patient boy - 2"
-        },
-        {
-          "image": "https://picsum.photos/seed/proj1img3/1200/800",
-          "alt": "I am a patient boy - 3"
-        },
-        {
-          "image": "https://picsum.photos/seed/proj1img4/1200/800",
-          "alt": "I am a patient boy - 4"
-        },
-        {
-          "image": "https://picsum.photos/seed/proj1img5/1200/800",
-          "alt": "I am a patient boy - 5"
-        }
-      ]
-    },
-    {
       "title": "Alexander (48)",
-      "coverImage": "https://picsum.photos/seed/proj2cover/900/600",
+      "coverImage": "images/Progetti/Alexander (48)/1.png",
       "photos": [
         {
-          "image": "https://picsum.photos/seed/proj2img1/1200/800",
+          "image": "images/Progetti/Alexander (48)/1.png",
           "alt": "Alexander (48) - 1"
         },
         {
-          "image": "https://picsum.photos/seed/proj2img2/1200/800",
+          "image": "images/Progetti/Alexander (48)/10.png",
           "alt": "Alexander (48) - 2"
         },
         {
-          "image": "https://picsum.photos/seed/proj2img3/1200/800",
+          "image": "images/Progetti/Alexander (48)/11.png",
           "alt": "Alexander (48) - 3"
         },
         {
-          "image": "https://picsum.photos/seed/proj2img4/1200/800",
+          "image": "images/Progetti/Alexander (48)/12.png",
           "alt": "Alexander (48) - 4"
         },
         {
-          "image": "https://picsum.photos/seed/proj2img5/1200/800",
+          "image": "images/Progetti/Alexander (48)/13.png",
           "alt": "Alexander (48) - 5"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/15.png",
+          "alt": "Alexander (48) - 6"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/16.png",
+          "alt": "Alexander (48) - 7"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/17.png",
+          "alt": "Alexander (48) - 8"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/2.png",
+          "alt": "Alexander (48) - 9"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/20.png",
+          "alt": "Alexander (48) - 10"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/21.png",
+          "alt": "Alexander (48) - 11"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/22.png",
+          "alt": "Alexander (48) - 12"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/23.png",
+          "alt": "Alexander (48) - 13"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/24.png",
+          "alt": "Alexander (48) - 14"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/25.png",
+          "alt": "Alexander (48) - 15"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/27.png",
+          "alt": "Alexander (48) - 16"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/28 Fegez, Alexander (48) or my father 1.jpg",
+          "alt": "Alexander (48) - 17"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/28.png",
+          "alt": "Alexander (48) - 18"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/29.png",
+          "alt": "Alexander (48) - 19"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/3.png",
+          "alt": "Alexander (48) - 20"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/30.png",
+          "alt": "Alexander (48) - 21"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/31.png",
+          "alt": "Alexander (48) - 22"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/32.png",
+          "alt": "Alexander (48) - 23"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/33.png",
+          "alt": "Alexander (48) - 24"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/34.png",
+          "alt": "Alexander (48) - 25"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/35.png",
+          "alt": "Alexander (48) - 26"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/36.png",
+          "alt": "Alexander (48) - 27"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/37.png",
+          "alt": "Alexander (48) - 28"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/38.png",
+          "alt": "Alexander (48) - 29"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/39.png",
+          "alt": "Alexander (48) - 30"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/4.png",
+          "alt": "Alexander (48) - 31"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/40.png",
+          "alt": "Alexander (48) - 32"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/41.png",
+          "alt": "Alexander (48) - 33"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/42.png",
+          "alt": "Alexander (48) - 34"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/43.png",
+          "alt": "Alexander (48) - 35"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/44.png",
+          "alt": "Alexander (48) - 36"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/45.png",
+          "alt": "Alexander (48) - 37"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/49.png",
+          "alt": "Alexander (48) - 38"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/5.png",
+          "alt": "Alexander (48) - 39"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/6.png",
+          "alt": "Alexander (48) - 40"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/7.png",
+          "alt": "Alexander (48) - 41"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/8.png",
+          "alt": "Alexander (48) - 42"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/9.png",
+          "alt": "Alexander (48) - 43"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/DARALì.png",
+          "alt": "Alexander (48) - 44"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/provapersonale.png",
+          "alt": "Alexander (48) - 45"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/variante.png",
+          "alt": "Alexander (48) - 46"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/variante1.png",
+          "alt": "Alexander (48) - 47"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/variante3.png",
+          "alt": "Alexander (48) - 48"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/variante4.png",
+          "alt": "Alexander (48) - 49"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/variante5.png",
+          "alt": "Alexander (48) - 50"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/variante6.png",
+          "alt": "Alexander (48) - 51"
+        },
+        {
+          "image": "images/Progetti/Alexander (48)/variante7.png",
+          "alt": "Alexander (48) - 52"
         }
       ]
     },
     {
-      "title": "Dar Ali",
-      "coverImage": "https://picsum.photos/seed/proj3cover/900/600",
+      "title": "Archetypes Scans ",
+      "coverImage": "images/Progetti/Archetypes Scans /2-2.JPG",
       "photos": [
         {
-          "image": "https://picsum.photos/seed/proj3img1/1200/800",
-          "alt": "Dar Ali - 1"
+          "image": "images/Progetti/Archetypes Scans /2-2.JPG",
+          "alt": "Archetypes Scans  - 1"
         },
         {
-          "image": "https://picsum.photos/seed/proj3img2/1200/800",
-          "alt": "Dar Ali - 2"
+          "image": "images/Progetti/Archetypes Scans /3-2.jpg",
+          "alt": "Archetypes Scans  - 2"
         },
         {
-          "image": "https://picsum.photos/seed/proj3img3/1200/800",
-          "alt": "Dar Ali - 3"
+          "image": "images/Progetti/Archetypes Scans /4-2.JPG",
+          "alt": "Archetypes Scans  - 3"
         },
         {
-          "image": "https://picsum.photos/seed/proj3img4/1200/800",
-          "alt": "Dar Ali - 4"
+          "image": "images/Progetti/Archetypes Scans /5.jpg",
+          "alt": "Archetypes Scans  - 4"
         },
         {
-          "image": "https://picsum.photos/seed/proj3img5/1200/800",
-          "alt": "Dar Ali - 5"
+          "image": "images/Progetti/Archetypes Scans /6.JPG",
+          "alt": "Archetypes Scans  - 5"
+        },
+        {
+          "image": "images/Progetti/Archetypes Scans /8-2.JPG",
+          "alt": "Archetypes Scans  - 6"
+        },
+        {
+          "image": "images/Progetti/Archetypes Scans /anteprima.JPG",
+          "alt": "Archetypes Scans  - 7"
         }
       ]
     },
     {
-      "title": "Progetto 4",
-      "coverImage": "https://picsum.photos/seed/proj4cover/900/600",
+      "title": "Flowers-Series",
+      "coverImage": "images/Progetti/Flowers-Series/Image_20260422_0001.jpg",
       "photos": [
         {
-          "image": "https://picsum.photos/seed/proj4img1/1200/800",
-          "alt": "Progetto 4 - 1"
+          "image": "images/Progetti/Flowers-Series/Image_20260422_0001.jpg",
+          "alt": "Flowers-Series - 1"
         },
         {
-          "image": "https://picsum.photos/seed/proj4img2/1200/800",
-          "alt": "Progetto 4 - 2"
+          "image": "images/Progetti/Flowers-Series/img20260307_20144782.jpg",
+          "alt": "Flowers-Series - 2"
         },
         {
-          "image": "https://picsum.photos/seed/proj4img3/1200/800",
-          "alt": "Progetto 4 - 3"
+          "image": "images/Progetti/Flowers-Series/img20260307_23441433.jpg",
+          "alt": "Flowers-Series - 3"
         },
         {
-          "image": "https://picsum.photos/seed/proj4img4/1200/800",
-          "alt": "Progetto 4 - 4"
+          "image": "images/Progetti/Flowers-Series/img20260413_11434309.jpg",
+          "alt": "Flowers-Series - 4"
         },
         {
-          "image": "https://picsum.photos/seed/proj4img5/1200/800",
-          "alt": "Progetto 4 - 5"
+          "image": "images/Progetti/Flowers-Series/img20260413_17360429.jpg",
+          "alt": "Flowers-Series - 5"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20260413_17373390.jpg",
+          "alt": "Flowers-Series - 6"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20260413_17393039.jpg",
+          "alt": "Flowers-Series - 7"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20260717_18532703.jpg",
+          "alt": "Flowers-Series - 8"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20260717_18555386.jpg",
+          "alt": "Flowers-Series - 9"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20260717_18590078.jpg",
+          "alt": "Flowers-Series - 10"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20260717_19351394.jpg",
+          "alt": "Flowers-Series - 11"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20260723_23580360.jpg",
+          "alt": "Flowers-Series - 12"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20260910_16005419.jpg",
+          "alt": "Flowers-Series - 13"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20260910_16015210.jpg",
+          "alt": "Flowers-Series - 14"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20260910_17191340.jpg",
+          "alt": "Flowers-Series - 15"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20260910_17201464.jpg",
+          "alt": "Flowers-Series - 16"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20260910_17225059.jpg",
+          "alt": "Flowers-Series - 17"
+        },
+        {
+          "image": "images/Progetti/Flowers-Series/img20261019_17010617.jpg",
+          "alt": "Flowers-Series - 18"
         }
       ]
     },
     {
-      "title": "Progetto 5",
-      "coverImage": "https://picsum.photos/seed/proj5cover/900/600",
+      "title": "Garage Characters - UV",
+      "coverImage": "images/Progetti/Garage Characters - UV/15.jpeg",
       "photos": [
         {
-          "image": "https://picsum.photos/seed/proj5img1/1200/800",
-          "alt": "Progetto 5 - 1"
+          "image": "images/Progetti/Garage Characters - UV/15.jpeg",
+          "alt": "Garage Characters - UV - 1"
         },
         {
-          "image": "https://picsum.photos/seed/proj5img2/1200/800",
-          "alt": "Progetto 5 - 2"
+          "image": "images/Progetti/Garage Characters - UV/29.jpeg",
+          "alt": "Garage Characters - UV - 2"
         },
         {
-          "image": "https://picsum.photos/seed/proj5img3/1200/800",
-          "alt": "Progetto 5 - 3"
+          "image": "images/Progetti/Garage Characters - UV/30.jpeg",
+          "alt": "Garage Characters - UV - 3"
         },
         {
-          "image": "https://picsum.photos/seed/proj5img4/1200/800",
-          "alt": "Progetto 5 - 4"
+          "image": "images/Progetti/Garage Characters - UV/31.jpeg",
+          "alt": "Garage Characters - UV - 4"
         },
         {
-          "image": "https://picsum.photos/seed/proj5img5/1200/800",
-          "alt": "Progetto 5 - 5"
+          "image": "images/Progetti/Garage Characters - UV/35.jpeg",
+          "alt": "Garage Characters - UV - 5"
+        },
+        {
+          "image": "images/Progetti/Garage Characters - UV/37.jpeg",
+          "alt": "Garage Characters - UV - 6"
+        },
+        {
+          "image": "images/Progetti/Garage Characters - UV/5.jpeg",
+          "alt": "Garage Characters - UV - 7"
+        },
+        {
+          "image": "images/Progetti/Garage Characters - UV/Scansione 12.jpeg",
+          "alt": "Garage Characters - UV - 8"
+        },
+        {
+          "image": "images/Progetti/Garage Characters - UV/Scansione 16.jpeg",
+          "alt": "Garage Characters - UV - 9"
+        },
+        {
+          "image": "images/Progetti/Garage Characters - UV/Scansione 24.jpeg",
+          "alt": "Garage Characters - UV - 10"
+        },
+        {
+          "image": "images/Progetti/Garage Characters - UV/Scansione 34.jpeg",
+          "alt": "Garage Characters - UV - 11"
+        },
+        {
+          "image": "images/Progetti/Garage Characters - UV/Scansione 41.jpeg",
+          "alt": "Garage Characters - UV - 12"
+        },
+        {
+          "image": "images/Progetti/Garage Characters - UV/Scansione 44.jpeg",
+          "alt": "Garage Characters - UV - 13"
+        },
+        {
+          "image": "images/Progetti/Garage Characters - UV/Scansione 5.jpeg",
+          "alt": "Garage Characters - UV - 14"
+        },
+        {
+          "image": "images/Progetti/Garage Characters - UV/anteprima.jpeg",
+          "alt": "Garage Characters - UV - 15"
         }
       ]
     },
     {
-      "title": "Progetto 6",
-      "coverImage": "https://picsum.photos/seed/proj6cover/900/600",
+      "title": "I am a patient boy",
+      "coverImage": "images/Progetti/I am a patient boy/11.jpeg",
       "photos": [
         {
-          "image": "https://picsum.photos/seed/proj6img1/1200/800",
-          "alt": "Progetto 6 - 1"
+          "image": "images/Progetti/I am a patient boy/11.jpeg",
+          "alt": "I am a patient boy - 1"
         },
         {
-          "image": "https://picsum.photos/seed/proj6img2/1200/800",
-          "alt": "Progetto 6 - 2"
+          "image": "images/Progetti/I am a patient boy/15.jpeg",
+          "alt": "I am a patient boy - 2"
         },
         {
-          "image": "https://picsum.photos/seed/proj6img3/1200/800",
-          "alt": "Progetto 6 - 3"
+          "image": "images/Progetti/I am a patient boy/17.jpeg",
+          "alt": "I am a patient boy - 3"
         },
         {
-          "image": "https://picsum.photos/seed/proj6img4/1200/800",
-          "alt": "Progetto 6 - 4"
+          "image": "images/Progetti/I am a patient boy/19.jpeg",
+          "alt": "I am a patient boy - 4"
         },
         {
-          "image": "https://picsum.photos/seed/proj6img5/1200/800",
-          "alt": "Progetto 6 - 5"
+          "image": "images/Progetti/I am a patient boy/20.jpeg",
+          "alt": "I am a patient boy - 5"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/21.jpeg",
+          "alt": "I am a patient boy - 6"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/23.jpeg",
+          "alt": "I am a patient boy - 7"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/24.1.jpeg",
+          "alt": "I am a patient boy - 8"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/3.jpeg",
+          "alt": "I am a patient boy - 9"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/30.jpeg",
+          "alt": "I am a patient boy - 10"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/31.jpeg",
+          "alt": "I am a patient boy - 11"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/34.jpeg",
+          "alt": "I am a patient boy - 12"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/53.jpeg",
+          "alt": "I am a patient boy - 13"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/55.jpeg",
+          "alt": "I am a patient boy - 14"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/56.jpeg",
+          "alt": "I am a patient boy - 15"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/57.jpeg",
+          "alt": "I am a patient boy - 16"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/58.jpeg",
+          "alt": "I am a patient boy - 17"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/73.jpeg",
+          "alt": "I am a patient boy - 18"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/78.jpeg",
+          "alt": "I am a patient boy - 19"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/9.jpeg",
+          "alt": "I am a patient boy - 20"
+        },
+        {
+          "image": "images/Progetti/I am a patient boy/anteprima.jpg",
+          "alt": "I am a patient boy - 21"
+        }
+      ]
+    },
+    {
+      "title": "Kiss the girls and make them die!",
+      "coverImage": "images/Progetti/Kiss the girls and make them die!/img20260717_19162852.jpg",
+      "photos": [
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260717_19162852.jpg",
+          "alt": "Kiss the girls and make them die! - 1"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260717_19243136.jpg",
+          "alt": "Kiss the girls and make them die! - 2"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260717_19312129.jpg",
+          "alt": "Kiss the girls and make them die! - 3"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260717_19343608.jpg",
+          "alt": "Kiss the girls and make them die! - 4"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260717_19422190.jpg",
+          "alt": "Kiss the girls and make them die! - 5"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260724_00392574.jpg",
+          "alt": "Kiss the girls and make them die! - 6"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260724_00425722.jpg",
+          "alt": "Kiss the girls and make them die! - 7"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260724_00432910.jpg",
+          "alt": "Kiss the girls and make them die! - 8"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260724_00474280.jpg",
+          "alt": "Kiss the girls and make them die! - 9"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260724_00484811.jpg",
+          "alt": "Kiss the girls and make them die! - 10"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260724_00533037.jpg",
+          "alt": "Kiss the girls and make them die! - 11"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260807_00373851.jpg",
+          "alt": "Kiss the girls and make them die! - 12"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260807_00384505.jpg",
+          "alt": "Kiss the girls and make them die! - 13"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260807_00550977.jpg",
+          "alt": "Kiss the girls and make them die! - 14"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260807_02030941.jpg",
+          "alt": "Kiss the girls and make them die! - 15"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260817_12405829.jpg",
+          "alt": "Kiss the girls and make them die! - 16"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260817_13354764.jpg",
+          "alt": "Kiss the girls and make them die! - 17"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20260825_15550811.jpg",
+          "alt": "Kiss the girls and make them die! - 18"
+        },
+        {
+          "image": "images/Progetti/Kiss the girls and make them die!/img20261001_20021377.jpg",
+          "alt": "Kiss the girls and make them die! - 19"
+        }
+      ]
+    },
+    {
+      "title": "Laguna B Glasswear",
+      "coverImage": "images/Progetti/Laguna B Glasswear/_DSF7789.jpg",
+      "photos": [
+        {
+          "image": "images/Progetti/Laguna B Glasswear/_DSF7789.jpg",
+          "alt": "Laguna B Glasswear - 1"
+        },
+        {
+          "image": "images/Progetti/Laguna B Glasswear/_DSF7802.png",
+          "alt": "Laguna B Glasswear - 2"
+        },
+        {
+          "image": "images/Progetti/Laguna B Glasswear/_DSF7811.jpg",
+          "alt": "Laguna B Glasswear - 3"
+        },
+        {
+          "image": "images/Progetti/Laguna B Glasswear/_DSF7831.jpg",
+          "alt": "Laguna B Glasswear - 4"
+        },
+        {
+          "image": "images/Progetti/Laguna B Glasswear/img20261118_17231538.jpg",
+          "alt": "Laguna B Glasswear - 5"
+        },
+        {
+          "image": "images/Progetti/Laguna B Glasswear/img20261118_17242294.jpg",
+          "alt": "Laguna B Glasswear - 6"
+        },
+        {
+          "image": "images/Progetti/Laguna B Glasswear/img20261118_17483263.jpg",
+          "alt": "Laguna B Glasswear - 7"
+        }
+      ]
+    },
+    {
+      "title": "PosateDC - Series",
+      "coverImage": "images/Progetti/PosateDC - Series/img20260413_11414756.jpg",
+      "photos": [
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260413_11414756.jpg",
+          "alt": "PosateDC - Series - 1"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260413_11512445.jpg",
+          "alt": "PosateDC - Series - 2"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260413_11530479.jpg",
+          "alt": "PosateDC - Series - 3"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260413_11543034.jpg",
+          "alt": "PosateDC - Series - 4"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260413_17335170.jpg",
+          "alt": "PosateDC - Series - 5"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260912_00090490.jpg",
+          "alt": "PosateDC - Series - 6"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260912_00101590.jpg",
+          "alt": "PosateDC - Series - 7"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260912_00112793.jpg",
+          "alt": "PosateDC - Series - 8"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260912_00201735.jpg",
+          "alt": "PosateDC - Series - 9"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260912_00210481.jpg",
+          "alt": "PosateDC - Series - 10"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260912_00215905.jpg",
+          "alt": "PosateDC - Series - 11"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260912_00225269.jpg",
+          "alt": "PosateDC - Series - 12"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260912_00234515.jpg",
+          "alt": "PosateDC - Series - 13"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260912_00244196.jpg",
+          "alt": "PosateDC - Series - 14"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260914_12121708.jpg",
+          "alt": "PosateDC - Series - 15"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260914_12133542.jpg",
+          "alt": "PosateDC - Series - 16"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260914_12151753.jpg",
+          "alt": "PosateDC - Series - 17"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260914_12161132.jpg",
+          "alt": "PosateDC - Series - 18"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260914_12210303.jpg",
+          "alt": "PosateDC - Series - 19"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260914_12501999.jpg",
+          "alt": "PosateDC - Series - 20"
+        },
+        {
+          "image": "images/Progetti/PosateDC - Series/img20260914_12513338.jpg",
+          "alt": "PosateDC - Series - 21"
+        }
+      ]
+    },
+    {
+      "title": "Private Fragments - UV",
+      "coverImage": "images/Progetti/Private Fragments - UV/2.png",
+      "photos": [
+        {
+          "image": "images/Progetti/Private Fragments - UV/2.png",
+          "alt": "Private Fragments - UV - 1"
+        },
+        {
+          "image": "images/Progetti/Private Fragments - UV/UV_Private_Fragments0020.jpg",
+          "alt": "Private Fragments - UV - 2"
+        },
+        {
+          "image": "images/Progetti/Private Fragments - UV/UV_Private_Fragments0056.jpg",
+          "alt": "Private Fragments - UV - 3"
+        },
+        {
+          "image": "images/Progetti/Private Fragments - UV/UV_Private_Fragments0291.jpg",
+          "alt": "Private Fragments - UV - 4"
+        },
+        {
+          "image": "images/Progetti/Private Fragments - UV/_DSF5681.JPG",
+          "alt": "Private Fragments - UV - 5"
+        },
+        {
+          "image": "images/Progetti/Private Fragments - UV/_DSF5861.jpg",
+          "alt": "Private Fragments - UV - 6"
+        },
+        {
+          "image": "images/Progetti/Private Fragments - UV/_DSF5881.JPG",
+          "alt": "Private Fragments - UV - 7"
+        },
+        {
+          "image": "images/Progetti/Private Fragments - UV/_DSF6017.jpg",
+          "alt": "Private Fragments - UV - 8"
+        },
+        {
+          "image": "images/Progetti/Private Fragments - UV/_DSF6709.jpg",
+          "alt": "Private Fragments - UV - 9"
+        },
+        {
+          "image": "images/Progetti/Private Fragments - UV/_DSF6894.jpg",
+          "alt": "Private Fragments - UV - 10"
+        },
+        {
+          "image": "images/Progetti/Private Fragments - UV/_DSF7034.jpg",
+          "alt": "Private Fragments - UV - 11"
         }
       ]
     }
