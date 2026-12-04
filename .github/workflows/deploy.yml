@@ -51,12 +51,12 @@ jobs:
 
           os.makedirs("data", exist_ok=True)
 
-          # 1. HOMEPAGE (images/Homepage)
-          home_imgs = list_images(os.path.join("images", "Homepage"))
+          # 1. HOMEPAGE (images/homepage)
+          home_imgs = list_images(os.path.join("images", "homepage"))
           home_data = {
               "slides": [
                   {
-                      "image": web_path("images", "Homepage", f),
+                      "image": web_path("images", "homepage", f),
                       "position": "center",
                       "alt": os.path.splitext(f)[0]
                   }
@@ -66,17 +66,32 @@ jobs:
           with open(os.path.join("data", "home.json"), "w", encoding="utf-8") as out:
               json.dump(home_data, out, ensure_ascii=False, indent=2)
 
-          # 2. PROGETTI (images/Progetti/<Nome Progetto>)
-          projects_root = os.path.join("images", "Progetti")
+          # 2. LOGO E PROGETTI (images/logo_progetti)
+          lp_root = os.path.join("images", "logo_progetti")
+
+          # 2a. Logo: prende il file immagine direttamente dentro images/logo_progetti
+          settings_path = os.path.join("data", "settings.json")
+          settings = {}
+          if os.path.isfile(settings_path):
+              with open(settings_path, "r", encoding="utf-8") as f:
+                  settings = json.load(f)
+
+          logo_imgs = list_images(lp_root)
+          settings["logoImage"] = web_path("images", "logo_progetti", logo_imgs[0]) if logo_imgs else ""
+
+          with open(settings_path, "w", encoding="utf-8") as out:
+              json.dump(settings, out, ensure_ascii=False, indent=2)
+
+          # 2b. Progetti: ogni sottocartella dentro images/logo_progetti diventa un progetto
           projects = []
-          if os.path.isdir(projects_root):
+          if os.path.isdir(lp_root):
               folders = sorted(
-                  (d for d in os.listdir(projects_root)
-                   if not d.startswith(".") and os.path.isdir(os.path.join(projects_root, d))),
+                  (d for d in os.listdir(lp_root)
+                   if not d.startswith(".") and os.path.isdir(os.path.join(lp_root, d))),
                   key=natural_key
               )
               for folder in folders:
-                  files = list_images(os.path.join(projects_root, folder))
+                  files = list_images(os.path.join(lp_root, folder))
                   if not files:
                       continue
                   cover = next(
@@ -92,10 +107,10 @@ jobs:
                   clean_title = folder.strip()
                   projects.append({
                       "title": clean_title,
-                      "coverImage": web_path("images", "Progetti", folder, cover),
+                      "coverImage": web_path("images", "logo_progetti", folder, cover),
                       "photos": [
                           {
-                              "image": web_path("images", "Progetti", folder, f),
+                              "image": web_path("images", "logo_progetti", folder, f),
                               "alt": f"{clean_title} - {i}"
                           }
                           for i, f in enumerate(gallery, 1)
@@ -104,20 +119,6 @@ jobs:
 
           with open(os.path.join("data", "projects.json"), "w", encoding="utf-8") as out:
               json.dump({"projects": projects}, out, ensure_ascii=False, indent=2)
-
-          # 3. LOGO (images/Logo) -> aggiorna solo logoImage dentro data/settings.json
-          settings_path = os.path.join("data", "settings.json")
-          settings = {}
-          if os.path.isfile(settings_path):
-              with open(settings_path, "r", encoding="utf-8") as f:
-                  settings = json.load(f)
-
-          logo_imgs = list_images(os.path.join("images", "Logo"))
-          if logo_imgs:
-              settings["logoImage"] = web_path("images", "Logo", logo_imgs[0])
-
-          with open(settings_path, "w", encoding="utf-8") as out:
-              json.dump(settings, out, ensure_ascii=False, indent=2)
 
           print(f"Generati: {len(home_imgs)} foto Home, {len(projects)} progetti, {len(logo_imgs)} logo.")
           EOF
