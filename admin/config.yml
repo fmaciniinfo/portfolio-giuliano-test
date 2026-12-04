@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: TUO-USERNAME-GITHUB/NOME-REPOSITORY
+  repo: fmaciniinfo/portfolio-giuliano-test
   branch: main
 
 locale: it
