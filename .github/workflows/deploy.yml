@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -24,19 +24,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Genera dati automatici dalle cartelle images
+      - name: Sincronizza cartelle e preserva ordine scelto su Pages CMS
         run: |
           python3 - << 'EOF'
           import os, json, re
-          from urllib.parse import quote
+          from urllib.parse import unquote
 
           EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"}
 
           def natural_key(s):
               return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)]
 
-          def web_path(*parts):
-              return "/".join(quote(p) for p in parts)
+          def norm(p):
+              return unquote(p or "").lstrip("/")
 
           def list_images(directory):
               if not os.path.isdir(directory):
@@ -49,79 +49,168 @@ jobs:
                   key=natural_key
               )
 
+          def load_json(path, default):
+              if os.path.isfile(path):
+                  try:
+                      with open(path, "r", encoding="utf-8") as f:
+                          return json.load(f)
+                  except Exception:
+                      pass
+              return default
+
           os.makedirs("data", exist_ok=True)
 
-          # 1. HOMEPAGE (images/homepage)
-          home_imgs = list_images(os.path.join("images", "homepage"))
-          home_data = {
-              "slides": [
-                  {
-                      "image": web_path("images", "homepage", f),
+          # 1. HOMEPAGE (images/homepage) - mantiene l'ordine scelto su Pages CMS
+          home_path = os.path.join("data", "home.json")
+          old_home = load_json(home_path, {"slides": []})
+          actual_home = list_images(os.path.join("images", "homepage"))
+          actual_home_set = set(actual_home)
+
+          new_slides = []
+          seen_home = set()
+          for slide in old_home.get("slides", []):
+              p = norm(slide.get("image", ""))
+              fname = os.path.basename(p) if p.startswith("images/homepage/") else ""
+              if fname in actual_home_set and fname not in seen_home:
+                  new_slides.append({
+                      "image": f"images/homepage/{fname}",
+                      "position": slide.get("position") or "center",
+                      "alt": slide.get("alt") or os.path.splitext(fname)[0]
+                  })
+                  seen_home.add(fname)
+
+          for fname in actual_home:
+              if fname not in seen_home:
+                  new_slides.append({
+                      "image": f"images/homepage/{fname}",
                       "position": "center",
-                      "alt": os.path.splitext(f)[0]
-                  }
-                  for f in home_imgs
-              ]
-          }
-          with open(os.path.join("data", "home.json"), "w", encoding="utf-8") as out:
-              json.dump(home_data, out, ensure_ascii=False, indent=2)
+                      "alt": os.path.splitext(fname)[0]
+                  })
 
-          # 2. LOGO E PROGETTI (images/logo_progetti)
+          with open(home_path, "w", encoding="utf-8") as out:
+              json.dump({"slides": new_slides}, out, ensure_ascii=False, indent=2)
+
+          # 2. LOGO (images/logo_progetti)
           lp_root = os.path.join("images", "logo_progetti")
-
-          # 2a. Logo: prende il file immagine direttamente dentro images/logo_progetti
           settings_path = os.path.join("data", "settings.json")
-          settings = {}
-          if os.path.isfile(settings_path):
-              with open(settings_path, "r", encoding="utf-8") as f:
-                  settings = json.load(f)
-
+          settings = load_json(settings_path, {})
           logo_imgs = list_images(lp_root)
-          settings["logoImage"] = web_path("images", "logo_progetti", logo_imgs[0]) if logo_imgs else ""
+          settings["logoImage"] = f"images/logo_progetti/{logo_imgs[0]}" if logo_imgs else ""
 
           with open(settings_path, "w", encoding="utf-8") as out:
               json.dump(settings, out, ensure_ascii=False, indent=2)
 
-          # 2b. Progetti: ogni sottocartella dentro images/logo_progetti diventa un progetto
-          projects = []
+          # 3. PROGETTI (sottocartelle dentro images/logo_progetti) - mantiene ordine progetti e foto
+          projects_path = os.path.join("data", "projects.json")
+          old_projects = load_json(projects_path, {"projects": []}).get("projects", [])
+
+          actual_folders = []
           if os.path.isdir(lp_root):
-              folders = sorted(
+              actual_folders = sorted(
                   (d for d in os.listdir(lp_root)
-                   if not d.startswith(".") and os.path.isdir(os.path.join(lp_root, d))),
+                   if not d.startswith(".")
+                   and os.path.isdir(os.path.join(lp_root, d))
+                   and list_images(os.path.join(lp_root, d))),
                   key=natural_key
               )
-              for folder in folders:
-                  files = list_images(os.path.join(lp_root, folder))
-                  if not files:
-                      continue
-                  cover = next(
-                      (f for f in files if re.search(r"(anteprima|preview|cover|copertina)", os.path.splitext(f)[0], re.I)),
-                      None
-                  )
-                  if cover:
-                      gallery = [f for f in files if f != cover] or [cover]
-                  else:
-                      cover = files[0]
-                      gallery = files
+          actual_folders_set = set(actual_folders)
+          stripped_map = {d.strip().lower(): d for d in actual_folders}
 
-                  clean_title = folder.strip()
-                  projects.append({
-                      "title": clean_title,
-                      "coverImage": web_path("images", "logo_progetti", folder, cover),
-                      "photos": [
-                          {
-                              "image": web_path("images", "logo_progetti", folder, f),
-                              "alt": f"{clean_title} - {i}"
-                          }
-                          for i, f in enumerate(gallery, 1)
-                      ]
+          def find_folder(proj):
+              candidates = [proj.get("coverImage", "")] + [ph.get("image", "") for ph in proj.get("photos", [])]
+              for c in candidates:
+                  parts = norm(c).split("/")
+                  if len(parts) >= 4 and parts[0] == "images" and parts[1] == "logo_progetti":
+                      if parts[2] in actual_folders_set:
+                          return parts[2]
+              t = (proj.get("title") or "").strip().lower()
+              return stripped_map.get(t)
+
+          def build_project(folder, existing=None):
+              files = list_images(os.path.join(lp_root, folder))
+              files_set = set(files)
+              clean_title = (existing.get("title") if existing and existing.get("title") else folder).strip()
+
+              # Copertina: mantiene quella scelta se esiste ancora, altrimenti cerca "anteprima" o la prima foto
+              cover_file = None
+              if existing:
+                  cp = norm(existing.get("coverImage", ""))
+                  cf = os.path.basename(cp) if cp.startswith(f"images/logo_progetti/{folder}/") else ""
+                  if cf in files_set:
+                      cover_file = cf
+
+              auto_cover = next(
+                  (f for f in files if re.search(r"(anteprima|preview|cover|copertina)", os.path.splitext(f)[0], re.I)),
+                  None
+              )
+              if not cover_file:
+                  cover_file = auto_cover or files[0]
+
+              # Foto del progetto: mantiene l'ordine esistente e aggiunge eventuali nuove foto in fondo
+              new_photos = []
+              seen_files = set()
+              if existing:
+                  for ph in existing.get("photos", []):
+                      pp = norm(ph.get("image", ""))
+                      pf = os.path.basename(pp) if pp.startswith(f"images/logo_progetti/{folder}/") else ""
+                      if pf in files_set and pf not in seen_files:
+                          new_photos.append({
+                              "image": f"images/logo_progetti/{folder}/{pf}",
+                              "alt": ph.get("alt") or f"{clean_title}"
+                          })
+                          seen_files.add(pf)
+
+              for f in files:
+                  if f in seen_files:
+                      continue
+                  if auto_cover and f == auto_cover and len(files) > 1:
+                      continue
+                  new_photos.append({
+                      "image": f"images/logo_progetti/{folder}/{f}",
+                      "alt": f"{clean_title}"
+                  })
+                  seen_files.add(f)
+
+              if not new_photos:
+                  new_photos.append({
+                      "image": f"images/logo_progetti/{folder}/{cover_file}",
+                      "alt": f"{clean_title}"
                   })
 
-          with open(os.path.join("data", "projects.json"), "w", encoding="utf-8") as out:
-              json.dump({"projects": projects}, out, ensure_ascii=False, indent=2)
+              return {
+                  "title": clean_title,
+                  "coverImage": f"images/logo_progetti/{folder}/{cover_file}",
+                  "photos": new_photos
+              }
 
-          print(f"Generati: {len(home_imgs)} foto Home, {len(projects)} progetti, {len(logo_imgs)} logo.")
+          new_projects = []
+          seen_folders = set()
+
+          for proj in old_projects:
+              folder = find_folder(proj)
+              if folder and folder not in seen_folders:
+                  new_projects.append(build_project(folder, proj))
+                  seen_folders.add(folder)
+
+          for folder in actual_folders:
+              if folder not in seen_folders:
+                  new_projects.append(build_project(folder))
+
+          with open(projects_path, "w", encoding="utf-8") as out:
+              json.dump({"projects": new_projects}, out, ensure_ascii=False, indent=2)
+
+          print(f"Sincronizzati: {len(new_slides)} foto Home, {len(new_projects)} progetti, {len(logo_imgs)} logo.")
           EOF
+
+      - name: Salva modifiche automatiche nel repository (per Pages CMS)
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/home.json data/projects.json data/settings.json
+            git commit -m "Sync automatico cartelle e foto [skip ci]"
+            git push
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
