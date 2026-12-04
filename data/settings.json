@@ -1,6 +1,7 @@
 {
-  "siteTitle": "Elena Conti — Fotografia",
-  "email": "info@elenaconti.it",
-  "instagramUrl": "https://www.instagram.com/",
-  "homeIntervalSeconds": 4
+  "siteTitle": "Nome Fotografa — Fotografia",
+  "email": "info@esempio.it",
+  "instagramHandle": "@nomeprofilo",
+  "instagramUrl": "https://www.instagram.com/nomeprofilo/",
+  "homeIntervalSeconds": 6
 }
