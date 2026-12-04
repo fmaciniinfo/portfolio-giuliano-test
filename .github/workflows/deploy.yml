@@ -28,7 +28,7 @@ jobs:
         run: |
           python3 - << 'EOF'
           import os, json, re
-          from urllib.parse import unquote
+          from urllib.parse import quote, unquote
 
           EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"}
 
@@ -107,7 +107,7 @@ jobs:
           with open(home_path, "w", encoding="utf-8") as out:
               json.dump({"slides": new_slides}, out, ensure_ascii=False, indent=2)
 
-          # 2. LOGO (images/logo_progetti)
+          # 2. LOGO (images/logo_progetti) - aggiorna settings.json e lo inserisce direttamente in index.html
           lp_root = os.path.join("images", "logo_progetti")
           settings_path = os.path.join("data", "settings.json")
           settings = load_json(settings_path, {})
@@ -116,6 +116,26 @@ jobs:
 
           with open(settings_path, "w", encoding="utf-8") as out:
               json.dump(settings, out, ensure_ascii=False, indent=2)
+
+          if logo_imgs and os.path.isfile("index.html"):
+              logo_url = "/".join(quote(p) for p in ("images", "logo_progetti", logo_imgs[0]))
+              with open("index.html", "r", encoding="utf-8") as f:
+                  html = f.read()
+              html = re.sub(
+                  r'<link id="site-favicon"[^>]*>',
+                  f'<link id="site-favicon" rel="icon" href="{logo_url}" />\n  <link rel="apple-touch-icon" href="{logo_url}" />',
+                  html,
+                  count=1
+              )
+              html = re.sub(
+                  r'(<a[^>]*id="nav-home"[^>]*>).*?(</a>)',
+                  rf'\1<img src="{logo_url}" alt="Home" />\2',
+                  html,
+                  count=1,
+                  flags=re.DOTALL
+              )
+              with open("index.html", "w", encoding="utf-8") as f:
+                  f.write(html)
 
           # 3. PROGETTI - rispetta preview scelta e ordine di progetti e foto
           projects_path = os.path.join("data", "projects.json")
@@ -148,7 +168,6 @@ jobs:
               files_set = set(files)
               clean_title = (existing.get("title") if existing and existing.get("title") else folder).strip()
 
-              # Copertina: mantiene qualsiasi file scelto su Pages CMS purché esista nel repository
               cover_path = None
               if existing:
                   cp = norm(existing.get("coverImage", ""))
@@ -163,7 +182,6 @@ jobs:
                   chosen = auto_cover or files[0]
                   cover_path = f"images/logo_progetti/{folder}/{chosen}"
 
-              # Foto del progetto: mantiene ordine e file scelti su Pages CMS + aggiunge eventuali nuovi file dalla cartella
               new_photos = []
               seen_photo_paths = set()
               seen_folder_files = set()
