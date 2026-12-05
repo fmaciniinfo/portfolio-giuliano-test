@@ -49,11 +49,8 @@ content:
           - name: title
             label: Titolo del Progetto
             type: string
-          - name: coverImage
-            label: Immagine di Anteprima
-            type: image
           - name: photos
-            label: Foto del Progetto (trascina per cambiare ordine)
+            label: Foto del Progetto (la 1ª foto diventa la copertina — trascina per cambiare ordine)
             type: object
             list: true
             fields:
