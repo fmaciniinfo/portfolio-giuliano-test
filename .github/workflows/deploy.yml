@@ -123,7 +123,13 @@ jobs:
                   html = f.read()
               html = re.sub(
                   r'<link id="site-favicon"[^>]*>',
-                  f'<link id="site-favicon" rel="icon" href="{logo_url}" />\n  <link rel="apple-touch-icon" href="{logo_url}" />',
+                  f'<link id="site-favicon" rel="icon" href="{logo_url}" />',
+                  html,
+                  count=1
+              )
+              html = re.sub(
+                  r'<link id="site-apple-icon"[^>]*>',
+                  f'<link id="site-apple-icon" rel="apple-touch-icon" href="{logo_url}" />',
                   html,
                   count=1
               )
@@ -232,10 +238,10 @@ jobs:
 
       - name: Salva modifiche automatiche nel repository (per Pages CMS)
         run: |
-          if [ -n "$(git status --porcelain data/)" ]; then
+          if [ -n "$(git status --porcelain data/ index.html)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data/home.json data/projects.json data/settings.json
+            git add data/home.json data/projects.json data/settings.json index.html
             git commit -m "Sync automatico cartelle e foto [skip ci]"
             git push
           fi
