@@ -136,6 +136,15 @@ content:
           - name: url
             label: Link (es. https://...)
             type: string
+      - name: logoImage
+        label: Scegli logo
+        type: select
+        options:
+          values:
+            # AUTO-LOGO-START
+            - value: "images/logo_progetti/WhatsApp Image 2026-12-04 at 17.04.37.jpeg"
+              label: "WhatsApp Image 2026-12-04 at 17.04.37.jpeg"
+            # AUTO-LOGO-END
       - name: homeIntervalSeconds
         label: Secondi tra un cambio foto e l'altro in Home
         type: number
