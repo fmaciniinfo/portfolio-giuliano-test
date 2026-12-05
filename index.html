@@ -359,11 +359,12 @@
 
       .nav-item {
         font-size: 14px;
-        background-color: rgba(255, 255, 255, 0.82);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        padding: 5px 12px;
-        border-radius: 14px;
+        line-height: 1.15;
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        padding: 1px 4px;
+        border-radius: 0;
       }
 
       .nav-top-left {
@@ -373,24 +374,23 @@
         background: none;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
-        border-radius: 0;
       }
 
       .nav-top-right {
-        top: 14px;
-        right: 14px;
+        top: 18px;
+        right: 18px;
       }
 
       .nav-bottom-left {
-        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-        left: 14px;
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+        left: 18px;
       }
 
       .nav-bottom-right {
-        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-        right: 14px;
-        gap: 4px;
-        padding: 6px 12px;
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+        right: 18px;
+        gap: 3px;
+        padding: 2px 4px;
       }
 
       #view-about {
@@ -414,7 +414,9 @@
 
   <nav class="corner-nav" aria-label="Navigazione principale">
     <div class="nav-item nav-top-left">
-      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home"><img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" /></a>
+      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home">
+        <img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" />
+      </a>
     </div>
 
     <div class="nav-item nav-top-right">
