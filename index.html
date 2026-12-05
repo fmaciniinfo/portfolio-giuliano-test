@@ -63,4 +63,740 @@
       right: 28px;
       display: flex;
       flex-direction: column;
-      align-items: flex-
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .nav-link {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-link:hover {
+      opacity: 0.55;
+    }
+
+    .nav-link.active {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .home-symbol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .home-symbol:hover {
+      opacity: 0.55;
+    }
+
+    .home-symbol img {
+      max-width: 24px;
+      max-height: 24px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s ease;
+    }
+
+    .ig-link:hover {
+      opacity: 0.55;
+    }
+
+    .view {
+      display: none;
+      width: 100%;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    #view-home {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: #ffffff;
+    }
+
+    .home-grid {
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+
+    .home-slot {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .home-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transition: opacity 3.6s ease-in-out;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .home-slot img.visible {
+      opacity: 1;
+    }
+
+    #view-projects {
+      padding: 100px 80px 110px 80px;
+    }
+
+    .projects-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 36px;
+      row-gap: 44px;
+    }
+
+    .project-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .project-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background-color: #f4f4f4;
+    }
+
+    .project-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    .project-card:hover .project-thumb-wrap img {
+      opacity: 0.85;
+    }
+
+    .project-card-title {
+      margin-top: 10px;
+      font-size: 15px;
+      text-align: center;
+      font-weight: normal;
+    }
+
+    #view-project {
+      padding: 96px 24px 120px 24px;
+    }
+
+    .single-project-container {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .single-project-title {
+      font-size: 20px;
+      font-weight: normal;
+      text-align: center;
+      margin-bottom: 32px;
+      letter-spacing: 0.02em;
+    }
+
+    .single-project-photos {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .single-project-photos img {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    #view-about {
+      padding: 100px 48px 130px 48px;
+    }
+
+    .about-header {
+      max-width: 640px;
+      margin: 0 auto 56px auto;
+      text-align: center;
+    }
+
+    .about-name {
+      font-size: 24px;
+      font-weight: normal;
+      margin-bottom: 18px;
+      letter-spacing: 0.03em;
+    }
+
+    .about-bio {
+      font-size: 16px;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .cv-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      border-top: 1px solid #e5e5e5;
+      padding-top: 40px;
+    }
+
+    .cv-main-title {
+      font-size: 18px;
+      font-weight: normal;
+      font-style: italic;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .cv-two-columns {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      column-gap: 64px;
+      align-items: start;
+    }
+
+    .cv-section {
+      margin-bottom: 34px;
+    }
+
+    .cv-section-heading {
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .cv-entry {
+      margin-bottom: 18px;
+    }
+
+    .cv-entry-title {
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    .cv-entry-subtitle {
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.4;
+      margin-bottom: 4px;
+      color: #333333;
+    }
+
+    .cv-entry-details {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #222222;
+    }
+
+    .cv-entry-details p {
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 24px;
+        row-gap: 36px;
+      }
+
+      #view-projects {
+        padding: 90px 36px 110px 36px;
+      }
+
+      .cv-two-columns {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .home-slot.slot-right {
+        display: none;
+      }
+
+      .home-slot.slot-left {
+        width: 100%;
+      }
+
+      .nav-item {
+        font-size: 14px;
+        background-color: rgba(255, 255, 255, 0.84);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        padding: 4px 8px;
+        border-radius: 2px;
+      }
+
+      .nav-top-left {
+        top: 14px;
+        left: 14px;
+        padding: 4px;
+      }
+
+      .nav-top-right {
+        top: 14px;
+        right: 14px;
+      }
+
+      .nav-bottom-left {
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        left: 14px;
+      }
+
+      .nav-bottom-right {
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        right: 14px;
+        gap: 4px;
+      }
+
+      #view-about {
+        padding: 90px 24px 120px 24px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+      }
+
+      #view-projects {
+        padding: 84px 20px 110px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="corner-nav" aria-label="Navigazione principale">
+    <div class="nav-item nav-top-left">
+      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home">
+        <img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" />
+      </a>
+    </div>
+
+    <div class="nav-item nav-top-right">
+      <a href="#projects" class="nav-link" id="nav-projects">projects</a>
+    </div>
+
+    <div class="nav-item nav-bottom-left">
+      <a href="#about" class="nav-link" id="nav-about">about</a>
+    </div>
+
+    <div class="nav-item nav-bottom-right" id="nav-contacts-box">
+      <a href="mailto:info@giuliafegez.it" class="nav-link" id="nav-email">info@giuliafegez.it</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="ig-link" id="nav-instagram" aria-label="Instagram" title="Instagram">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span id="nav-instagram-handle"></span>
+      </a>
+    </div>
+  </nav>
+
+  <section id="view-home" class="view active" aria-label="Home slideshow">
+    <div class="home-grid">
+      <div class="home-slot slot-left" id="home-slot-left">
+        <img class="visible" alt="" />
+        <img alt="" />
+      </div>
+      <div class="home-slot slot-right" id="home-slot-right">
+        <img class="visible" alt="" />
+        <img alt="" />
+      </div>
+    </div>
+  </section>
+
+  <main id="view-projects" class="view">
+    <div class="projects-grid" id="projects-grid"></div>
+  </main>
+
+  <main id="view-project" class="view">
+    <div class="single-project-container">
+      <h1 class="single-project-title" id="single-project-title"></h1>
+      <div class="single-project-photos" id="single-project-photos"></div>
+    </div>
+  </main>
+
+  <main id="view-about" class="view">
+    <div class="about-header">
+      <h1 class="about-name" id="about-name"></h1>
+      <p class="about-bio" id="about-bio"></p>
+    </div>
+    <div class="cv-container">
+      <h2 class="cv-main-title" id="cv-main-title">Artistic CV</h2>
+      <div class="cv-two-columns">
+        <div class="cv-col-left" id="cv-col-left"></div>
+        <div class="cv-col-right" id="cv-col-right"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let siteData = {
+      settings: {},
+      home: { slides: [] },
+      projects: { projects: [] },
+      about: {}
+    };
+
+    let slideTimer = null;
+    let nextPhotoIndex = 0;
+    let nextSlotToUpdate = 'left';
+    const slotState = {
+      left: { activeLayer: 0 },
+      right: { activeLayer: 0 }
+    };
+
+    async function loadData() {
+      try {
+        const opts = { cache: 'no-cache' };
+        const [settingsRes, homeRes, projectsRes, aboutRes] = await Promise.all([
+          fetch('data/settings.json', opts),
+          fetch('data/home.json', opts),
+          fetch('data/projects.json', opts),
+          fetch('data/about.json', opts)
+        ]);
+
+        siteData.settings = await settingsRes.json();
+        siteData.home = await homeRes.json();
+        siteData.projects = await projectsRes.json();
+        siteData.about = await aboutRes.json();
+
+        applySettings();
+        initHomeSlideshow();
+        renderProjects();
+        renderAbout();
+        handleRoute();
+      } catch (err) {
+        console.error('Errore nel caricamento dei file dati:', err);
+        document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:Times New Roman,serif;">Errore nel caricamento del portfolio. Ricarica la pagina.</div>';
+      }
+    }
+
+    function applySettings() {
+      const s = siteData.settings;
+      if (s.siteTitle) document.title = s.siteTitle;
+
+      if (s.logoImage && s.logoImage.trim() !== '') {
+        const navHome = document.getElementById('nav-home');
+        navHome.innerHTML = '';
+        const logoImg = document.createElement('img');
+        logoImg.src = s.logoImage;
+        logoImg.alt = 'Home';
+        navHome.appendChild(logoImg);
+
+        const favicon = document.getElementById('site-favicon');
+        if (favicon) {
+          favicon.removeAttribute('type');
+          favicon.href = s.logoImage;
+        }
+        const appleIcon = document.getElementById('site-apple-icon');
+        if (appleIcon) {
+          appleIcon.href = s.logoImage;
+        }
+      }
+
+      const emailEl = document.getElementById('nav-email');
+      if (s.email) {
+        emailEl.textContent = s.email;
+        emailEl.href = 'mailto:' + s.email;
+      }
+
+      const igEl = document.getElementById('nav-instagram');
+      if (s.instagramUrl) {
+        igEl.href = s.instagramUrl;
+      }
+
+      const igHandleEl = document.getElementById('nav-instagram-handle');
+      if (s.instagramHandle) {
+        igHandleEl.textContent = s.instagramHandle;
+      }
+
+      const contactsBox = document.getElementById('nav-contacts-box');
+      contactsBox.querySelectorAll('.extra-contact-link').forEach(el => el.remove());
+      (s.extraLinks || []).forEach(item => {
+        if (!item.label || !item.url) return;
+        const a = document.createElement('a');
+        a.className = 'nav-link extra-contact-link';
+        a.textContent = item.label;
+        a.href = item.url;
+        if (item.url.startsWith('http')) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        contactsBox.appendChild(a);
+      });
+    }
+
+    function setSlotImageImmediate(slotName, slide) {
+      const slotEl = document.getElementById('home-slot-' + slotName);
+      const imgs = slotEl.querySelectorAll('img');
+      const activeIdx = slotState[slotName].activeLayer;
+      imgs[activeIdx].src = slide.image;
+      imgs[activeIdx].alt = slide.alt || '';
+      imgs[activeIdx].style.objectPosition = slide.position || 'center';
+      imgs[activeIdx].classList.add('visible');
+      imgs[1 - activeIdx].classList.remove('visible');
+    }
+
+    function crossfadeSlot(slotName, slide) {
+      const slotEl = document.getElementById('home-slot-' + slotName);
+      const imgs = slotEl.querySelectorAll('img');
+      const currentIdx = slotState[slotName].activeLayer;
+      const nextIdx = 1 - currentIdx;
+      const nextImg = imgs[nextIdx];
+      const currentImg = imgs[currentIdx];
+
+      const triggerFade = () => {
+        nextImg.classList.add('visible');
+        currentImg.classList.remove('visible');
+        slotState[slotName].activeLayer = nextIdx;
+      };
+
+      nextImg.onload = triggerFade;
+      nextImg.alt = slide.alt || '';
+      nextImg.style.objectPosition = slide.position || 'center';
+      nextImg.src = slide.image;
+
+      if (nextImg.complete && nextImg.naturalWidth > 0) {
+        nextImg.onload = null;
+        requestAnimationFrame(triggerFade);
+      }
+    }
+
+    function initHomeSlideshow() {
+      const homeEl = document.getElementById('view-home');
+      homeEl.onclick = () => {
+        window.location.hash = '#projects';
+      };
+
+      const slides = siteData.home.slides || [];
+      if (slides.length === 0) return;
+
+      setSlotImageImmediate('left', slides[0]);
+      if (slides.length > 1) {
+        setSlotImageImmediate('right', slides[1]);
+        nextPhotoIndex = 2 % slides.length;
+      } else {
+        setSlotImageImmediate('right', slides[0]);
+        return;
+      }
+
+      if (slideTimer) clearInterval(slideTimer);
+      const intervalMs = (siteData.settings.homeIntervalSeconds || 7) * 1000;
+
+      slideTimer = setInterval(() => {
+        const isMobile = window.innerWidth <= 768;
+        const slideToShow = slides[nextPhotoIndex];
+
+        if (isMobile) {
+          crossfadeSlot('left', slideToShow);
+        } else {
+          crossfadeSlot(nextSlotToUpdate, slideToShow);
+          nextSlotToUpdate = (nextSlotToUpdate === 'left') ? 'right' : 'left';
+        }
+
+        nextPhotoIndex = (nextPhotoIndex + 1) % slides.length;
+      }, intervalMs);
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = '';
+
+      const projects = siteData.projects.projects || [];
+      projects.forEach((proj, index) => {
+        const card = document.createElement('article');
+        card.className = 'project-card';
+        card.onclick = () => {
+          window.location.hash = '#project/' + index;
+        };
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'project-thumb-wrap';
+
+        const img = document.createElement('img');
+        img.src = proj.coverImage;
+        img.alt = proj.title || '';
+        img.loading = 'lazy';
+        thumbWrap.appendChild(img);
+
+        const title = document.createElement('h2');
+        title.className = 'project-card-title';
+        title.textContent = proj.title;
+
+        card.appendChild(thumbWrap);
+        card.appendChild(title);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderSingleProject(index) {
+      const projects = siteData.projects.projects || [];
+      const proj = projects[index];
+      if (!proj) {
+        window.location.hash = '#projects';
+        return;
+      }
+
+      document.getElementById('single-project-title').textContent = proj.title || '';
+      const photosContainer = document.getElementById('single-project-photos');
+      photosContainer.innerHTML = '';
+
+      (proj.photos || []).forEach(photo => {
+        const img = document.createElement('img');
+        img.src = photo.image;
+        img.alt = photo.alt || proj.title || '';
+        img.loading = 'lazy';
+        photosContainer.appendChild(img);
+      });
+    }
+
+    function renderAbout() {
+      const about = siteData.about || {};
+      document.getElementById('about-name').textContent = about.name || '';
+      document.getElementById('about-bio').textContent = about.bio || '';
+      document.getElementById('cv-main-title').textContent = about.cvTitle || 'Artistic CV';
+
+      const colLeft = document.getElementById('cv-col-left');
+      const colRight = document.getElementById('cv-col-right');
+      colLeft.innerHTML = '';
+      colRight.innerHTML = '';
+
+      (about.cvSections || []).forEach(section => {
+        const secDiv = document.createElement('div');
+        secDiv.className = 'cv-section';
+
+        if (section.heading) {
+          const heading = document.createElement('h3');
+          heading.className = 'cv-section-heading';
+          heading.textContent = section.heading;
+          secDiv.appendChild(heading);
+        }
+
+        (section.entries || []).forEach(entry => {
+          const entryDiv = document.createElement('div');
+          entryDiv.className = 'cv-entry';
+
+          if (entry.title) {
+            const titleEl = document.createElement('div');
+            titleEl.className = 'cv-entry-title';
+            titleEl.textContent = entry.title;
+            entryDiv.appendChild(titleEl);
+          }
+
+          if (entry.subtitle) {
+            const subEl = document.createElement('div');
+            subEl.className = 'cv-entry-subtitle';
+            subEl.textContent = entry.subtitle;
+            entryDiv.appendChild(subEl);
+          }
+
+          if (entry.details) {
+            const detDiv = document.createElement('div');
+            detDiv.className = 'cv-entry-details';
+            entry.details.split('\n').forEach(line => {
+              const trimmed = line.trim();
+              if (!trimmed) return;
+              const p = document.createElement('p');
+              p.textContent = trimmed;
+              detDiv.appendChild(p);
+            });
+            entryDiv.appendChild(detDiv);
+          }
+
+          secDiv.appendChild(entryDiv);
+        });
+
+        if (section.column === 'right') {
+          colRight.appendChild(secDiv);
+        } else {
+          colLeft.appendChild(secDiv);
+        }
+      });
+    }
+
+    function showView(viewId, showNav) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add('active');
+
+      if (showNav) {
+        document.body.classList.add('show-nav');
+      } else {
+        document.body.classList.remove('show-nav');
+      }
+
+      document.getElementById('nav-projects').classList.toggle('active', viewId === 'view-projects' || viewId === 'view-project');
+      document.getElementById('nav-about').classList.toggle('active', viewId === 'view-about');
+
+      window.scrollTo(0, 0);
+    }
+
+    function handleRoute() {
+      const hash = window.location.hash || '#home';
+
+      if (hash === '#projects') {
+        showView('view-projects', true);
+      } else if (hash === '#about') {
+        showView('view-about', true);
+      } else if (hash.startsWith('#project/')) {
+        const idx = parseInt(hash.replace('#project/', ''), 10);
+        if (!isNaN(idx)) {
+          renderSingleProject(idx);
+          showView('view-project', true);
+        } else {
+          showView('view-projects', true);
+        }
+      } else {
+        showView('view-home', false);
+      }
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+    loadData();
+  </script>
+</body>
+</html>
