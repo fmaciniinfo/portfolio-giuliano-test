@@ -67,13 +67,192 @@ content:
     path: data/about.json
     fields:
       - name: name
-        label: Nome
+        label: Nome (lascia vuoto per nasconderlo)
         type: string
-      - name: bio
-        label: Biografia
-        type: text
+      - name: nameFont
+        label: Font del Nome
+        type: select
+        default: "'Times New Roman', Times, serif"
+        options:
+          values:
+            - value: "'Times New Roman', Times, serif"
+              label: Times New Roman (Predefinito)
+            - value: "Georgia, serif"
+              label: Georgia
+            - value: "'EB Garamond', serif"
+              label: EB Garamond
+            - value: "'Cormorant Garamond', serif"
+              label: Cormorant Garamond
+            - value: "'Playfair Display', serif"
+              label: Playfair Display
+            - value: "'Libre Baskerville', serif"
+              label: Libre Baskerville
+            - value: "'Lora', serif"
+              label: Lora
+            - value: "'Merriweather', serif"
+              label: Merriweather
+            - value: "'Crimson Pro', serif"
+              label: Crimson Pro
+            - value: "'Helvetica Neue', Helvetica, Arial, sans-serif"
+              label: Helvetica / Arial
+            - value: "'Inter', sans-serif"
+              label: Inter
+            - value: "'Montserrat', sans-serif"
+              label: Montserrat
+            - value: "'Work Sans', sans-serif"
+              label: Work Sans
+            - value: "'DM Sans', sans-serif"
+              label: DM Sans
+            - value: "'Jost', sans-serif"
+              label: Jost (stile Futura)
+            - value: "'Roboto', sans-serif"
+              label: Roboto
+            - value: "'Open Sans', sans-serif"
+              label: Open Sans
+            - value: "'Courier New', Courier, monospace"
+              label: Courier New
+            - value: "'IBM Plex Mono', monospace"
+              label: IBM Plex Mono
+            - value: "'Space Mono', monospace"
+              label: Space Mono
+      - name: nameSize
+        label: Dimensione Nome (px)
+        type: number
+        default: 24
+      - name: namePosition
+        label: Posizione Nome nella schermata
+        type: select
+        default: center
+        options:
+          values:
+            - value: center
+              label: Centro schermata
+            - value: left
+              label: Sinistra schermata
+            - value: right
+              label: Destra schermata
+            - value: full
+              label: Tutta larghezza
+      - name: nameAlign
+        label: Allineamento testo Nome
+        type: select
+        default: center
+        options:
+          values:
+            - value: center
+              label: Centrato
+            - value: left
+              label: A sinistra
+            - value: right
+              label: A destra
+      - name: bioParagraphs
+        label: Paragrafi Biografia (ogni paragrafo ha il suo stile)
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: Testo del paragrafo
+            type: text
+          - name: font
+            label: Font
+            type: select
+            default: "'Times New Roman', Times, serif"
+            options:
+              values:
+                - value: "'Times New Roman', Times, serif"
+                  label: Times New Roman (Predefinito)
+                - value: "Georgia, serif"
+                  label: Georgia
+                - value: "'EB Garamond', serif"
+                  label: EB Garamond
+                - value: "'Cormorant Garamond', serif"
+                  label: Cormorant Garamond
+                - value: "'Playfair Display', serif"
+                  label: Playfair Display
+                - value: "'Libre Baskerville', serif"
+                  label: Libre Baskerville
+                - value: "'Lora', serif"
+                  label: Lora
+                - value: "'Merriweather', serif"
+                  label: Merriweather
+                - value: "'Crimson Pro', serif"
+                  label: Crimson Pro
+                - value: "'Helvetica Neue', Helvetica, Arial, sans-serif"
+                  label: Helvetica / Arial
+                - value: "'Inter', sans-serif"
+                  label: Inter
+                - value: "'Montserrat', sans-serif"
+                  label: Montserrat
+                - value: "'Work Sans', sans-serif"
+                  label: Work Sans
+                - value: "'DM Sans', sans-serif"
+                  label: DM Sans
+                - value: "'Jost', sans-serif"
+                  label: Jost (stile Futura)
+                - value: "'Roboto', sans-serif"
+                  label: Roboto
+                - value: "'Open Sans', sans-serif"
+                  label: Open Sans
+                - value: "'Courier New', Courier, monospace"
+                  label: Courier New
+                - value: "'IBM Plex Mono', monospace"
+                  label: IBM Plex Mono
+                - value: "'Space Mono', monospace"
+                  label: Space Mono
+          - name: fontSize
+            label: Dimensione carattere (px)
+            type: number
+            default: 16
+          - name: lineHeight
+            label: Interlinea
+            type: select
+            default: "1.65"
+            options:
+              values:
+                - value: "1.2"
+                  label: "1.2 (Compatta)"
+                - value: "1.4"
+                  label: "1.4 (Stretta)"
+                - value: "1.5"
+                  label: "1.5 (Normale)"
+                - value: "1.65"
+                  label: "1.65 (Predefinita)"
+                - value: "1.8"
+                  label: "1.8 (Ariosa)"
+                - value: "2.0"
+                  label: "2.0 (Ampia)"
+                - value: "2.2"
+                  label: "2.2 (Molto ampia)"
+          - name: textAlign
+            label: Allineamento testo
+            type: select
+            default: center
+            options:
+              values:
+                - value: center
+                  label: Centrato
+                - value: left
+                  label: A sinistra
+                - value: right
+                  label: A destra
+                - value: justify
+                  label: Giustificato
+          - name: boxPosition
+            label: Posizione nella schermata
+            type: select
+            default: center
+            options:
+              values:
+                - value: center
+                  label: Centro schermata
+                - value: left
+                  label: Sinistra schermata
+                - value: right
+                  label: Destra schermata
+                - value: full
+                  label: Tutta larghezza
       - name: cvTitle
-        label: Titolo del Curriculum
+        label: Titolo del Curriculum (lascia vuoto per nasconderlo)
         type: string
       - name: cvSections
         label: Sezioni del Curriculum (2 colonne)
