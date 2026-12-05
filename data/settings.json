@@ -1,6 +1,12 @@
 {
   "siteTitle": "Giulia Fegez",
   "email": "info@giuliafegez.it",
+  "extraLinks": [
+    {
+      "label": "@friulivenezia",
+      "url": "https://www.instagram.com/friulivenezia"
+    }
+  ],
   "siteFont": "'Times New Roman', Times, serif",
   "siteFontSize": 12,
   "siteLineHeight": "1.4",
