@@ -24,7 +24,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Sincronizza cartelle e preserva ordine scelto su Pages CMS
+      - name: Sincronizza cartelle e imposta la prima foto come copertina
         run: |
           python3 - << 'EOF'
           import os, json, re
@@ -60,7 +60,7 @@ jobs:
 
           os.makedirs("data", exist_ok=True)
 
-          # 1. HOMEPAGE - rispetta sempre l'ordine salvato su Pages CMS
+          # 1. HOMEPAGE - rispetta l'ordine salvato su Pages CMS
           home_path = os.path.join("data", "home.json")
           old_home = load_json(home_path, {"slides": []})
           actual_home = list_images(os.path.join("images", "homepage"))
@@ -107,7 +107,7 @@ jobs:
           with open(home_path, "w", encoding="utf-8") as out:
               json.dump({"slides": new_slides}, out, ensure_ascii=False, indent=2)
 
-          # 2. LOGO (images/logo_progetti) - aggiorna settings.json e lo inserisce direttamente in index.html
+          # 2. LOGO (images/logo_progetti) - aggiorna settings.json e index.html
           lp_root = os.path.join("images", "logo_progetti")
           settings_path = os.path.join("data", "settings.json")
           settings = load_json(settings_path, {})
@@ -137,7 +137,7 @@ jobs:
               with open("index.html", "w", encoding="utf-8") as f:
                   f.write(html)
 
-          # 3. PROGETTI - rispetta preview scelta e ordine di progetti e foto
+          # 3. PROGETTI - la 1ª foto di ogni progetto diventa automaticamente la copertina
           projects_path = os.path.join("data", "projects.json")
           old_projects = load_json(projects_path, {"projects": []}).get("projects", [])
 
@@ -154,7 +154,7 @@ jobs:
           stripped_map = {d.strip().lower(): d for d in actual_folders}
 
           def find_folder(proj):
-              candidates = [proj.get("coverImage", "")] + [ph.get("image", "") for ph in proj.get("photos", [])]
+              candidates = [ph.get("image", "") for ph in proj.get("photos", [])] + [proj.get("coverImage", "")]
               for c in candidates:
                   parts = norm(c).split("/")
                   if len(parts) >= 4 and parts[0] == "images" and parts[1] == "logo_progetti":
@@ -167,20 +167,6 @@ jobs:
               files = list_images(os.path.join(lp_root, folder))
               files_set = set(files)
               clean_title = (existing.get("title") if existing and existing.get("title") else folder).strip()
-
-              cover_path = None
-              if existing:
-                  cp = norm(existing.get("coverImage", ""))
-                  if cp and os.path.isfile(cp):
-                      cover_path = cp
-
-              auto_cover = next(
-                  (f for f in files if re.search(r"(anteprima|preview|cover|copertina)", os.path.splitext(f)[0], re.I)),
-                  None
-              )
-              if not cover_path:
-                  chosen = auto_cover or files[0]
-                  cover_path = f"images/logo_progetti/{folder}/{chosen}"
 
               new_photos = []
               seen_photo_paths = set()
@@ -211,8 +197,6 @@ jobs:
               for f in files:
                   if f in seen_folder_files:
                       continue
-                  if auto_cover and f == auto_cover and len(files) > 1:
-                      continue
                   full = f"images/logo_progetti/{folder}/{f}"
                   new_photos.append({
                       "image": full,
@@ -221,15 +205,9 @@ jobs:
                   seen_photo_paths.add(full)
                   seen_folder_files.add(f)
 
-              if not new_photos:
-                  new_photos.append({
-                      "image": cover_path,
-                      "alt": clean_title
-                  })
-
               return {
                   "title": clean_title,
-                  "coverImage": cover_path,
+                  "coverImage": new_photos[0]["image"],
                   "photos": new_photos
               }
 
