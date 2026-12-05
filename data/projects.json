@@ -216,7 +216,7 @@
     },
     {
       "title": "Archetypes Scans",
-      "coverImage": "images/logo_progetti/Archetypes Scans/anteprima.jpg",
+      "coverImage": "images/logo_progetti/Archetypes Scans/2-2.jpg",
       "photos": [
         {
           "image": "images/logo_progetti/Archetypes Scans/2-2.jpg",
@@ -240,6 +240,10 @@
         },
         {
           "image": "images/logo_progetti/Archetypes Scans/8-2.jpg",
+          "alt": "Archetypes Scans"
+        },
+        {
+          "image": "images/logo_progetti/Archetypes Scans/anteprima.jpg",
           "alt": "Archetypes Scans"
         }
       ]
@@ -324,7 +328,7 @@
     },
     {
       "title": "fabio figo",
-      "coverImage": "images/_DSC1934.JPG",
+      "coverImage": "images/logo_progetti/fabio figo/_DSC1935.JPG",
       "photos": [
         {
           "image": "images/logo_progetti/fabio figo/_DSC1935.JPG",
@@ -338,7 +342,7 @@
     },
     {
       "title": "Garage Characters - UV",
-      "coverImage": "images/logo_progetti/Garage Characters - UV/anteprima.jpg",
+      "coverImage": "images/logo_progetti/Garage Characters - UV/5.jpg",
       "photos": [
         {
           "image": "images/logo_progetti/Garage Characters - UV/5.jpg",
@@ -395,12 +399,16 @@
         {
           "image": "images/logo_progetti/Garage Characters - UV/Scansione 44.jpg",
           "alt": "Garage Characters - UV"
+        },
+        {
+          "image": "images/logo_progetti/Garage Characters - UV/anteprima.jpg",
+          "alt": "Garage Characters - UV"
         }
       ]
     },
     {
       "title": "I am a patient boy",
-      "coverImage": "images/logo_progetti/I am a patient boy/anteprima.jpg",
+      "coverImage": "images/logo_progetti/I am a patient boy/3.jpg",
       "photos": [
         {
           "image": "images/logo_progetti/I am a patient boy/3.jpg",
@@ -480,6 +488,10 @@
         },
         {
           "image": "images/logo_progetti/I am a patient boy/78.jpg",
+          "alt": "I am a patient boy"
+        },
+        {
+          "image": "images/logo_progetti/I am a patient boy/anteprima.jpg",
           "alt": "I am a patient boy"
         }
       ]
