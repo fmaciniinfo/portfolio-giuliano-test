@@ -70,13 +70,15 @@ content:
         label: Nome (lascia vuoto per nasconderlo)
         type: string
       - name: nameFont
-        label: Font del Nome
+        label: Font del Nome (autonomo)
         type: select
-        default: "'Times New Roman', Times, serif"
+        default: ""
         options:
           values:
+            - value: ""
+              label: Usa font globale del sito
             - value: "'Times New Roman', Times, serif"
-              label: Times New Roman (Predefinito)
+              label: Times New Roman
             - value: "Georgia, serif"
               label: Georgia
             - value: "'EB Garamond', serif"
@@ -116,7 +118,7 @@ content:
             - value: "'Space Mono', monospace"
               label: Space Mono
       - name: nameSize
-        label: Dimensione Nome (px)
+        label: Dimensione Nome (px — autonomo)
         type: number
         default: 24
       - name: namePosition
@@ -128,9 +130,9 @@ content:
             - value: center
               label: Centro schermata
             - value: left
-              label: Sinistra schermata
+              label: Sinistra schermata (a filo)
             - value: right
-              label: Destra schermata
+              label: Destra schermata (a filo)
             - value: full
               label: Tutta larghezza
       - name: nameAlign
@@ -146,21 +148,51 @@ content:
             - value: right
               label: A destra
       - name: bioParagraphs
-        label: Paragrafi Biografia (ogni paragrafo ha il suo stile)
+        label: Paragrafi Biografia
         type: object
         list: true
         fields:
           - name: text
             label: Testo del paragrafo
             type: text
-          - name: font
-            label: Font
+          - name: textAlign
+            label: Allineamento testo
             type: select
-            default: "'Times New Roman', Times, serif"
+            default: center
             options:
               values:
+                - value: center
+                  label: Centrato
+                - value: left
+                  label: A sinistra
+                - value: right
+                  label: A destra
+                - value: justify
+                  label: Giustificato
+          - name: boxPosition
+            label: Posizione nella schermata
+            type: select
+            default: center
+            options:
+              values:
+                - value: center
+                  label: Centro schermata
+                - value: left
+                  label: Sinistra schermata (a filo)
+                - value: right
+                  label: Destra schermata (a filo)
+                - value: full
+                  label: Tutta larghezza
+          - name: font
+            label: Font specifico paragrafo (opzionale — altrimenti usa quello globale)
+            type: select
+            default: ""
+            options:
+              values:
+                - value: ""
+                  label: Usa font globale del sito
                 - value: "'Times New Roman', Times, serif"
-                  label: Times New Roman (Predefinito)
+                  label: Times New Roman
                 - value: "Georgia, serif"
                   label: Georgia
                 - value: "'EB Garamond', serif"
@@ -200,15 +232,16 @@ content:
                 - value: "'Space Mono', monospace"
                   label: Space Mono
           - name: fontSize
-            label: Dimensione carattere (px)
+            label: Dimensione specifica paragrafo (px — lascia vuoto per usare quella globale)
             type: number
-            default: 16
           - name: lineHeight
-            label: Interlinea
+            label: Interlinea specifica paragrafo (opzionale — altrimenti usa quella globale)
             type: select
-            default: "1.65"
+            default: ""
             options:
               values:
+                - value: ""
+                  label: Usa interlinea globale del sito
                 - value: "1.2"
                   label: "1.2 (Compatta)"
                 - value: "1.4"
@@ -223,34 +256,6 @@ content:
                   label: "2.0 (Ampia)"
                 - value: "2.2"
                   label: "2.2 (Molto ampia)"
-          - name: textAlign
-            label: Allineamento testo
-            type: select
-            default: center
-            options:
-              values:
-                - value: center
-                  label: Centrato
-                - value: left
-                  label: A sinistra
-                - value: right
-                  label: A destra
-                - value: justify
-                  label: Giustificato
-          - name: boxPosition
-            label: Posizione nella schermata
-            type: select
-            default: center
-            options:
-              values:
-                - value: center
-                  label: Centro schermata
-                - value: left
-                  label: Sinistra schermata
-                - value: right
-                  label: Destra schermata
-                - value: full
-                  label: Tutta larghezza
       - name: cvTitle
         label: Titolo del Curriculum (lascia vuoto per nasconderlo)
         type: string
@@ -298,12 +303,6 @@ content:
       - name: email
         label: Email (in basso a destra)
         type: string
-      - name: instagramHandle
-        label: Nome profilo Instagram (es. @giuliafegez)
-        type: string
-      - name: instagramUrl
-        label: Link Profilo Instagram
-        type: string
       - name: extraLinks
         label: Altri Link / Contatti aggiuntivi (opzionale)
         type: object
@@ -313,8 +312,78 @@ content:
             label: Testo visibile
             type: string
           - name: url
-            label: Link (es. https://...)
+            label: Link (es. https://... oppure lascia vuoto per solo testo)
             type: string
+      - name: siteFont
+        label: Font globale del sito
+        type: select
+        default: "'Times New Roman', Times, serif"
+        options:
+          values:
+            - value: "'Times New Roman', Times, serif"
+              label: Times New Roman (Predefinito)
+            - value: "Georgia, serif"
+              label: Georgia
+            - value: "'EB Garamond', serif"
+              label: EB Garamond
+            - value: "'Cormorant Garamond', serif"
+              label: Cormorant Garamond
+            - value: "'Playfair Display', serif"
+              label: Playfair Display
+            - value: "'Libre Baskerville', serif"
+              label: Libre Baskerville
+            - value: "'Lora', serif"
+              label: Lora
+            - value: "'Merriweather', serif"
+              label: Merriweather
+            - value: "'Crimson Pro', serif"
+              label: Crimson Pro
+            - value: "'Helvetica Neue', Helvetica, Arial, sans-serif"
+              label: Helvetica / Arial
+            - value: "'Inter', sans-serif"
+              label: Inter
+            - value: "'Montserrat', sans-serif"
+              label: Montserrat
+            - value: "'Work Sans', sans-serif"
+              label: Work Sans
+            - value: "'DM Sans', sans-serif"
+              label: DM Sans
+            - value: "'Jost', sans-serif"
+              label: Jost (stile Futura)
+            - value: "'Roboto', sans-serif"
+              label: Roboto
+            - value: "'Open Sans', sans-serif"
+              label: Open Sans
+            - value: "'Courier New', Courier, monospace"
+              label: Courier New
+            - value: "'IBM Plex Mono', monospace"
+              label: IBM Plex Mono
+            - value: "'Space Mono', monospace"
+              label: Space Mono
+      - name: siteFontSize
+        label: Dimensione carattere globale (px)
+        type: number
+        default: 16
+      - name: siteLineHeight
+        label: Interlinea globale del sito
+        type: select
+        default: "1.65"
+        options:
+          values:
+            - value: "1.2"
+              label: "1.2 (Compatta)"
+            - value: "1.4"
+              label: "1.4 (Stretta)"
+            - value: "1.5"
+              label: "1.5 (Normale)"
+            - value: "1.65"
+              label: "1.65 (Predefinita)"
+            - value: "1.8"
+              label: "1.8 (Ariosa)"
+            - value: "2.0"
+              label: "2.0 (Ampia)"
+            - value: "2.2"
+              label: "2.2 (Molto ampia)"
       - name: logoImage
         label: Scegli logo
         type: select
