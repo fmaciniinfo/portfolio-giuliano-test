@@ -5,10 +5,9 @@
   "instagramUrl": "https://www.instagram.com/friulivenezia",
   "extraLinks": [
     {
-      "label": "Developed by Fabio Macini",
+      "label": "Developed by Foiba Mocnik",
       "url": "666"
     }
   ],
-  "homeIntervalSeconds": 7,
-  "logoImage": "images/logo_progetti/WhatsApp Image 2026-12-04 at 17.04.37.jpeg"
+  "homeIntervalSeconds": 7
 }
