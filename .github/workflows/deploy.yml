@@ -24,7 +24,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Sincronizza cartelle e imposta la prima foto come copertina
+      - name: Sincronizza cartelle, tendina logo e copertine
         run: |
           python3 - << 'EOF'
           import os, json, re
@@ -107,18 +107,53 @@ jobs:
           with open(home_path, "w", encoding="utf-8") as out:
               json.dump({"slides": new_slides}, out, ensure_ascii=False, indent=2)
 
-          # 2. LOGO (images/logo_progetti) - aggiorna settings.json e index.html
+          # 2. LOGO (images/logo_progetti) - rispetta la scelta del CMS, aggiorna tendina in .pages.yml e index.html
           lp_root = os.path.join("images", "logo_progetti")
           settings_path = os.path.join("data", "settings.json")
           settings = load_json(settings_path, {})
           logo_imgs = list_images(lp_root)
-          settings["logoImage"] = f"images/logo_progetti/{logo_imgs[0]}" if logo_imgs else ""
+          logo_paths = [f"images/logo_progetti/{f}" for f in logo_imgs]
+
+          current_logo = norm(settings.get("logoImage", ""))
+          if current_logo in logo_paths:
+              chosen_logo = current_logo
+          elif logo_paths:
+              chosen_logo = logo_paths[0]
+          else:
+              chosen_logo = ""
+
+          settings["logoImage"] = chosen_logo
 
           with open(settings_path, "w", encoding="utf-8") as out:
               json.dump(settings, out, ensure_ascii=False, indent=2)
 
-          if logo_imgs and os.path.isfile("index.html"):
-              logo_url = "/".join(quote(p) for p in ("images", "logo_progetti", logo_imgs[0]))
+          if os.path.isfile(".pages.yml"):
+              with open(".pages.yml", "r", encoding="utf-8") as f:
+                  pages_yml = f.read()
+              if logo_imgs:
+                  opt_lines = []
+                  for fname in logo_imgs:
+                      val = json.dumps(f"images/logo_progetti/{fname}", ensure_ascii=False)
+                      lbl = json.dumps(fname, ensure_ascii=False)
+                      opt_lines.append(f"            - value: {val}\n              label: {lbl}")
+                  opts_block = "\n".join(opt_lines)
+              else:
+                  opts_block = '            - value: ""\n              label: "Nessun logo in images/logo_progetti"'
+
+              new_pages_yml = re.sub(
+                  r'([ \t]*# AUTO-LOGO-START\n).*?([ \t]*# AUTO-LOGO-END)',
+                  lambda m: f"{m.group(1)}{opts_block}\n{m.group(2)}",
+                  pages_yml,
+                  count=1,
+                  flags=re.DOTALL
+              )
+              if new_pages_yml != pages_yml:
+                  with open(".pages.yml", "w", encoding="utf-8") as f:
+                      f.write(new_pages_yml)
+
+          if chosen_logo and os.path.isfile("index.html"):
+              chosen_name = os.path.basename(chosen_logo)
+              logo_url = "/".join(quote(p) for p in ("images", "logo_progetti", chosen_name))
               with open("index.html", "r", encoding="utf-8") as f:
                   html = f.read()
               html = re.sub(
@@ -233,16 +268,16 @@ jobs:
           with open(projects_path, "w", encoding="utf-8") as out:
               json.dump({"projects": new_projects}, out, ensure_ascii=False, indent=2)
 
-          print(f"Sincronizzati: {len(new_slides)} foto Home, {len(new_projects)} progetti, {len(logo_imgs)} logo.")
+          print(f"Sincronizzati: {len(new_slides)} foto Home, {len(new_projects)} progetti, {len(logo_imgs)} loghi disponibili.")
           EOF
 
       - name: Salva modifiche automatiche nel repository (per Pages CMS)
         run: |
-          if [ -n "$(git status --porcelain data/ index.html)" ]; then
+          if [ -n "$(git status --porcelain data/ index.html .pages.yml)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data/home.json data/projects.json data/settings.json index.html
-            git commit -m "Sync automatico cartelle e foto [skip ci]"
+            git add data/home.json data/projects.json data/settings.json index.html .pages.yml
+            git commit -m "Sync automatico cartelle, foto e tendina logo [skip ci]"
             git push
           fi
 
