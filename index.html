@@ -463,7 +463,9 @@
 
   <header class="corner-header" aria-label="Navigazione principale">
     <div class="nav-item nav-top-left">
-      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home"><img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" /></a>
+      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home">
+        <img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" />
+      </a>
     </div>
 
     <div class="nav-item nav-top-right">
@@ -613,4 +615,296 @@
           }
           contactsBox.appendChild(a);
         } else {
-          const span = document.
+          const span = document.createElement('span');
+          span.className = 'extra-contact-link';
+          span.textContent = label;
+          contactsBox.appendChild(span);
+        }
+      });
+    }
+
+    function setSlotImageImmediate(slotName, slide) {
+      const slotEl = document.getElementById('home-slot-' + slotName);
+      const imgs = slotEl.querySelectorAll('img');
+      const activeIdx = slotState[slotName].activeLayer;
+      imgs[activeIdx].src = slide.image;
+      imgs[activeIdx].alt = slide.alt || '';
+      imgs[activeIdx].style.objectPosition = slide.position || 'center';
+      imgs[activeIdx].classList.add('visible');
+      imgs[1 - activeIdx].classList.remove('visible');
+    }
+
+    function crossfadeSlot(slotName, slide) {
+      const slotEl = document.getElementById('home-slot-' + slotName);
+      const imgs = slotEl.querySelectorAll('img');
+      const currentIdx = slotState[slotName].activeLayer;
+      const nextIdx = 1 - currentIdx;
+      const nextImg = imgs[nextIdx];
+      const currentImg = imgs[currentIdx];
+
+      const triggerFade = () => {
+        nextImg.classList.add('visible');
+        currentImg.classList.remove('visible');
+        slotState[slotName].activeLayer = nextIdx;
+      };
+
+      nextImg.onload = triggerFade;
+      nextImg.alt = slide.alt || '';
+      nextImg.style.objectPosition = slide.position || 'center';
+      nextImg.src = slide.image;
+
+      if (nextImg.complete && nextImg.naturalWidth > 0) {
+        nextImg.onload = null;
+        requestAnimationFrame(triggerFade);
+      }
+    }
+
+    function initHomeSlideshow() {
+      const homeEl = document.getElementById('view-home');
+      homeEl.onclick = () => {
+        window.location.hash = '#projects';
+      };
+
+      const slides = siteData.home.slides || [];
+      if (slides.length === 0) return;
+
+      setSlotImageImmediate('left', slides[0]);
+      if (slides.length > 1) {
+        setSlotImageImmediate('right', slides[1]);
+        nextPhotoIndex = 2 % slides.length;
+      } else {
+        setSlotImageImmediate('right', slides[0]);
+        return;
+      }
+
+      if (slideTimer) clearInterval(slideTimer);
+      const intervalMs = (siteData.settings.homeIntervalSeconds || 7) * 1000;
+
+      slideTimer = setInterval(() => {
+        const isMobile = window.innerWidth <= 768;
+        const slideToShow = slides[nextPhotoIndex];
+
+        if (isMobile) {
+          crossfadeSlot('left', slideToShow);
+        } else {
+          crossfadeSlot(nextSlotToUpdate, slideToShow);
+          nextSlotToUpdate = (nextSlotToUpdate === 'left') ? 'right' : 'left';
+        }
+
+        nextPhotoIndex = (nextPhotoIndex + 1) % slides.length;
+      }, intervalMs);
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = '';
+
+      const projects = siteData.projects.projects || [];
+      projects.forEach((proj, index) => {
+        const card = document.createElement('article');
+        card.className = 'project-card';
+        card.onclick = () => {
+          window.location.hash = '#project/' + index;
+        };
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'project-thumb-wrap';
+
+        const img = document.createElement('img');
+        img.src = proj.coverImage;
+        img.alt = proj.title || '';
+        img.loading = 'lazy';
+        thumbWrap.appendChild(img);
+
+        const title = document.createElement('h2');
+        title.className = 'project-card-title';
+        title.textContent = proj.title;
+
+        card.appendChild(thumbWrap);
+        card.appendChild(title);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderSingleProject(index) {
+      const projects = siteData.projects.projects || [];
+      const proj = projects[index];
+      if (!proj) {
+        window.location.hash = '#projects';
+        return;
+      }
+
+      document.getElementById('single-project-title').textContent = proj.title || '';
+      const photosContainer = document.getElementById('single-project-photos');
+      photosContainer.innerHTML = '';
+
+      (proj.photos || []).forEach(photo => {
+        const img = document.createElement('img');
+        img.src = photo.image;
+        img.alt = photo.alt || proj.title || '';
+        img.loading = 'lazy';
+        photosContainer.appendChild(img);
+      });
+    }
+
+    function renderAbout() {
+      const about = siteData.about || {};
+
+      // Nome (autonomo per font e dimensione)
+      const nameEl = document.getElementById('about-name');
+      const nameText = (about.name || '').trim();
+      nameEl.textContent = nameText;
+      nameEl.style.display = nameText ? '' : 'none';
+      nameEl.style.fontFamily = about.nameFont || '';
+      nameEl.style.fontSize = about.nameSize ? (about.nameSize + 'px') : '';
+      const namePos = about.namePosition || 'center';
+      nameEl.className = 'about-name pos-' + namePos;
+      nameEl.style.textAlign = about.nameAlign || (namePos === 'full' ? 'left' : namePos);
+
+      // Paragrafi Biografia (ereditano la tipografia globale salvo override)
+      const bioContainer = document.getElementById('about-bio-container');
+      bioContainer.innerHTML = '';
+
+      const paragraphs = (Array.isArray(about.bioParagraphs) && about.bioParagraphs.length > 0)
+        ? about.bioParagraphs
+        : (about.bio ? [{ text: about.bio, textAlign: 'center', boxPosition: 'center' }] : []);
+
+      paragraphs.forEach(item => {
+        const txt = (item.text || '').trim();
+        if (!txt) return;
+        const p = document.createElement('p');
+        const boxPos = item.boxPosition || 'center';
+        p.className = 'about-bio-paragraph pos-' + boxPos;
+        p.textContent = txt;
+        if (item.font) p.style.fontFamily = item.font;
+        if (item.fontSize) p.style.fontSize = item.fontSize + 'px';
+        if (item.lineHeight) p.style.lineHeight = item.lineHeight;
+        p.style.textAlign = item.textAlign || 'center';
+        bioContainer.appendChild(p);
+      });
+
+      // Curriculum (se titolo e sezioni sono entrambi vuoti, nasconde anche la linea divisoria)
+      const cvContainer = document.getElementById('cv-container');
+      const cvTitleEl = document.getElementById('cv-main-title');
+      const colLeft = document.getElementById('cv-col-left');
+      const colRight = document.getElementById('cv-col-right');
+      colLeft.innerHTML = '';
+      colRight.innerHTML = '';
+
+      const cvTitleText = (about.cvTitle || '').trim();
+      const validSections = (about.cvSections || []).filter(section => {
+        const hasHeading = (section.heading || '').trim() !== '';
+        const hasEntries = (section.entries || []).some(entry =>
+          (entry.title || '').trim() !== '' ||
+          (entry.subtitle || '').trim() !== '' ||
+          (entry.details || '').trim() !== ''
+        );
+        return hasHeading || hasEntries;
+      });
+
+      if (!cvTitleText && validSections.length === 0) {
+        cvContainer.style.display = 'none';
+        return;
+      }
+
+      cvContainer.style.display = '';
+      if (cvTitleText) {
+        cvTitleEl.textContent = cvTitleText;
+        cvTitleEl.style.display = '';
+      } else {
+        cvTitleEl.textContent = '';
+        cvTitleEl.style.display = 'none';
+      }
+
+      validSections.forEach(section => {
+        const secDiv = document.createElement('div');
+        secDiv.className = 'cv-section';
+
+        if (section.heading) {
+          const heading = document.createElement('h3');
+          heading.className = 'cv-section-heading';
+          heading.textContent = section.heading;
+          secDiv.appendChild(heading);
+        }
+
+        (section.entries || []).forEach(entry => {
+          const entryDiv = document.createElement('div');
+          entryDiv.className = 'cv-entry';
+
+          if (entry.title) {
+            const titleEl = document.createElement('div');
+            titleEl.className = 'cv-entry-title';
+            titleEl.textContent = entry.title;
+            entryDiv.appendChild(titleEl);
+          }
+
+          if (entry.subtitle) {
+            const subEl = document.createElement('div');
+            subEl.className = 'cv-entry-subtitle';
+            subEl.textContent = entry.subtitle;
+            entryDiv.appendChild(subEl);
+          }
+
+          if (entry.details) {
+            const detDiv = document.createElement('div');
+            detDiv.className = 'cv-entry-details';
+            entry.details.split('\n').forEach(line => {
+              const trimmed = line.trim();
+              if (!trimmed) return;
+              const p = document.createElement('p');
+              p.textContent = trimmed;
+              detDiv.appendChild(p);
+            });
+            entryDiv.appendChild(detDiv);
+          }
+
+          secDiv.appendChild(entryDiv);
+        });
+
+        if (section.column === 'right') {
+          colRight.appendChild(secDiv);
+        } else {
+          colLeft.appendChild(secDiv);
+        }
+      });
+    }
+
+    function showView(viewId, showNav) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add('active');
+
+      if (showNav) {
+        document.body.classList.add('show-nav');
+      } else {
+        document.body.classList.remove('show-nav');
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function handleRoute() {
+      const hash = window.location.hash || '#home';
+
+      if (hash === '#projects') {
+        showView('view-projects', true);
+      } else if (hash === '#about') {
+        showView('view-about', true);
+      } else if (hash.startsWith('#project/')) {
+        const idx = parseInt(hash.replace('#project/', ''), 10);
+        if (!isNaN(idx)) {
+          renderSingleProject(idx);
+          showView('view-project', true);
+        } else {
+          showView('view-projects', true);
+        }
+      } else {
+        showView('view-home', false);
+      }
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+    loadData();
+  </script>
+</body>
+</html>
