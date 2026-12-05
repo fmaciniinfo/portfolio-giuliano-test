@@ -55,7 +55,7 @@
       position: fixed;
       z-index: 1000;
       font-size: 1em;
-      line-height: 1.25;
+      line-height: var(--site-line-height);
       letter-spacing: 0.02em;
     }
 
@@ -70,7 +70,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 6px;
+      gap: 4px;
     }
 
     .nav-bottom-right {
@@ -79,7 +79,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 6px;
+      gap: 4px;
     }
 
     .nav-link {
@@ -284,8 +284,9 @@
     .about-bio-paragraph {
       max-width: 640px;
       width: 100%;
-      font-size: 1em;
-      line-height: inherit;
+      font-family: var(--site-font);
+      font-size: var(--site-font-size);
+      line-height: var(--site-line-height);
       white-space: pre-line;
     }
 
@@ -305,7 +306,7 @@
     }
 
     .pos-full {
-      max-width: none;
+      max-width: none !important;
       width: 100%;
       margin-left: 0;
       margin-right: 0;
@@ -313,16 +314,17 @@
 
     .cv-container {
       max-width: 1020px;
-      margin: 0 auto;
+      width: 100%;
       border-top: 1px solid #e5e5e5;
       padding-top: 40px;
     }
 
     .cv-main-title {
+      max-width: 640px;
+      width: 100%;
       font-size: 1.125em;
       font-weight: normal;
       font-style: italic;
-      text-align: center;
       margin-bottom: 36px;
     }
 
@@ -352,20 +354,20 @@
     .cv-entry-title {
       font-size: 0.94em;
       font-weight: bold;
-      line-height: inherit;
+      line-height: var(--site-line-height);
     }
 
     .cv-entry-subtitle {
       font-size: 0.875em;
       font-style: italic;
-      line-height: inherit;
+      line-height: var(--site-line-height);
       margin-bottom: 4px;
       color: #333333;
     }
 
     .cv-entry-details {
       font-size: 0.875em;
-      line-height: inherit;
+      line-height: var(--site-line-height);
       color: #222222;
     }
 
@@ -463,7 +465,9 @@
 
   <header class="corner-header" aria-label="Navigazione principale">
     <div class="nav-item nav-top-left">
-      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home"><img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" /></a>
+      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home">
+        <img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" />
+      </a>
     </div>
 
     <div class="nav-item nav-top-right">
@@ -501,8 +505,8 @@
       <h1 class="about-name" id="about-name"></h1>
       <div class="about-bio-container" id="about-bio-container"></div>
     </div>
-    <div class="cv-container" id="cv-container">
-      <h2 class="cv-main-title" id="cv-main-title"></h2>
+    <div class="cv-container pos-center" id="cv-container">
+      <h2 class="cv-main-title pos-center" id="cv-main-title"></h2>
       <div class="cv-two-columns">
         <div class="cv-col-left" id="cv-col-left"></div>
         <div class="cv-col-right" id="cv-col-right"></div>
@@ -562,11 +566,17 @@
       const s = siteData.settings;
       if (s.siteTitle) document.title = s.siteTitle;
 
-      // Tipografia globale di pagina
+      // Tipografia globale valida per tutto il sito (escluso il Nome in About)
       const root = document.documentElement;
-      if (s.siteFont) root.style.setProperty('--site-font', s.siteFont);
-      if (s.siteFontSize) root.style.setProperty('--site-font-size', s.siteFontSize + 'px');
-      if (s.siteLineHeight) root.style.setProperty('--site-line-height', s.siteLineHeight);
+      if (s.siteFont && String(s.siteFont).trim() !== '') {
+        root.style.setProperty('--site-font', String(s.siteFont).trim());
+      }
+      if (s.siteFontSize !== undefined && s.siteFontSize !== null && String(s.siteFontSize).trim() !== '') {
+        root.style.setProperty('--site-font-size', String(s.siteFontSize).trim() + 'px');
+      }
+      if (s.siteLineHeight !== undefined && s.siteLineHeight !== null && String(s.siteLineHeight).trim() !== '') {
+        root.style.setProperty('--site-line-height', String(s.siteLineHeight).trim());
+      }
 
       if (s.logoImage && s.logoImage.trim() !== '') {
         const navHome = document.getElementById('nav-home');
@@ -748,7 +758,7 @@
     function renderAbout() {
       const about = siteData.about || {};
 
-      // Nome (autonomo per font e dimensione)
+      // Nome (unico elemento con font e dimensione autonomi)
       const nameEl = document.getElementById('about-name');
       const nameText = (about.name || '').trim();
       nameEl.textContent = nameText;
@@ -759,7 +769,7 @@
       nameEl.className = 'about-name pos-' + namePos;
       nameEl.style.textAlign = about.nameAlign || (namePos === 'full' ? 'left' : namePos);
 
-      // Paragrafi Biografia (ereditano la tipografia globale salvo override)
+      // Paragrafi Biografia (usano sempre font, dimensione e interlinea globali)
       const bioContainer = document.getElementById('about-bio-container');
       bioContainer.innerHTML = '';
 
@@ -774,14 +784,11 @@
         const boxPos = item.boxPosition || 'center';
         p.className = 'about-bio-paragraph pos-' + boxPos;
         p.textContent = txt;
-        if (item.font) p.style.fontFamily = item.font;
-        if (item.fontSize) p.style.fontSize = item.fontSize + 'px';
-        if (item.lineHeight) p.style.lineHeight = item.lineHeight;
         p.style.textAlign = item.textAlign || 'center';
         bioContainer.appendChild(p);
       });
 
-      // Curriculum (se titolo e sezioni sono entrambi vuoti, nasconde anche la linea divisoria)
+      // Curriculum (usa sempre font, dimensione e interlinea globali)
       const cvContainer = document.getElementById('cv-container');
       const cvTitleEl = document.getElementById('cv-main-title');
       const colLeft = document.getElementById('cv-col-left');
@@ -806,9 +813,15 @@
       }
 
       cvContainer.style.display = '';
+      const cvPos = about.cvPosition || 'center';
+      cvContainer.className = 'cv-container pos-' + cvPos;
+
       if (cvTitleText) {
         cvTitleEl.textContent = cvTitleText;
         cvTitleEl.style.display = '';
+        const cvTitlePos = about.cvTitlePosition || 'center';
+        cvTitleEl.className = 'cv-main-title pos-' + cvTitlePos;
+        cvTitleEl.style.textAlign = about.cvTitleAlign || 'center';
       } else {
         cvTitleEl.textContent = '';
         cvTitleEl.style.display = 'none';
@@ -817,6 +830,7 @@
       validSections.forEach(section => {
         const secDiv = document.createElement('div');
         secDiv.className = 'cv-section';
+        secDiv.style.textAlign = section.textAlign || 'left';
 
         if (section.heading) {
           const heading = document.createElement('h3');
