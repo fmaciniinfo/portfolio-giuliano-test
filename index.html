@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giulia Fegez — Portfolio</title>
-  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' fill='none' stroke='%23111111' stroke-width='1.4'/%3E%3Ccircle cx='8' cy='8' r='1.8' fill='%23111111'/%3E%3C/svg%3E" />
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <title>Giulia Fegez</title>
+  <link id="site-favicon" rel="icon" href="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" />
+  <link id="site-apple-icon" rel="apple-touch-icon" href="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" />
   <style>
     * {
       box-sizing: border-box;
@@ -27,10 +27,6 @@
       text-decoration: none;
     }
 
-    /* =========================
-       NAVIGAZIONE FISSA AGLI ANGOLI
-       (Visibile solo nelle pagine interne)
-       ========================= */
     .corner-nav {
       display: none;
     }
@@ -117,9 +113,6 @@
       opacity: 0.55;
     }
 
-    /* =========================
-       VISTE
-       ========================= */
     .view {
       display: none;
       width: 100%;
@@ -129,10 +122,6 @@
       display: block;
     }
 
-    /* =========================
-       HOME FULLSCREEN SLIDESHOW
-       2 foto affiancate che cambiano 1 alla volta con dissolvenza lenta
-       ========================= */
     #view-home {
       position: fixed;
       inset: 0;
@@ -175,9 +164,6 @@
       opacity: 1;
     }
 
-    /* =========================
-       PROJECTS GRID
-       ========================= */
     #view-projects {
       padding: 100px 80px 110px 80px;
     }
@@ -224,9 +210,6 @@
       font-weight: normal;
     }
 
-    /* =========================
-       SINGLE PROJECT VIEW
-       ========================= */
     #view-project {
       padding: 96px 24px 120px 24px;
     }
@@ -263,9 +246,6 @@
       -webkit-user-drag: none;
     }
 
-    /* =========================
-       ABOUT & ARTISTIC CV (2 COLONNE)
-       ========================= */
     #view-about {
       padding: 100px 48px 130px 48px;
     }
@@ -351,9 +331,6 @@
       margin-bottom: 4px;
     }
 
-    /* =========================
-       RESPONSIVE MOBILE
-       ========================= */
     @media (max-width: 900px) {
       .projects-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -408,14 +385,10 @@
 </head>
 <body>
 
-  <!-- Navigazione fissa ai 4 angoli (visibile solo fuori dalla Home) -->
   <nav class="corner-nav" aria-label="Navigazione principale">
     <div class="nav-item nav-top-left">
       <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="8" cy="8" r="6.5" stroke="#111111" stroke-width="1.2"/>
-          <circle cx="8" cy="8" r="1.5" fill="#111111"/>
-        </svg>
+        <img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" />
       </a>
     </div>
 
@@ -428,7 +401,7 @@
     </div>
 
     <div class="nav-item nav-bottom-right" id="nav-contacts-box">
-      <a href="mailto:info@esempio.it" class="nav-link" id="nav-email">info@esempio.it</a>
+      <a href="mailto:info@giuliafegez.it" class="nav-link" id="nav-email">info@giuliafegez.it</a>
       <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="ig-link" id="nav-instagram" aria-label="Instagram" title="Instagram">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -440,7 +413,6 @@
     </div>
   </nav>
 
-  <!-- VISTA HOME (2 slot affiancati che si alternano 1 alla volta) -->
   <section id="view-home" class="view active" aria-label="Home slideshow">
     <div class="home-grid">
       <div class="home-slot slot-left" id="home-slot-left">
@@ -454,12 +426,10 @@
     </div>
   </section>
 
-  <!-- VISTA PROJECTS -->
   <main id="view-projects" class="view">
     <div class="projects-grid" id="projects-grid"></div>
   </main>
 
-  <!-- VISTA SINGOLO PROGETTO -->
   <main id="view-project" class="view">
     <div class="single-project-container">
       <h1 class="single-project-title" id="single-project-title"></h1>
@@ -467,7 +437,6 @@
     </div>
   </main>
 
-  <!-- VISTA ABOUT & CV -->
   <main id="view-about" class="view">
     <div class="about-header">
       <h1 class="about-name" id="about-name"></h1>
@@ -500,11 +469,12 @@
 
     async function loadData() {
       try {
+        const opts = { cache: 'no-cache' };
         const [settingsRes, homeRes, projectsRes, aboutRes] = await Promise.all([
-          fetch('data/settings.json'),
-          fetch('data/home.json'),
-          fetch('data/projects.json'),
-          fetch('data/about.json')
+          fetch('data/settings.json', opts),
+          fetch('data/home.json', opts),
+          fetch('data/projects.json', opts),
+          fetch('data/about.json', opts)
         ]);
 
         siteData.settings = await settingsRes.json();
@@ -519,7 +489,7 @@
         handleRoute();
       } catch (err) {
         console.error('Errore nel caricamento dei file dati:', err);
-        document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:Times New Roman,serif;">Per visualizzare il sito in locale, avvialo tramite un server locale (es. Live Server o Python http.server).</div>';
+        document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:Times New Roman,serif;">Errore nel caricamento del portfolio. Ricarica la pagina.</div>';
       }
     }
 
@@ -527,7 +497,6 @@
       const s = siteData.settings;
       if (s.siteTitle) document.title = s.siteTitle;
 
-      // Simbolo Home + Favicon nel browser
       if (s.logoImage && s.logoImage.trim() !== '') {
         const navHome = document.getElementById('nav-home');
         navHome.innerHTML = '';
@@ -540,6 +509,10 @@
         if (favicon) {
           favicon.removeAttribute('type');
           favicon.href = s.logoImage;
+        }
+        const appleIcon = document.getElementById('site-apple-icon');
+        if (appleIcon) {
+          appleIcon.href = s.logoImage;
         }
       }
 
@@ -559,7 +532,6 @@
         igHandleEl.textContent = s.instagramHandle;
       }
 
-      // Eventuali contatti/link aggiuntivi
       const contactsBox = document.getElementById('nav-contacts-box');
       contactsBox.querySelectorAll('.extra-contact-link').forEach(el => el.remove());
       (s.extraLinks || []).forEach(item => {
@@ -621,7 +593,6 @@
       const slides = siteData.home.slides || [];
       if (slides.length === 0) return;
 
-      // Imposta le prime 2 foto affiancate
       setSlotImageImmediate('left', slides[0]);
       if (slides.length > 1) {
         setSlotImageImmediate('right', slides[1]);
@@ -803,17 +774,6 @@
     }
 
     window.addEventListener('hashchange', handleRoute);
-
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", user => {
-        if (!user) {
-          window.netlifyIdentity.on("login", () => {
-            document.location.href = "/admin/";
-          });
-        }
-      });
-    }
-
     loadData();
   </script>
 </body>
