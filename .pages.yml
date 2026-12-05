@@ -139,3 +139,12 @@ content:
       - name: homeIntervalSeconds
         label: Secondi tra un cambio foto e l'altro in Home
         type: number
+
+  - name: istruzioni
+    label: Istruzioni d'uso
+    type: file
+    path: ISTRUZIONI.md
+    fields:
+      - name: body
+        label: Guida alla gestione del portfolio (sola consultazione — non serve salvare)
+        type: rich-text
