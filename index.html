@@ -10,6 +10,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&family=Jost:ital,wght@0,300;0,400;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Montserrat:ital,wght@0,300;0,400;0,600;1,400&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Roboto:ital,wght@0,300;0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Work+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --site-font: "Times New Roman", Times, serif;
+      --site-font-size: 16px;
+      --site-line-height: 1.65;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -21,7 +27,9 @@
       min-height: 100%;
       background-color: #ffffff;
       color: #111111;
-      font-family: "Times New Roman", Times, serif;
+      font-family: var(--site-font);
+      font-size: var(--site-font-size);
+      line-height: var(--site-line-height);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -30,18 +38,23 @@
       text-decoration: none;
     }
 
-    .corner-nav {
+    /* =========================
+       NAVIGAZIONE AGLI ANGOLI (DESKTOP)
+       ========================= */
+    .corner-header,
+    .corner-footer {
       display: none;
     }
 
-    body.show-nav .corner-nav {
+    body.show-nav .corner-header,
+    body.show-nav .corner-footer {
       display: block;
     }
 
     .nav-item {
       position: fixed;
       z-index: 1000;
-      font-size: 16px;
+      font-size: 1em;
       line-height: 1.25;
       letter-spacing: 0.02em;
     }
@@ -54,11 +67,10 @@
     .nav-top-right {
       top: 24px;
       right: 28px;
-    }
-
-    .nav-bottom-left {
-      bottom: 24px;
-      left: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
     }
 
     .nav-bottom-right {
@@ -77,11 +89,6 @@
 
     .nav-link:hover {
       opacity: 0.55;
-    }
-
-    .nav-link.active {
-      text-decoration: underline;
-      text-underline-offset: 3px;
     }
 
     .home-symbol {
@@ -105,17 +112,9 @@
       display: block;
     }
 
-    .ig-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: opacity 0.2s ease;
-    }
-
-    .ig-link:hover {
-      opacity: 0.55;
-    }
-
+    /* =========================
+       VISTE
+       ========================= */
     .view {
       display: none;
       width: 100%;
@@ -167,6 +166,9 @@
       opacity: 1;
     }
 
+    /* =========================
+       PROJECTS GRID
+       ========================= */
     #view-projects {
       padding: 100px 80px 110px 80px;
     }
@@ -208,11 +210,14 @@
 
     .project-card-title {
       margin-top: 10px;
-      font-size: 15px;
+      font-size: 0.94em;
       text-align: center;
       font-weight: normal;
     }
 
+    /* =========================
+       SINGLE PROJECT VIEW
+       ========================= */
     #view-project {
       padding: 96px 24px 120px 24px;
     }
@@ -226,7 +231,7 @@
     }
 
     .single-project-title {
-      font-size: 20px;
+      font-size: 1.25em;
       font-weight: normal;
       text-align: center;
       margin-bottom: 32px;
@@ -249,13 +254,16 @@
       -webkit-user-drag: none;
     }
 
+    /* =========================
+       ABOUT & ARTISTIC CV
+       ========================= */
     #view-about {
-      padding: 100px 64px 130px 64px;
+      padding: 100px 28px 130px 28px;
     }
 
     .about-header {
-      max-width: 1020px;
-      margin: 0 auto 56px auto;
+      width: 100%;
+      margin: 0 0 56px 0;
     }
 
     .about-name {
@@ -276,8 +284,8 @@
     .about-bio-paragraph {
       max-width: 640px;
       width: 100%;
-      font-size: 16px;
-      line-height: 1.65;
+      font-size: 1em;
+      line-height: inherit;
       white-space: pre-line;
     }
 
@@ -297,7 +305,8 @@
     }
 
     .pos-full {
-      max-width: 100%;
+      max-width: none;
+      width: 100%;
       margin-left: 0;
       margin-right: 0;
     }
@@ -310,7 +319,7 @@
     }
 
     .cv-main-title {
-      font-size: 18px;
+      font-size: 1.125em;
       font-weight: normal;
       font-style: italic;
       text-align: center;
@@ -329,7 +338,7 @@
     }
 
     .cv-section-heading {
-      font-size: 14px;
+      font-size: 0.875em;
       font-weight: bold;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -341,22 +350,22 @@
     }
 
     .cv-entry-title {
-      font-size: 15px;
+      font-size: 0.94em;
       font-weight: bold;
-      line-height: 1.4;
+      line-height: inherit;
     }
 
     .cv-entry-subtitle {
-      font-size: 14px;
+      font-size: 0.875em;
       font-style: italic;
-      line-height: 1.4;
+      line-height: inherit;
       margin-bottom: 4px;
       color: #333333;
     }
 
     .cv-entry-details {
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 0.875em;
+      line-height: inherit;
       color: #222222;
     }
 
@@ -364,6 +373,9 @@
       margin-bottom: 4px;
     }
 
+    /* =========================
+       RESPONSIVE
+       ========================= */
     @media (max-width: 900px) {
       .projects-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -390,44 +402,52 @@
         width: 100%;
       }
 
-      .nav-item {
-        font-size: 14px;
-        line-height: 1.15;
-        background-color: rgba(255, 255, 255, 0.65);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        padding: 1px 4px;
-        border-radius: 0;
+      body.show-nav {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
       }
 
-      .nav-top-left {
-        top: 18px;
-        left: 18px;
-        padding: 0;
+      body.show-nav .corner-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 100%;
+        padding: 18px 20px 0 20px;
+      }
+
+      body.show-nav .corner-footer {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+        margin-top: auto;
+        padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px)) 20px;
+      }
+
+      .nav-item {
+        position: static;
         background: none;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
+        padding: 0;
+        border-radius: 0;
+        font-size: 0.94em;
       }
 
-      .nav-top-right {
-        top: 18px;
-        right: 18px;
+      .view.active:not(#view-home) {
+        flex: 1;
       }
 
-      .nav-bottom-left {
-        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-        left: 18px;
+      #view-projects {
+        padding: 36px 20px 44px 20px;
       }
 
-      .nav-bottom-right {
-        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-        right: 18px;
-        gap: 3px;
-        padding: 2px 4px;
+      #view-project {
+        padding: 32px 20px 44px 20px;
       }
 
       #view-about {
-        padding: 90px 24px 120px 24px;
+        padding: 36px 20px 44px 20px;
       }
     }
 
@@ -436,40 +456,23 @@
         grid-template-columns: 1fr;
         max-width: 340px;
       }
-
-      #view-projects {
-        padding: 84px 20px 110px 20px;
-      }
     }
   </style>
 </head>
 <body>
 
-  <nav class="corner-nav" aria-label="Navigazione principale">
+  <header class="corner-header" aria-label="Navigazione principale">
     <div class="nav-item nav-top-left">
-      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home"><img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" /></a>
+      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home">
+        <img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" />
+      </a>
     </div>
 
     <div class="nav-item nav-top-right">
       <a href="#projects" class="nav-link" id="nav-projects">projects</a>
-    </div>
-
-    <div class="nav-item nav-bottom-left">
       <a href="#about" class="nav-link" id="nav-about">about</a>
     </div>
-
-    <div class="nav-item nav-bottom-right" id="nav-contacts-box">
-      <a href="mailto:info@giuliafegez.it" class="nav-link" id="nav-email">info@giuliafegez.it</a>
-      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="ig-link" id="nav-instagram" aria-label="Instagram" title="Instagram">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-        </svg>
-        <span id="nav-instagram-handle"></span>
-      </a>
-    </div>
-  </nav>
+  </header>
 
   <section id="view-home" class="view active" aria-label="Home slideshow">
     <div class="home-grid">
@@ -508,6 +511,12 @@
       </div>
     </div>
   </main>
+
+  <footer class="corner-footer" aria-label="Contatti">
+    <div class="nav-item nav-bottom-right" id="nav-contacts-box">
+      <a href="mailto:info@giuliafegez.it" class="nav-link" id="nav-email">info@giuliafegez.it</a>
+    </div>
+  </footer>
 
   <script>
     let siteData = {
@@ -555,6 +564,12 @@
       const s = siteData.settings;
       if (s.siteTitle) document.title = s.siteTitle;
 
+      // Tipografia globale di pagina
+      const root = document.documentElement;
+      if (s.siteFont) root.style.setProperty('--site-font', s.siteFont);
+      if (s.siteFontSize) root.style.setProperty('--site-font-size', s.siteFontSize + 'px');
+      if (s.siteLineHeight) root.style.setProperty('--site-line-height', s.siteLineHeight);
+
       if (s.logoImage && s.logoImage.trim() !== '') {
         const navHome = document.getElementById('nav-home');
         navHome.innerHTML = '';
@@ -575,322 +590,29 @@
       }
 
       const emailEl = document.getElementById('nav-email');
-      if (s.email) {
-        emailEl.textContent = s.email;
-        emailEl.href = 'mailto:' + s.email;
-      }
-
-      const igEl = document.getElementById('nav-instagram');
-      if (s.instagramUrl) {
-        igEl.href = s.instagramUrl;
-      }
-
-      const igHandleEl = document.getElementById('nav-instagram-handle');
-      if (s.instagramHandle) {
-        igHandleEl.textContent = s.instagramHandle;
+      if (s.email && s.email.trim() !== '') {
+        emailEl.style.display = '';
+        emailEl.textContent = s.email.trim();
+        emailEl.href = 'mailto:' + s.email.trim();
+      } else {
+        emailEl.style.display = 'none';
       }
 
       const contactsBox = document.getElementById('nav-contacts-box');
       contactsBox.querySelectorAll('.extra-contact-link').forEach(el => el.remove());
       (s.extraLinks || []).forEach(item => {
-        if (!item.label || !item.url) return;
-        const a = document.createElement('a');
-        a.className = 'nav-link extra-contact-link';
-        a.textContent = item.label;
-        a.href = item.url;
-        if (item.url.startsWith('http')) {
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        }
-        contactsBox.appendChild(a);
-      });
-    }
-
-    function setSlotImageImmediate(slotName, slide) {
-      const slotEl = document.getElementById('home-slot-' + slotName);
-      const imgs = slotEl.querySelectorAll('img');
-      const activeIdx = slotState[slotName].activeLayer;
-      imgs[activeIdx].src = slide.image;
-      imgs[activeIdx].alt = slide.alt || '';
-      imgs[activeIdx].style.objectPosition = slide.position || 'center';
-      imgs[activeIdx].classList.add('visible');
-      imgs[1 - activeIdx].classList.remove('visible');
-    }
-
-    function crossfadeSlot(slotName, slide) {
-      const slotEl = document.getElementById('home-slot-' + slotName);
-      const imgs = slotEl.querySelectorAll('img');
-      const currentIdx = slotState[slotName].activeLayer;
-      const nextIdx = 1 - currentIdx;
-      const nextImg = imgs[nextIdx];
-      const currentImg = imgs[currentIdx];
-
-      const triggerFade = () => {
-        nextImg.classList.add('visible');
-        currentImg.classList.remove('visible');
-        slotState[slotName].activeLayer = nextIdx;
-      };
-
-      nextImg.onload = triggerFade;
-      nextImg.alt = slide.alt || '';
-      nextImg.style.objectPosition = slide.position || 'center';
-      nextImg.src = slide.image;
-
-      if (nextImg.complete && nextImg.naturalWidth > 0) {
-        nextImg.onload = null;
-        requestAnimationFrame(triggerFade);
-      }
-    }
-
-    function initHomeSlideshow() {
-      const homeEl = document.getElementById('view-home');
-      homeEl.onclick = () => {
-        window.location.hash = '#projects';
-      };
-
-      const slides = siteData.home.slides || [];
-      if (slides.length === 0) return;
-
-      setSlotImageImmediate('left', slides[0]);
-      if (slides.length > 1) {
-        setSlotImageImmediate('right', slides[1]);
-        nextPhotoIndex = 2 % slides.length;
-      } else {
-        setSlotImageImmediate('right', slides[0]);
-        return;
-      }
-
-      if (slideTimer) clearInterval(slideTimer);
-      const intervalMs = (siteData.settings.homeIntervalSeconds || 7) * 1000;
-
-      slideTimer = setInterval(() => {
-        const isMobile = window.innerWidth <= 768;
-        const slideToShow = slides[nextPhotoIndex];
-
-        if (isMobile) {
-          crossfadeSlot('left', slideToShow);
-        } else {
-          crossfadeSlot(nextSlotToUpdate, slideToShow);
-          nextSlotToUpdate = (nextSlotToUpdate === 'left') ? 'right' : 'left';
-        }
-
-        nextPhotoIndex = (nextPhotoIndex + 1) % slides.length;
-      }, intervalMs);
-    }
-
-    function renderProjects() {
-      const grid = document.getElementById('projects-grid');
-      grid.innerHTML = '';
-
-      const projects = siteData.projects.projects || [];
-      projects.forEach((proj, index) => {
-        const card = document.createElement('article');
-        card.className = 'project-card';
-        card.onclick = () => {
-          window.location.hash = '#project/' + index;
-        };
-
-        const thumbWrap = document.createElement('div');
-        thumbWrap.className = 'project-thumb-wrap';
-
-        const img = document.createElement('img');
-        img.src = proj.coverImage;
-        img.alt = proj.title || '';
-        img.loading = 'lazy';
-        thumbWrap.appendChild(img);
-
-        const title = document.createElement('h2');
-        title.className = 'project-card-title';
-        title.textContent = proj.title;
-
-        card.appendChild(thumbWrap);
-        card.appendChild(title);
-        grid.appendChild(card);
-      });
-    }
-
-    function renderSingleProject(index) {
-      const projects = siteData.projects.projects || [];
-      const proj = projects[index];
-      if (!proj) {
-        window.location.hash = '#projects';
-        return;
-      }
-
-      document.getElementById('single-project-title').textContent = proj.title || '';
-      const photosContainer = document.getElementById('single-project-photos');
-      photosContainer.innerHTML = '';
-
-      (proj.photos || []).forEach(photo => {
-        const img = document.createElement('img');
-        img.src = photo.image;
-        img.alt = photo.alt || proj.title || '';
-        img.loading = 'lazy';
-        photosContainer.appendChild(img);
-      });
-    }
-
-    function renderAbout() {
-      const about = siteData.about || {};
-
-      // Nome
-      const nameEl = document.getElementById('about-name');
-      const nameText = (about.name || '').trim();
-      nameEl.textContent = nameText;
-      nameEl.style.display = nameText ? '' : 'none';
-      nameEl.style.fontFamily = about.nameFont || '';
-      nameEl.style.fontSize = about.nameSize ? (about.nameSize + 'px') : '';
-      const namePos = about.namePosition || 'center';
-      nameEl.className = 'about-name pos-' + namePos;
-      nameEl.style.textAlign = about.nameAlign || (namePos === 'full' ? 'left' : namePos);
-
-      // Paragrafi Biografia (con supporto compatibile al vecchio campo bio)
-      const bioContainer = document.getElementById('about-bio-container');
-      bioContainer.innerHTML = '';
-
-      const paragraphs = (Array.isArray(about.bioParagraphs) && about.bioParagraphs.length > 0)
-        ? about.bioParagraphs
-        : (about.bio ? [{ text: about.bio, textAlign: 'center', boxPosition: 'center' }] : []);
-
-      paragraphs.forEach(item => {
-        const txt = (item.text || '').trim();
-        if (!txt) return;
-        const p = document.createElement('p');
-        const boxPos = item.boxPosition || 'center';
-        p.className = 'about-bio-paragraph pos-' + boxPos;
-        p.textContent = txt;
-        if (item.font) p.style.fontFamily = item.font;
-        if (item.fontSize) p.style.fontSize = item.fontSize + 'px';
-        if (item.lineHeight) p.style.lineHeight = item.lineHeight;
-        p.style.textAlign = item.textAlign || 'center';
-        bioContainer.appendChild(p);
-      });
-
-      // Curriculum (se titolo e sezioni sono entrambi vuoti, nasconde anche la linea divisoria)
-      const cvContainer = document.getElementById('cv-container');
-      const cvTitleEl = document.getElementById('cv-main-title');
-      const colLeft = document.getElementById('cv-col-left');
-      const colRight = document.getElementById('cv-col-right');
-      colLeft.innerHTML = '';
-      colRight.innerHTML = '';
-
-      const cvTitleText = (about.cvTitle || '').trim();
-      const validSections = (about.cvSections || []).filter(section => {
-        const hasHeading = (section.heading || '').trim() !== '';
-        const hasEntries = (section.entries || []).some(entry =>
-          (entry.title || '').trim() !== '' ||
-          (entry.subtitle || '').trim() !== '' ||
-          (entry.details || '').trim() !== ''
-        );
-        return hasHeading || hasEntries;
-      });
-
-      if (!cvTitleText && validSections.length === 0) {
-        cvContainer.style.display = 'none';
-        return;
-      }
-
-      cvContainer.style.display = '';
-      if (cvTitleText) {
-        cvTitleEl.textContent = cvTitleText;
-        cvTitleEl.style.display = '';
-      } else {
-        cvTitleEl.textContent = '';
-        cvTitleEl.style.display = 'none';
-      }
-
-      validSections.forEach(section => {
-        const secDiv = document.createElement('div');
-        secDiv.className = 'cv-section';
-
-        if (section.heading) {
-          const heading = document.createElement('h3');
-          heading.className = 'cv-section-heading';
-          heading.textContent = section.heading;
-          secDiv.appendChild(heading);
-        }
-
-        (section.entries || []).forEach(entry => {
-          const entryDiv = document.createElement('div');
-          entryDiv.className = 'cv-entry';
-
-          if (entry.title) {
-            const titleEl = document.createElement('div');
-            titleEl.className = 'cv-entry-title';
-            titleEl.textContent = entry.title;
-            entryDiv.appendChild(titleEl);
+        const label = (item.label || '').trim();
+        const url = (item.url || '').trim();
+        if (!label) return;
+        if (url) {
+          const a = document.createElement('a');
+          a.className = 'nav-link extra-contact-link';
+          a.textContent = label;
+          a.href = url;
+          if (url.startsWith('http')) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
           }
-
-          if (entry.subtitle) {
-            const subEl = document.createElement('div');
-            subEl.className = 'cv-entry-subtitle';
-            subEl.textContent = entry.subtitle;
-            entryDiv.appendChild(subEl);
-          }
-
-          if (entry.details) {
-            const detDiv = document.createElement('div');
-            detDiv.className = 'cv-entry-details';
-            entry.details.split('\n').forEach(line => {
-              const trimmed = line.trim();
-              if (!trimmed) return;
-              const p = document.createElement('p');
-              p.textContent = trimmed;
-              detDiv.appendChild(p);
-            });
-            entryDiv.appendChild(detDiv);
-          }
-
-          secDiv.appendChild(entryDiv);
-        });
-
-        if (section.column === 'right') {
-          colRight.appendChild(secDiv);
+          contactsBox.appendChild(a);
         } else {
-          colLeft.appendChild(secDiv);
-        }
-      });
-    }
-
-    function showView(viewId, showNav) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      const target = document.getElementById(viewId);
-      if (target) target.classList.add('active');
-
-      if (showNav) {
-        document.body.classList.add('show-nav');
-      } else {
-        document.body.classList.remove('show-nav');
-      }
-
-      document.getElementById('nav-projects').classList.toggle('active', viewId === 'view-projects' || viewId === 'view-project');
-      document.getElementById('nav-about').classList.toggle('active', viewId === 'view-about');
-
-      window.scrollTo(0, 0);
-    }
-
-    function handleRoute() {
-      const hash = window.location.hash || '#home';
-
-      if (hash === '#projects') {
-        showView('view-projects', true);
-      } else if (hash === '#about') {
-        showView('view-about', true);
-      } else if (hash.startsWith('#project/')) {
-        const idx = parseInt(hash.replace('#project/', ''), 10);
-        if (!isNaN(idx)) {
-          renderSingleProject(idx);
-          showView('view-project', true);
-        } else {
-          showView('view-projects', true);
-        }
-      } else {
-        showView('view-home', false);
-      }
-    }
-
-    window.addEventListener('hashchange', handleRoute);
-    loadData();
-  </script>
-</body>
-</html>
+          const span = document.
