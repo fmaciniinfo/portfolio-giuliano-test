@@ -1,955 +1,370 @@
-<!doctype html>
-<html lang="it">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta id="theme-color-meta" name="theme-color" content="#ffffff" />
-  <title>Giulia Fegez</title>
-  <link id="site-favicon" rel="icon" href="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" />
-  <link id="site-apple-icon" rel="apple-touch-icon" href="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&family=Jost:ital,wght@0,300;0,400;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Montserrat:ital,wght@0,300;0,400;0,600;1,400&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Roboto:ital,wght@0,300;0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Work+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --site-font: "Times New Roman", Times, serif;
-      --site-font-size: 16px;
-      --site-line-height: 1.65;
-      --home-fade-duration: 3.5s;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      background-color: #ffffff;
-      color: #111111;
-      font-family: var(--site-font);
-      font-size: var(--site-font-size);
-      line-height: var(--site-line-height);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Solo sulla Home: adatta sfondo/barra di sistema al tema del dispositivo */
-    @media (prefers-color-scheme: dark) {
-      html.on-home,
-      body.on-home,
-      body.on-home #view-home {
-        background-color: #121212;
-      }
-    }
-
-    a {
-      color: #111111;
-      text-decoration: none;
-    }
-
-    /* =========================
-       NAVIGAZIONE AGLI ANGOLI (DESKTOP)
-       ========================= */
-    .corner-header,
-    .corner-footer {
-      display: none;
-    }
-
-    body.show-nav .corner-header,
-    body.show-nav .corner-footer {
-      display: block;
-    }
-
-    .nav-item {
-      position: fixed;
-      z-index: 1000;
-      font-size: 1em;
-      line-height: var(--site-line-height);
-      letter-spacing: 0.02em;
-    }
-
-    .nav-top-left {
-      top: 24px;
-      left: 28px;
-    }
-
-    .nav-top-right {
-      top: 24px;
-      right: 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 1px;
-    }
-
-    .nav-bottom-right {
-      bottom: 24px;
-      right: 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 1px;
-    }
-
-    .nav-link {
-      cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
-
-    .nav-link:hover {
-      opacity: 0.55;
-    }
-
-    .home-symbol {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
-
-    .home-symbol:hover {
-      opacity: 0.55;
-    }
-
-    .home-symbol img {
-      max-width: 24px;
-      max-height: 24px;
-      object-fit: contain;
-      display: block;
-    }
-
-    /* =========================
-       VISTE
-       ========================= */
-    .view {
-      display: none;
-      width: 100%;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    #view-home {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      cursor: pointer;
-      background-color: #ffffff;
-    }
-
-    .home-grid {
-      display: flex;
-      width: 100%;
-      height: 100%;
-    }
-
-    .home-slot {
-      position: relative;
-      width: 50%;
-      height: 100%;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .home-slot img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      opacity: 0;
-      transition: opacity var(--home-fade-duration) ease-in-out;
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .home-slot img.visible {
-      opacity: 1;
-    }
-
-    /* =========================
-       PROJECTS GRID
-       ========================= */
-    #view-projects {
-      padding: 100px 80px 110px 80px;
-    }
-
-    .projects-grid {
-      max-width: 960px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      column-gap: 36px;
-      row-gap: 44px;
-    }
-
-    .project-card {
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .project-thumb-wrap {
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      overflow: hidden;
-      background-color: #f4f4f4;
-    }
-
-    .project-thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: opacity 0.25s ease;
-    }
-
-    .project-card:hover .project-thumb-wrap img {
-      opacity: 0.85;
-    }
-
-    .project-card-title {
-      margin-top: 10px;
-      font-size: 0.94em;
-      text-align: center;
-      font-weight: normal;
-    }
-
-    /* =========================
-       SINGLE PROJECT VIEW
-       ========================= */
-    #view-project {
-      padding: 96px 24px 120px 24px;
-    }
-
-    .single-project-container {
-      max-width: 540px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .single-project-title {
-      font-size: 1.25em;
-      font-weight: normal;
-      text-align: center;
-      margin-bottom: 32px;
-      letter-spacing: 0.02em;
-    }
-
-    .single-project-photos {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    .single-project-photos img {
-      width: 100%;
-      height: auto;
-      display: block;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    /* =========================
-       ABOUT & ARTISTIC CV
-       ========================= */
-    #view-about {
-      padding: 100px 28px 130px 28px;
-    }
-
-    .about-header {
-      width: 100%;
-      margin: 0 0 56px 0;
-    }
-
-    .about-name {
-      max-width: 640px;
-      width: 100%;
-      font-size: 24px;
-      font-weight: normal;
-      margin-bottom: 20px;
-      letter-spacing: 0.03em;
-    }
-
-    .about-bio-container {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .about-bio-paragraph {
-      max-width: 640px;
-      width: 100%;
-      font-family: var(--site-font);
-      font-size: var(--site-font-size);
-      line-height: var(--site-line-height);
-      white-space: pre-line;
-    }
-
-    .pos-center {
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .pos-left {
-      margin-left: 0;
-      margin-right: auto;
-    }
-
-    .pos-right {
-      margin-left: auto;
-      margin-right: 0;
-    }
-
-    .pos-full {
-      max-width: none !important;
-      width: 100%;
-      margin-left: 0;
-      margin-right: 0;
-    }
-
-    .cv-container {
-      width: 100%;
-      border-top: 1px solid #e5e5e5;
-      padding-top: 40px;
-    }
-
-    .cv-main-title {
-      max-width: 640px;
-      width: 100%;
-      font-size: 1.125em;
-      font-weight: normal;
-      font-style: italic;
-      margin-bottom: 36px;
-    }
-
-    .cv-two-columns {
-      display: grid;
-      grid-template-columns: minmax(0, 640px) minmax(0, 640px);
-      justify-content: space-between;
-      column-gap: 64px;
-      align-items: start;
-      width: 100%;
-    }
-
-    .cv-section {
-      margin-bottom: 34px;
-    }
-
-    .cv-section-heading {
-      font-size: 0.875em;
-      font-weight: bold;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .cv-entry {
-      margin-bottom: 18px;
-    }
-
-    .cv-entry-title {
-      font-size: 0.94em;
-      font-weight: bold;
-      line-height: var(--site-line-height);
-    }
-
-    .cv-entry-subtitle {
-      font-size: 0.875em;
-      font-style: italic;
-      line-height: var(--site-line-height);
-      margin-bottom: 4px;
-      color: #333333;
-    }
-
-    .cv-entry-details {
-      font-size: 0.875em;
-      line-height: var(--site-line-height);
-      color: #222222;
-    }
-
-    .cv-entry-details p {
-      margin-bottom: 4px;
-    }
-
-    /* =========================
-       RESPONSIVE
-       ========================= */
-    @media (max-width: 900px) {
-      .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-        column-gap: 24px;
-        row-gap: 36px;
-      }
-
-      #view-projects {
-        padding: 90px 36px 110px 36px;
-      }
-
-      .cv-two-columns {
-        grid-template-columns: 1fr;
-        column-gap: 0;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .home-slot.slot-right {
-        display: none;
-      }
-
-      .home-slot.slot-left {
-        width: 100%;
-      }
-
-      body.show-nav {
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-      }
-
-      body.show-nav .corner-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        width: 100%;
-        padding: 18px 20px 0 20px;
-      }
-
-      body.show-nav .corner-footer {
-        display: flex;
-        justify-content: flex-end;
-        width: 100%;
-        margin-top: auto;
-        padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px)) 20px;
-      }
-
-      .nav-item {
-        position: static;
-        background: none;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        padding: 0;
-        border-radius: 0;
-        font-size: 0.94em;
-      }
-
-      .view.active:not(#view-home) {
-        flex: 1;
-      }
-
-      #view-projects {
-        padding: 36px 20px 44px 20px;
-      }
-
-      #view-project {
-        padding: 32px 20px 44px 20px;
-      }
-
-      #view-about {
-        padding: 36px 20px 44px 20px;
-      }
-    }
-
-    @media (max-width: 540px) {
-      .projects-grid {
-        grid-template-columns: 1fr;
-        max-width: 340px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header class="corner-header" aria-label="Navigazione principale">
-    <div class="nav-item nav-top-left">
-      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home"><img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" /></a>
-    </div>
-
-    <div class="nav-item nav-top-right">
-      <a href="#projects" class="nav-link" id="nav-projects">projects</a>
-      <a href="#about" class="nav-link" id="nav-about">about</a>
-    </div>
-  </header>
-
-  <section id="view-home" class="view active" aria-label="Home slideshow">
-    <div class="home-grid">
-      <div class="home-slot slot-left" id="home-slot-left">
-        <img class="visible" alt="" />
-        <img alt="" />
-      </div>
-      <div class="home-slot slot-right" id="home-slot-right">
-        <img class="visible" alt="" />
-        <img alt="" />
-      </div>
-    </div>
-  </section>
-
-  <main id="view-projects" class="view">
-    <div class="projects-grid" id="projects-grid"></div>
-  </main>
-
-  <main id="view-project" class="view">
-    <div class="single-project-container">
-      <h1 class="single-project-title" id="single-project-title"></h1>
-      <div class="single-project-photos" id="single-project-photos"></div>
-    </div>
-  </main>
-
-  <main id="view-about" class="view">
-    <div class="about-header">
-      <h1 class="about-name" id="about-name"></h1>
-      <div class="about-bio-container" id="about-bio-container"></div>
-    </div>
-    <div class="cv-container" id="cv-container">
-      <h2 class="cv-main-title pos-center" id="cv-main-title"></h2>
-      <div class="cv-two-columns">
-        <div class="cv-col-left" id="cv-col-left"></div>
-        <div class="cv-col-right" id="cv-col-right"></div>
-      </div>
-    </div>
-  </main>
-
-  <footer class="corner-footer" aria-label="Contatti">
-    <div class="nav-item nav-bottom-right" id="nav-contacts-box">
-      <a href="mailto:info@giuliafegez.it" class="nav-link" id="nav-email">info@giuliafegez.it</a>
-    </div>
-  </footer>
-
-  <script>
-    let siteData = {
-      settings: {},
-      home: { slides: [] },
-      projects: { projects: [] },
-      about: {}
-    };
-
-    let slideTimer = null;
-    let nextPhotoIndex = 0;
-    let nextSlotToUpdate = 'left';
-    const slotState = {
-      left: { activeLayer: 0 },
-      right: { activeLayer: 0 }
-    };
-
-    const darkSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    function updateThemeColor(isHome) {
-      const meta = document.getElementById('theme-color-meta');
-      document.documentElement.classList.toggle('on-home', isHome);
-      document.body.classList.toggle('on-home', isHome);
-      if (!meta) return;
-      if (isHome) {
-        meta.setAttribute('content', darkSchemeQuery.matches ? '#121212' : '#ffffff');
-      } else {
-        meta.setAttribute('content', '#ffffff');
-      }
-    }
-
-    darkSchemeQuery.addEventListener('change', () => {
-      updateThemeColor(document.body.classList.contains('on-home'));
-    });
-
-    async function loadData() {
-      try {
-        const opts = { cache: 'no-cache' };
-        const [settingsRes, homeRes, projectsRes, aboutRes] = await Promise.all([
-          fetch('data/settings.json', opts),
-          fetch('data/home.json', opts),
-          fetch('data/projects.json', opts),
-          fetch('data/about.json', opts)
-        ]);
-
-        siteData.settings = await settingsRes.json();
-        siteData.home = await homeRes.json();
-        siteData.projects = await projectsRes.json();
-        siteData.about = await aboutRes.json();
-
-        applySettings();
-        initHomeSlideshow();
-        renderProjects();
-        renderAbout();
-        handleRoute();
-      } catch (err) {
-        console.error('Errore nel caricamento dei file dati:', err);
-        document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:Times New Roman,serif;">Errore nel caricamento del portfolio. Ricarica la pagina.</div>';
-      }
-    }
-
-    function applySettings() {
-      const s = siteData.settings;
-      if (s.siteTitle) document.title = s.siteTitle;
-
-      const root = document.documentElement;
-      if (s.siteFont && String(s.siteFont).trim() !== '') {
-        root.style.setProperty('--site-font', String(s.siteFont).trim());
-      }
-      if (s.siteFontSize !== undefined && s.siteFontSize !== null && String(s.siteFontSize).trim() !== '') {
-        root.style.setProperty('--site-font-size', String(s.siteFontSize).trim() + 'px');
-      }
-      if (s.siteLineHeight !== undefined && s.siteLineHeight !== null && String(s.siteLineHeight).trim() !== '') {
-        root.style.setProperty('--site-line-height', String(s.siteLineHeight).trim());
-      }
-
-      if (s.logoImage && s.logoImage.trim() !== '') {
-        const navHome = document.getElementById('nav-home');
-        navHome.innerHTML = '';
-        const logoImg = document.createElement('img');
-        logoImg.src = s.logoImage;
-        logoImg.alt = 'Home';
-        navHome.appendChild(logoImg);
-
-        const favicon = document.getElementById('site-favicon');
-        if (favicon) {
-          favicon.removeAttribute('type');
-          favicon.href = s.logoImage;
-        }
-        const appleIcon = document.getElementById('site-apple-icon');
-        if (appleIcon) {
-          appleIcon.href = s.logoImage;
-        }
-      }
-
-      const emailEl = document.getElementById('nav-email');
-      if (s.email && s.email.trim() !== '') {
-        emailEl.style.display = '';
-        emailEl.textContent = s.email.trim();
-        emailEl.href = 'mailto:' + s.email.trim();
-      } else {
-        emailEl.style.display = 'none';
-      }
-
-      const contactsBox = document.getElementById('nav-contacts-box');
-      contactsBox.querySelectorAll('.extra-contact-link').forEach(el => el.remove());
-      (s.extraLinks || []).forEach(item => {
-        const label = (item.label || '').trim();
-        const url = (item.url || '').trim();
-        if (!label) return;
-        if (url) {
-          const a = document.createElement('a');
-          a.className = 'nav-link extra-contact-link';
-          a.textContent = label;
-          a.href = url;
-          if (url.startsWith('http')) {
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-          }
-          contactsBox.appendChild(a);
-        } else {
-          const span = document.createElement('span');
-          span.className = 'extra-contact-link';
-          span.textContent = label;
-          contactsBox.appendChild(span);
-        }
-      });
-    }
-
-    function setSlotImageImmediate(slotName, slide) {
-      const slotEl = document.getElementById('home-slot-' + slotName);
-      const imgs = slotEl.querySelectorAll('img');
-      const activeIdx = slotState[slotName].activeLayer;
-      imgs[activeIdx].src = slide.image;
-      imgs[activeIdx].alt = slide.alt || '';
-      imgs[activeIdx].style.objectPosition = slide.position || 'center';
-      imgs[activeIdx].classList.add('visible');
-      imgs[1 - activeIdx].classList.remove('visible');
-    }
-
-    function crossfadeSlot(slotName, slide) {
-      const slotEl = document.getElementById('home-slot-' + slotName);
-      const imgs = slotEl.querySelectorAll('img');
-      const currentIdx = slotState[slotName].activeLayer;
-      const nextIdx = 1 - currentIdx;
-      const nextImg = imgs[nextIdx];
-      const currentImg = imgs[currentIdx];
-
-      const triggerFade = () => {
-        nextImg.classList.add('visible');
-        currentImg.classList.remove('visible');
-        slotState[slotName].activeLayer = nextIdx;
-      };
-
-      nextImg.onload = triggerFade;
-      nextImg.alt = slide.alt || '';
-      nextImg.style.objectPosition = slide.position || 'center';
-      nextImg.src = slide.image;
-
-      if (nextImg.complete && nextImg.naturalWidth > 0) {
-        nextImg.onload = null;
-        requestAnimationFrame(triggerFade);
-      }
-    }
-
-    function initHomeSlideshow() {
-      const homeEl = document.getElementById('view-home');
-      homeEl.onclick = () => {
-        window.location.hash = '#projects';
-      };
-
-      const slides = siteData.home.slides || [];
-      if (slides.length === 0) return;
-
-      const parsedInterval = Number(siteData.settings.homeIntervalSeconds);
-      const intervalSec = (Number.isFinite(parsedInterval) && parsedInterval > 0) ? parsedInterval : 7;
-      const fadeSec = Math.min(3.6, Math.max(0.35, +(intervalSec * 0.5).toFixed(2)));
-      document.documentElement.style.setProperty('--home-fade-duration', fadeSec + 's');
-
-      setSlotImageImmediate('left', slides[0]);
-      if (slides.length > 1) {
-        setSlotImageImmediate('right', slides[1]);
-        nextPhotoIndex = 2 % slides.length;
-      } else {
-        setSlotImageImmediate('right', slides[0]);
-        return;
-      }
-
-      if (slideTimer) clearInterval(slideTimer);
-      const intervalMs = intervalSec * 1000;
-
-      slideTimer = setInterval(() => {
-        const isMobile = window.innerWidth <= 768;
-        const slideToShow = slides[nextPhotoIndex];
-
-        if (isMobile) {
-          crossfadeSlot('left', slideToShow);
-        } else {
-          crossfadeSlot(nextSlotToUpdate, slideToShow);
-          nextSlotToUpdate = (nextSlotToUpdate === 'left') ? 'right' : 'left';
-        }
-
-        nextPhotoIndex = (nextPhotoIndex + 1) % slides.length;
-      }, intervalMs);
-    }
-
-    function renderProjects() {
-      const grid = document.getElementById('projects-grid');
-      grid.innerHTML = '';
-
-      const projects = siteData.projects.projects || [];
-      projects.forEach((proj, index) => {
-        const card = document.createElement('article');
-        card.className = 'project-card';
-        card.onclick = () => {
-          window.location.hash = '#project/' + index;
-        };
-
-        const thumbWrap = document.createElement('div');
-        thumbWrap.className = 'project-thumb-wrap';
-
-        const img = document.createElement('img');
-        img.src = proj.coverImage;
-        img.alt = proj.title || '';
-        img.loading = 'lazy';
-        thumbWrap.appendChild(img);
-
-        const title = document.createElement('h2');
-        title.className = 'project-card-title';
-        title.textContent = proj.title;
-
-        card.appendChild(thumbWrap);
-        card.appendChild(title);
-        grid.appendChild(card);
-      });
-    }
-
-    function renderSingleProject(index) {
-      const projects = siteData.projects.projects || [];
-      const proj = projects[index];
-      if (!proj) {
-        window.location.hash = '#projects';
-        return;
-      }
-
-      document.getElementById('single-project-title').textContent = proj.title || '';
-      const photosContainer = document.getElementById('single-project-photos');
-      photosContainer.innerHTML = '';
-
-      (proj.photos || []).forEach(photo => {
-        const img = document.createElement('img');
-        img.src = photo.image;
-        img.alt = photo.alt || proj.title || '';
-        img.loading = 'lazy';
-        photosContainer.appendChild(img);
-      });
-    }
-
-    function renderAbout() {
-      const about = siteData.about || {};
-
-      // Nome (unico elemento con font e dimensione autonomi)
-      const nameEl = document.getElementById('about-name');
-      const nameText = (about.name || '').trim();
-      nameEl.textContent = nameText;
-      nameEl.style.display = nameText ? '' : 'none';
-      nameEl.style.fontFamily = about.nameFont || '';
-      nameEl.style.fontSize = about.nameSize ? (about.nameSize + 'px') : '';
-      const namePos = about.namePosition || 'center';
-      nameEl.className = 'about-name pos-' + namePos;
-      nameEl.style.textAlign = about.nameAlign || (namePos === 'full' ? 'left' : namePos);
-
-      // Paragrafi Biografia
-      const bioContainer = document.getElementById('about-bio-container');
-      bioContainer.innerHTML = '';
-
-      const paragraphs = (Array.isArray(about.bioParagraphs) && about.bioParagraphs.length > 0)
-        ? about.bioParagraphs
-        : (about.bio ? [{ text: about.bio, textAlign: 'center', boxPosition: 'center' }] : []);
-
-      paragraphs.forEach(item => {
-        const txt = (item.text || '').trim();
-        if (!txt) return;
-        const p = document.createElement('p');
-        const boxPos = item.boxPosition || 'center';
-        p.className = 'about-bio-paragraph pos-' + boxPos;
-        p.textContent = txt;
-        p.style.textAlign = item.textAlign || 'center';
-        bioContainer.appendChild(p);
-      });
-
-      // Curriculum (colonne a filo sinistra e destra su desktop)
-      const cvContainer = document.getElementById('cv-container');
-      const cvTitleEl = document.getElementById('cv-main-title');
-      const colLeft = document.getElementById('cv-col-left');
-      const colRight = document.getElementById('cv-col-right');
-      colLeft.innerHTML = '';
-      colRight.innerHTML = '';
-
-      const cvTitleText = (about.cvTitle || '').trim();
-      const validSections = (about.cvSections || []).filter(section => {
-        const hasHeading = (section.heading || '').trim() !== '';
-        const hasEntries = (section.entries || []).some(entry =>
-          (entry.title || '').trim() !== '' ||
-          (entry.subtitle || '').trim() !== '' ||
-          (entry.details || '').trim() !== ''
-        );
-        return hasHeading || hasEntries;
-      });
-
-      if (!cvTitleText && validSections.length === 0) {
-        cvContainer.style.display = 'none';
-        return;
-      }
-
-      cvContainer.style.display = '';
-      const cvPos = about.cvPosition || 'full';
-      cvContainer.className = 'cv-container pos-' + cvPos;
-
-      if (cvTitleText) {
-        cvTitleEl.textContent = cvTitleText;
-        cvTitleEl.style.display = '';
-        const cvTitlePos = about.cvTitlePosition || 'center';
-        cvTitleEl.className = 'cv-main-title pos-' + cvTitlePos;
-        cvTitleEl.style.textAlign = about.cvTitleAlign || 'center';
-      } else {
-        cvTitleEl.textContent = '';
-        cvTitleEl.style.display = 'none';
-      }
-
-      validSections.forEach(section => {
-        const secDiv = document.createElement('div');
-        secDiv.className = 'cv-section';
-        secDiv.style.textAlign = section.textAlign || 'left';
-
-        if (section.heading) {
-          const heading = document.createElement('h3');
-          heading.className = 'cv-section-heading';
-          heading.textContent = section.heading;
-          secDiv.appendChild(heading);
-        }
-
-        (section.entries || []).forEach(entry => {
-          const entryDiv = document.createElement('div');
-          entryDiv.className = 'cv-entry';
-
-          if (entry.title) {
-            const titleEl = document.createElement('div');
-            titleEl.className = 'cv-entry-title';
-            titleEl.textContent = entry.title;
-            entryDiv.appendChild(titleEl);
-          }
-
-          if (entry.subtitle) {
-            const subEl = document.createElement('div');
-            subEl.className = 'cv-entry-subtitle';
-            subEl.textContent = entry.subtitle;
-            entryDiv.appendChild(subEl);
-          }
-
-          if (entry.details) {
-            const detDiv = document.createElement('div');
-            detDiv.className = 'cv-entry-details';
-            entry.details.split('\n').forEach(line => {
-              const trimmed = line.trim();
-              if (!trimmed) return;
-              const p = document.createElement('p');
-              p.textContent = trimmed;
-              detDiv.appendChild(p);
-            });
-            entryDiv.appendChild(detDiv);
-          }
-
-          secDiv.appendChild(entryDiv);
-        });
-
-        if (section.column === 'right') {
-          colRight.appendChild(secDiv);
-        } else {
-          colLeft.appendChild(secDiv);
-        }
-      });
-    }
-
-    function showView(viewId, showNav) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      const target = document.getElementById(viewId);
-      if (target) target.classList.add('active');
-
-      if (showNav) {
-        document.body.classList.add('show-nav');
-      } else {
-        document.body.classList.remove('show-nav');
-      }
-
-      updateThemeColor(viewId === 'view-home');
-      window.scrollTo(0, 0);
-    }
-
-    function handleRoute() {
-      const hash = window.location.hash || '#home';
-
-      if (hash === '#projects') {
-        showView('view-projects', true);
-      } else if (hash === '#about') {
-        showView('view-about', true);
-      } else if (hash.startsWith('#project/')) {
-        const idx = parseInt(hash.replace('#project/', ''), 10);
-        if (!isNaN(idx)) {
-          renderSingleProject(idx);
-          showView('view-project', true);
-        } else {
-          showView('view-projects', true);
-        }
-      } else {
-        showView('view-home', false);
-      }
-    }
-
-    window.addEventListener('hashchange', handleRoute);
-    loadData();
-  </script>
-</body>
-</html>
+media:
+  input: images
+  output: images
+
+content:
+  - name: home
+    label: Home Page (Ordine Foto)
+    type: file
+    path: data/home.json
+    fields:
+      - name: slides
+        label: Foto della Home (trascina per cambiare ordine)
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Immagine
+            type: image
+          - name: position
+            label: Inquadratura su smartphone
+            type: select
+            default: center
+            options:
+              values:
+                - value: center
+                  label: Centro
+                - value: top
+                  label: Alto
+                - value: bottom
+                  label: Basso
+                - value: left
+                  label: Sinistra
+                - value: right
+                  label: Destra
+          - name: alt
+            label: Nome breve
+            type: string
+
+  - name: projects
+    label: Progetti (Ordine Progetti e Foto)
+    type: file
+    path: data/projects.json
+    fields:
+      - name: projects
+        label: Elenco Progetti (trascina per cambiare ordine)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Titolo del Progetto
+            type: string
+          - name: photos
+            label: Foto del Progetto (la 1ª foto diventa la copertina — trascina per cambiare ordine)
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Immagine
+                type: image
+              - name: alt
+                label: Descrizione breve (opzionale)
+                type: string
+
+  - name: about
+    label: About & Artistic CV
+    type: file
+    path: data/about.json
+    fields:
+      - name: name
+        label: Nome (lascia vuoto per nasconderlo)
+        type: string
+      - name: nameFont
+        label: Font del Nome (autonomo)
+        type: select
+        default: ""
+        options:
+          values:
+            - value: ""
+              label: Usa font globale del sito
+            - value: "'Times New Roman', Times, serif"
+              label: Times New Roman
+            - value: "Georgia, serif"
+              label: Georgia
+            - value: "'EB Garamond', serif"
+              label: EB Garamond
+            - value: "'Cormorant Garamond', serif"
+              label: Cormorant Garamond
+            - value: "'Playfair Display', serif"
+              label: Playfair Display
+            - value: "'Libre Baskerville', serif"
+              label: Libre Baskerville
+            - value: "'Lora', serif"
+              label: Lora
+            - value: "'Merriweather', serif"
+              label: Merriweather
+            - value: "'Crimson Pro', serif"
+              label: Crimson Pro
+            - value: "'Helvetica Neue', Helvetica, Arial, sans-serif"
+              label: Helvetica / Arial
+            - value: "'Inter', sans-serif"
+              label: Inter
+            - value: "'Montserrat', sans-serif"
+              label: Montserrat
+            - value: "'Work Sans', sans-serif"
+              label: Work Sans
+            - value: "'DM Sans', sans-serif"
+              label: DM Sans
+            - value: "'Jost', sans-serif"
+              label: Jost (stile Futura)
+            - value: "'Roboto', sans-serif"
+              label: Roboto
+            - value: "'Open Sans', sans-serif"
+              label: Open Sans
+            - value: "'Courier New', Courier, monospace"
+              label: Courier New
+            - value: "'IBM Plex Mono', monospace"
+              label: IBM Plex Mono
+            - value: "'Space Mono', monospace"
+              label: Space Mono
+      - name: nameSize
+        label: Dimensione Nome (px — autonomo)
+        type: number
+        default: 24
+      - name: namePosition
+        label: Posizione Nome nella schermata
+        type: select
+        default: center
+        options:
+          values:
+            - value: left
+              label: Sinistra schermata (a filo)
+            - value: center
+              label: Centro schermata
+            - value: right
+              label: Destra schermata (a filo)
+      - name: nameAlign
+        label: Allineamento testo Nome
+        type: select
+        default: center
+        options:
+          values:
+            - value: center
+              label: Centrato
+            - value: left
+              label: A sinistra
+            - value: right
+              label: A destra
+      - name: bioParagraphs
+        label: Paragrafi Biografia
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: Testo del paragrafo
+            type: text
+          - name: textAlign
+            label: Allineamento testo
+            type: select
+            default: center
+            options:
+              values:
+                - value: center
+                  label: Centrato
+                - value: left
+                  label: A sinistra
+                - value: right
+                  label: A destra
+                - value: justify
+                  label: Giustificato
+          - name: boxPosition
+            label: Posizione nella schermata
+            type: select
+            default: center
+            options:
+              values:
+                - value: left
+                  label: Sinistra schermata (a filo)
+                - value: center
+                  label: Centro schermata
+                - value: right
+                  label: Destra schermata (a filo)
+      - name: cvTitle
+        label: Titolo del Curriculum (lascia vuoto per nasconderlo)
+        type: string
+      - name: cvTitleAlign
+        label: Allineamento titolo Curriculum
+        type: select
+        default: center
+        options:
+          values:
+            - value: center
+              label: Centrato
+            - value: left
+              label: A sinistra
+            - value: right
+              label: A destra
+      - name: cvTitlePosition
+        label: Posizione titolo Curriculum nella schermata
+        type: select
+        default: center
+        options:
+          values:
+            - value: left
+              label: Sinistra schermata (a filo)
+            - value: center
+              label: Centro schermata
+            - value: right
+              label: Destra schermata (a filo)
+      - name: cvSections
+        label: Sezioni del Curriculum
+        type: object
+        list: true
+        fields:
+          - name: heading
+            label: Titolo Sezione (es. EXHIBITIONS, AWARDS)
+            type: string
+          - name: column
+            label: Posizione nella schermata (Desktop)
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Sinistra schermata (a filo)
+                - value: center
+                  label: Centro schermata
+                - value: right
+                  label: Destra schermata (a filo)
+          - name: textAlign
+            label: Allineamento testo della sezione
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: A sinistra
+                - value: center
+                  label: Centrato
+                - value: right
+                  label: A destra
+                - value: justify
+                  label: Giustificato
+          - name: entries
+            label: Voci della Sezione
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Titolo opera / progetto (opzionale)
+                type: string
+              - name: subtitle
+                label: Sottotitolo / Tipo (opzionale)
+                type: string
+              - name: details
+                label: Dettagli, luoghi e date (vai a capo per ogni riga)
+                type: text
+
+  - name: settings
+    label: Contatti & Impostazioni
+    type: file
+    path: data/settings.json
+    fields:
+      - name: siteTitle
+        label: Titolo del Sito (scheda browser)
+        type: string
+      - name: email
+        label: Email (in basso a destra)
+        type: string
+      - name: extraLinks
+        label: Altri Link / Contatti aggiuntivi (opzionale)
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Testo visibile
+            type: string
+          - name: url
+            label: Link (es. https://... oppure lascia vuoto per solo testo)
+            type: string
+      - name: siteFont
+        label: Font globale del sito
+        type: select
+        default: "'Times New Roman', Times, serif"
+        options:
+          values:
+            - value: "'Times New Roman', Times, serif"
+              label: Times New Roman (Predefinito)
+            - value: "Georgia, serif"
+              label: Georgia
+            - value: "'EB Garamond', serif"
+              label: EB Garamond
+            - value: "'Cormorant Garamond', serif"
+              label: Cormorant Garamond
+            - value: "'Playfair Display', serif"
+              label: Playfair Display
+            - value: "'Libre Baskerville', serif"
+              label: Libre Baskerville
+            - value: "'Lora', serif"
+              label: Lora
+            - value: "'Merriweather', serif"
+              label: Merriweather
+            - value: "'Crimson Pro', serif"
+              label: Crimson Pro
+            - value: "'Helvetica Neue', Helvetica, Arial, sans-serif"
+              label: Helvetica / Arial
+            - value: "'Inter', sans-serif"
+              label: Inter
+            - value: "'Montserrat', sans-serif"
+              label: Montserrat
+            - value: "'Work Sans', sans-serif"
+              label: Work Sans
+            - value: "'DM Sans', sans-serif"
+              label: DM Sans
+            - value: "'Jost', sans-serif"
+              label: Jost (stile Futura)
+            - value: "'Roboto', sans-serif"
+              label: Roboto
+            - value: "'Open Sans', sans-serif"
+              label: Open Sans
+            - value: "'Courier New', Courier, monospace"
+              label: Courier New
+            - value: "'IBM Plex Mono', monospace"
+              label: IBM Plex Mono
+            - value: "'Space Mono', monospace"
+              label: Space Mono
+      - name: siteFontSize
+        label: Dimensione carattere globale (px)
+        type: number
+        default: 16
+      - name: siteLineHeight
+        label: Interlinea globale del sito
+        type: select
+        default: "1.65"
+        options:
+          values:
+            - value: "1.2"
+              label: "1.2 (Compatta)"
+            - value: "1.4"
+              label: "1.4 (Stretta)"
+            - value: "1.5"
+              label: "1.5 (Normale)"
+            - value: "1.65"
+              label: "1.65 (Predefinita)"
+            - value: "1.8"
+              label: "1.8 (Ariosa)"
+            - value: "2.0"
+              label: "2.0 (Ampia)"
+            - value: "2.2"
+              label: "2.2 (Molto ampia)"
+      - name: logoImage
+        label: Scegli logo
+        type: select
+        options:
+          values:
+            # AUTO-LOGO-START
+            - value: "images/logo_progetti/WhatsApp Image 2026-12-04 at 17.04.37.jpeg"
+              label: "WhatsApp Image 2026-12-04 at 17.04.37.jpeg"
+            # AUTO-LOGO-END
+      - name: homeIntervalSeconds
+        label: Secondi tra un cambio foto e l'altro in Home
+        type: number
+
+  - name: istruzioni
+    label: Istruzioni d'uso
+    type: file
+    path: ISTRUZIONI.md
+    fields:
+      - name: body
+        label: Guida alla gestione del portfolio (sola consultazione — non serve salvare)
+        type: rich-text
