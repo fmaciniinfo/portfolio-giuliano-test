@@ -127,14 +127,12 @@ content:
         default: center
         options:
           values:
-            - value: center
-              label: Centro schermata
             - value: left
               label: Sinistra schermata (a filo)
+            - value: center
+              label: Centro schermata
             - value: right
               label: Destra schermata (a filo)
-            - value: full
-              label: Tutta larghezza
       - name: nameAlign
         label: Allineamento testo Nome
         type: select
@@ -175,14 +173,12 @@ content:
             default: center
             options:
               values:
-                - value: center
-                  label: Centro schermata
                 - value: left
                   label: Sinistra schermata (a filo)
+                - value: center
+                  label: Centro schermata
                 - value: right
                   label: Destra schermata (a filo)
-                - value: full
-                  label: Tutta larghezza
       - name: cvTitle
         label: Titolo del Curriculum (lascia vuoto per nasconderlo)
         type: string
@@ -204,30 +200,14 @@ content:
         default: center
         options:
           values:
-            - value: center
-              label: Centro schermata
             - value: left
               label: Sinistra schermata (a filo)
-            - value: right
-              label: Destra schermata (a filo)
-            - value: full
-              label: Tutta larghezza
-      - name: cvPosition
-        label: Posizione blocco Curriculum nella schermata
-        type: select
-        default: center
-        options:
-          values:
             - value: center
               label: Centro schermata
-            - value: left
-              label: Sinistra schermata (a filo)
             - value: right
               label: Destra schermata (a filo)
-            - value: full
-              label: Tutta larghezza
       - name: cvSections
-        label: Sezioni del Curriculum (2 colonne)
+        label: Sezioni del Curriculum
         type: object
         list: true
         fields:
@@ -235,15 +215,17 @@ content:
             label: Titolo Sezione (es. EXHIBITIONS, AWARDS)
             type: string
           - name: column
-            label: Colonna su Desktop
+            label: Posizione nella schermata (Desktop)
             type: select
             default: left
             options:
               values:
                 - value: left
-                  label: Colonna Sinistra
+                  label: Sinistra schermata (a filo)
+                - value: center
+                  label: Centro schermata
                 - value: right
-                  label: Colonna Destra
+                  label: Destra schermata (a filo)
           - name: textAlign
             label: Allineamento testo della sezione
             type: select
