@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="theme-color-meta" name="theme-color" content="#ffffff" />
   <title>Giulia Fegez</title>
   <link id="site-favicon" rel="icon" href="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" />
   <link id="site-apple-icon" rel="apple-touch-icon" href="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" />
@@ -14,6 +15,7 @@
       --site-font: "Times New Roman", Times, serif;
       --site-font-size: 16px;
       --site-line-height: 1.65;
+      --home-fade-duration: 3.5s;
     }
 
     * {
@@ -31,6 +33,15 @@
       font-size: var(--site-font-size);
       line-height: var(--site-line-height);
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Solo sulla Home: adatta sfondo/barra di sistema al tema del dispositivo */
+    @media (prefers-color-scheme: dark) {
+      html.on-home,
+      body.on-home,
+      body.on-home #view-home {
+        background-color: #121212;
+      }
     }
 
     a {
@@ -70,7 +81,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
+      gap: 1px;
     }
 
     .nav-bottom-right {
@@ -79,7 +90,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
+      gap: 1px;
     }
 
     .nav-link {
@@ -156,7 +167,7 @@
       object-fit: cover;
       object-position: center;
       opacity: 0;
-      transition: opacity 3.6s ease-in-out;
+      transition: opacity var(--home-fade-duration) ease-in-out;
       display: block;
       user-select: none;
       -webkit-user-drag: none;
@@ -313,7 +324,6 @@
     }
 
     .cv-container {
-      max-width: 1020px;
       width: 100%;
       border-top: 1px solid #e5e5e5;
       padding-top: 40px;
@@ -330,9 +340,11 @@
 
     .cv-two-columns {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: minmax(0, 640px) minmax(0, 640px);
+      justify-content: space-between;
       column-gap: 64px;
       align-items: start;
+      width: 100%;
     }
 
     .cv-section {
@@ -465,7 +477,9 @@
 
   <header class="corner-header" aria-label="Navigazione principale">
     <div class="nav-item nav-top-left">
-      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home"><img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" /></a>
+      <a href="#home" class="home-symbol" id="nav-home" aria-label="Torna alla Home" title="Home">
+        <img src="images/logo_progetti/WhatsApp%20Image%202026-12-04%20at%2017.04.37.jpeg" alt="Home" />
+      </a>
     </div>
 
     <div class="nav-item nav-top-right">
@@ -503,7 +517,7 @@
       <h1 class="about-name" id="about-name"></h1>
       <div class="about-bio-container" id="about-bio-container"></div>
     </div>
-    <div class="cv-container pos-center" id="cv-container">
+    <div class="cv-container" id="cv-container">
       <h2 class="cv-main-title pos-center" id="cv-main-title"></h2>
       <div class="cv-two-columns">
         <div class="cv-col-left" id="cv-col-left"></div>
@@ -533,6 +547,24 @@
       left: { activeLayer: 0 },
       right: { activeLayer: 0 }
     };
+
+    const darkSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function updateThemeColor(isHome) {
+      const meta = document.getElementById('theme-color-meta');
+      document.documentElement.classList.toggle('on-home', isHome);
+      document.body.classList.toggle('on-home', isHome);
+      if (!meta) return;
+      if (isHome) {
+        meta.setAttribute('content', darkSchemeQuery.matches ? '#121212' : '#ffffff');
+      } else {
+        meta.setAttribute('content', '#ffffff');
+      }
+    }
+
+    darkSchemeQuery.addEventListener('change', () => {
+      updateThemeColor(document.body.classList.contains('on-home'));
+    });
 
     async function loadData() {
       try {
@@ -564,7 +596,6 @@
       const s = siteData.settings;
       if (s.siteTitle) document.title = s.siteTitle;
 
-      // Tipografia globale valida per tutto il sito (escluso il Nome in About)
       const root = document.documentElement;
       if (s.siteFont && String(s.siteFont).trim() !== '') {
         root.style.setProperty('--site-font', String(s.siteFont).trim());
@@ -674,6 +705,11 @@
       const slides = siteData.home.slides || [];
       if (slides.length === 0) return;
 
+      const parsedInterval = Number(siteData.settings.homeIntervalSeconds);
+      const intervalSec = (Number.isFinite(parsedInterval) && parsedInterval > 0) ? parsedInterval : 7;
+      const fadeSec = Math.min(3.6, Math.max(0.35, +(intervalSec * 0.5).toFixed(2)));
+      document.documentElement.style.setProperty('--home-fade-duration', fadeSec + 's');
+
       setSlotImageImmediate('left', slides[0]);
       if (slides.length > 1) {
         setSlotImageImmediate('right', slides[1]);
@@ -684,7 +720,7 @@
       }
 
       if (slideTimer) clearInterval(slideTimer);
-      const intervalMs = (siteData.settings.homeIntervalSeconds || 7) * 1000;
+      const intervalMs = intervalSec * 1000;
 
       slideTimer = setInterval(() => {
         const isMobile = window.innerWidth <= 768;
@@ -767,7 +803,7 @@
       nameEl.className = 'about-name pos-' + namePos;
       nameEl.style.textAlign = about.nameAlign || (namePos === 'full' ? 'left' : namePos);
 
-      // Paragrafi Biografia (usano sempre font, dimensione e interlinea globali)
+      // Paragrafi Biografia
       const bioContainer = document.getElementById('about-bio-container');
       bioContainer.innerHTML = '';
 
@@ -786,7 +822,7 @@
         bioContainer.appendChild(p);
       });
 
-      // Curriculum (usa sempre font, dimensione e interlinea globali)
+      // Curriculum (colonne a filo sinistra e destra su desktop)
       const cvContainer = document.getElementById('cv-container');
       const cvTitleEl = document.getElementById('cv-main-title');
       const colLeft = document.getElementById('cv-col-left');
@@ -811,7 +847,7 @@
       }
 
       cvContainer.style.display = '';
-      const cvPos = about.cvPosition || 'center';
+      const cvPos = about.cvPosition || 'full';
       cvContainer.className = 'cv-container pos-' + cvPos;
 
       if (cvTitleText) {
@@ -890,6 +926,7 @@
         document.body.classList.remove('show-nav');
       }
 
+      updateThemeColor(viewId === 'view-home');
       window.scrollTo(0, 0);
     }
 
